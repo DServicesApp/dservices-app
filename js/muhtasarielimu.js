@@ -1,0 +1,433 @@
+from pathlib import Path
+
+code = r'''/* ======================================
+   DSERVICES - ELIMU SMART DASHBOARD
+   File: muhtasarielimu.js
+
+   MATUMIZI:
+   window.renderMuhtasariElimuPage(workspace, data);
+
+   Muhimu:
+   - Haitengenezi Top Bar.
+   - Haitengenezi Sidebar/Drawer.
+   - Inaonyesha taarifa zilizoruhusiwa kwa currentUser.
+   - Data hutolewa na API ya mfumo kupitia parameter "data".
+=================================== */
+
+(function () {
+  "use strict";
+
+  const MENU_IDS = {
+    WATUMISHI: "MOD006",
+    WANAFUNZI: "MOD007",
+    MAHUDHURIO: "MOD008",
+    MALIPO: "MOD010",
+    MATUMIZI: "MOD011",
+    HALI_YA_MICHANGO: "MOD012",
+    TAALUMA: "MOD009",
+    TAARIFA: "MOD013"
+  };
+
+  function text(value) {
+    return String(value ?? "").trim();
+  }
+
+  function escapeHTML(value) {
+    return text(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  function number(value) {
+    if (value === undefined || value === null || value === "") return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+
+  function fmt(value) {
+    const parsed = number(value);
+    return parsed === null ? "—" : parsed.toLocaleString("en-US");
+  }
+
+  function money(value) {
+    const parsed = number(value);
+    return parsed === null ? "—" : "TZS " + parsed.toLocaleString("en-US");
+  }
+
+  function percent(value) {
+    const parsed = number(value);
+    return parsed === null ? "—" : parsed.toFixed(1) + "%";
+  }
+
+  function currentDateLabel() {
+    return new Intl.DateTimeFormat("sw-TZ", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      timeZone: "Africa/Dar_es_Salaam"
+    }).format(new Date()).toUpperCase();
+  }
+
+  function getCurrentUser() {
+    return window.currentUser || window.currentUserData || {};
+  }
+
+  function canView(moduleId) {
+    const user = getCurrentUser();
+    const role = text(user.role || user.ROLE).toUpperCase();
+    const owners = ["OWNER", "SUPER ADMIN", "SUPER_ADMIN", "MSIMAMIZI MKUU"];
+
+    if (owners.includes(role)) return true;
+
+    const permissions = Array.isArray(user.permissions)
+      ? user.permissions
+      : Array.isArray(user.PERMISSIONS)
+        ? user.PERMISSIONS
+        : [];
+
+    const accountId = text(user.accountId || user.ACCOUNT_ID);
+
+    return permissions.some(permission => {
+      const getValue = key => {
+        const found = Object.keys(permission || {}).find(
+          item => item.toUpperCase() === key.toUpperCase()
+        );
+        return found ? permission[found] : "";
+      };
+
+      const permissionModule = text(getValue("MODULE_ID"));
+      const permissionAccount = text(getValue("ACCOUNT_ID"));
+      const view = text(getValue("VIEW")).toUpperCase();
+      const allowed = ["YES", "TRUE", "1", "ALLOW"];
+
+      if (permissionModule !== moduleId) return false;
+      if (accountId && permissionAccount && permissionAccount !== accountId) return false;
+
+      return allowed.includes(view);
+    });
+  }
+
+  function makeCard(icon, title, value, note, color) {
+    return `
+      <article class="mel-stat-card ${color}">
+        <div class="mel-stat-icon" aria-hidden="true">${icon}</div>
+        <div class="mel-stat-value">${escapeHTML(value)}</div>
+        <div class="mel-stat-title">${escapeHTML(title)}</div>
+        ${note ? `<div class="mel-stat-note">${escapeHTML(note)}</div>` : ""}
+      </article>
+    `;
+  }
+
+  function barChart(items) {
+    const valid = Array.isArray(items) ? items : [];
+    if (!valid.length) return `<div class="mel-empty">HAKUNA TAARIFA ZA TAALUMA KWA SASA.</div>`;
+
+    const values = valid.map(item => number(item.value)).filter(v => v !== null);
+    const max = Math.max(100, ...values);
+
+    return `
+      <div class="mel-bars">
+        ${valid.map((item, index) => {
+          const value = number(item.value);
+          const width = value === null ? 0 : Math.max(0, Math.min(100, value / max * 100));
+          return `
+            <div class="mel-bar-row">
+              <div class="mel-bar-label">${escapeHTML(item.label || "—")}</div>
+              <div class="mel-bar-track">
+                <div class="mel-bar-fill mel-bar-${index % 4}" style="width:${width}%"></div>
+              </div>
+              <strong>${value === null ? "—" : escapeHTML(percent(value))}</strong>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function doughnut(attendance) {
+    const present = number(attendance.present);
+    const absent = number(attendance.absent);
+    const total = number(attendance.total);
+    const rate = number(attendance.rate) ??
+      (present !== null && total > 0 ? present / total * 100 : null);
+
+    if (rate === null) {
+      return `<div class="mel-empty">HAKUNA TAARIFA ZA MAHUDHURIO.</div>`;
+    }
+
+    const safeRate = Math.max(0, Math.min(100, rate));
+    return `
+      <div class="mel-attendance-visual">
+        <div class="mel-doughnut" style="--mel-rate:${safeRate}%">
+          <div><strong>${percent(safeRate)}</strong><span>MAHUDHURIO</span></div>
+        </div>
+        <div class="mel-legend">
+          <div><i class="mel-dot green"></i><span>Waliohudhuria</span><strong>${fmt(present)}</strong></div>
+          <div><i class="mel-dot blue"></i><span>Wasiohudhuria</span><strong>${fmt(absent)}</strong></div>
+          <div class="mel-legend-total"><span>Jumla</span><strong>${fmt(total)}</strong></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function trendChart(items) {
+    const valid = Array.isArray(items) ? items : [];
+    if (!valid.length) return `<div class="mel-empty">HAKUNA TAARIFA ZA MAPATO NA MATUMIZI.</div>`;
+
+    const values = valid.flatMap(item => [
+      number(item.income) || 0,
+      number(item.expenses) || 0
+    ]);
+    const max = Math.max(1, ...values);
+
+    return `
+      <div class="mel-trend">
+        <div class="mel-trend-legend">
+          <span><i class="mel-dot green"></i> Mapato</span>
+          <span><i class="mel-dot blue"></i> Matumizi</span>
+        </div>
+        <div class="mel-trend-columns">
+          ${valid.map(item => {
+            const income = number(item.income) || 0;
+            const expenses = number(item.expenses) || 0;
+            return `
+              <div class="mel-trend-column">
+                <div class="mel-trend-pair">
+                  <div class="mel-trend-bar income" style="height:${Math.max(2, income / max * 100)}%" title="${escapeHTML(money(income))}"></div>
+                  <div class="mel-trend-bar expense" style="height:${Math.max(2, expenses / max * 100)}%" title="${escapeHTML(money(expenses))}"></div>
+                </div>
+                <span>${escapeHTML(item.month || item.label || "—")}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function listPanel(title, icon, items, emptyText, kind) {
+    const rows = Array.isArray(items) ? items : [];
+    return `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>${icon} ${escapeHTML(title)}</span>
+          ${kind === "announcements" ? `<small>TAZAMA TAARIFA</small>` : ""}
+        </header>
+        <div class="mel-list">
+          ${rows.length ? rows.map(item => `
+            <div class="mel-list-row">
+              <i class="mel-list-bullet ${kind === "alerts" ? "alert" : ""}"></i>
+              <span>${escapeHTML(item.title || item.message || item.text || "—")}</span>
+              ${item.date ? `<small>${escapeHTML(item.date)}</small>` : ""}
+            </div>
+          `).join("") : `<div class="mel-empty">${escapeHTML(emptyText)}</div>`}
+        </div>
+      </section>
+    `;
+  }
+
+  function addStyles() {
+    if (document.getElementById("muhtasariElimuStyles")) return;
+
+    const style = document.createElement("style");
+    style.id = "muhtasariElimuStyles";
+    style.textContent = `
+      .mel-dashboard{width:100%;box-sizing:border-box;color:#14213d;font-family:inherit}
+      .mel-dashboard *{box-sizing:border-box}
+      .mel-welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;padding:4px 2px}
+      .mel-welcome h2{font-size:18px;margin:0 0 4px;color:#103b78}
+      .mel-welcome p{font-size:12px;color:#68758a;margin:0}
+      .mel-date{font-size:11px;color:#53647b;font-weight:700;text-align:right}
+      .mel-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+      .mel-stat-card{min-width:0;min-height:112px;padding:12px 8px;border-radius:11px;color:#fff;text-align:center;box-shadow:0 2px 7px rgba(20,40,80,.12)}
+      .mel-stat-icon{font-size:25px;line-height:1.2;margin-bottom:5px}
+      .mel-stat-value{font-size:clamp(17px,2vw,25px);font-weight:800;overflow-wrap:anywhere}
+      .mel-stat-title{font-size:11px;font-weight:800;margin-top:4px}
+      .mel-stat-note{font-size:10px;margin-top:4px;opacity:.9}
+      .mel-blue{background:linear-gradient(135deg,#0878f9,#0644a9)}
+      .mel-green{background:linear-gradient(135deg,#16bd58,#00834b)}
+      .mel-orange{background:linear-gradient(135deg,#ffb000,#ec7900)}
+      .mel-purple{background:linear-gradient(135deg,#963bea,#5620b8)}
+      .mel-teal{background:linear-gradient(135deg,#00b99b,#008477)}
+      .mel-red{background:linear-gradient(135deg,#fa4545,#c90e26)}
+      .mel-grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+      .mel-panel{min-width:0;border:1px solid #cbd7e8;border-radius:9px;background:#fff;overflow:hidden}
+      .mel-panel-heading{min-height:42px;background:linear-gradient(90deg,#103b78,#06265a);color:#fff;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:800}
+      .mel-panel-heading small{font-size:10px;font-weight:600}
+      .mel-panel-body{padding:12px}
+      .mel-bars{padding:12px}
+      .mel-bar-row{display:grid;grid-template-columns:minmax(75px,1fr) 2fr 48px;gap:8px;align-items:center;margin:12px 0;font-size:11px}
+      .mel-bar-label{font-weight:700;overflow-wrap:anywhere}
+      .mel-bar-track{height:14px;background:#edf1f7;border-radius:10px;overflow:hidden}
+      .mel-bar-fill{height:100%;border-radius:10px}
+      .mel-bar-0{background:#0878f9}.mel-bar-1{background:#13b95b}.mel-bar-2{background:#ff9e00}.mel-bar-3{background:#8536dc}
+      .mel-attendance-visual{display:flex;align-items:center;justify-content:space-evenly;gap:12px;padding:12px}
+      .mel-doughnut{width:150px;height:150px;flex:0 0 150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#13b95b var(--mel-rate),#0878f9 0)}
+      .mel-doughnut>div{width:68%;height:68%;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+      .mel-doughnut strong{font-size:21px;color:#10234a}.mel-doughnut span{font-size:9px;font-weight:800}
+      .mel-legend{flex:1;min-width:0;font-size:11px}
+      .mel-legend>div{display:grid;grid-template-columns:12px 1fr auto;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f4}
+      .mel-legend-total{grid-template-columns:1fr auto!important;padding-left:18px!important;font-weight:800}
+      .mel-dot{width:10px;height:10px;border-radius:50%;display:inline-block}.mel-dot.green{background:#13b95b}.mel-dot.blue{background:#0878f9}
+      .mel-finance-table{width:100%;border-collapse:collapse;font-size:12px}
+      .mel-finance-table td{padding:9px 11px;border-bottom:1px solid #e4e9f0}
+      .mel-finance-table td:last-child{text-align:right;font-weight:800;color:#078343}
+      .mel-finance-table tr:last-child{background:#e1f7e8;font-weight:800}
+      .mel-trend{padding:10px 13px}
+      .mel-trend-legend{display:flex;justify-content:flex-end;gap:14px;font-size:10px;margin-bottom:8px}
+      .mel-trend-legend span{display:flex;align-items:center;gap:5px}
+      .mel-trend-columns{height:150px;display:flex;align-items:stretch;justify-content:space-around;gap:5px;border-bottom:1px solid #9eabc0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 36px,#e9edf3 37px)}
+      .mel-trend-column{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:10px;font-weight:700}
+      .mel-trend-pair{height:125px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+      .mel-trend-bar{width:22%;max-width:18px;border-radius:4px 4px 0 0;min-height:2px}
+      .mel-trend-bar.income{background:#13b95b}.mel-trend-bar.expense{background:#0878f9}
+      .mel-bottom-grid{display:grid;grid-template-columns:1.3fr 1fr 1.1fr;gap:12px}
+      .mel-list{padding:6px 12px}
+      .mel-list-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #edf0f4;font-size:11px;min-width:0}
+      .mel-list-row:last-child{border-bottom:0}
+      .mel-list-row>span{flex:1;min-width:0}
+      .mel-list-row small{white-space:nowrap;color:#64748b;font-size:9px}
+      .mel-list-bullet{width:9px;height:9px;border-radius:50%;background:#0878f9;flex:0 0 9px}
+      .mel-list-bullet.alert{background:#ed303b}
+      .mel-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px}
+      .mel-quick-link{border:0;border-radius:7px;padding:10px 4px;color:#fff;font-size:11px;font-weight:800;cursor:pointer;background:#0878f9}
+      .mel-quick-link:nth-child(2){background:#13a95a}.mel-quick-link:nth-child(3){background:#8138d8}
+      .mel-quick-link:nth-child(4){background:#e99a00}.mel-quick-link:nth-child(5){background:#009b86}.mel-quick-link:nth-child(6){background:#174b91}
+      .mel-empty{padding:18px 10px;text-align:center;color:#8490a1;font-size:11px}
+      @media(max-width:900px){.mel-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.mel-bottom-grid{grid-template-columns:1fr 1fr}.mel-bottom-grid .mel-panel:last-child{grid-column:1/-1}}
+      @media(max-width:600px){
+        .mel-welcome h2{font-size:15px}.mel-date{font-size:9px}
+        .mel-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+        .mel-stat-card{min-height:100px;padding:10px 6px}
+        .mel-grid-two{grid-template-columns:1fr;gap:10px}
+        .mel-bottom-grid{grid-template-columns:1fr}
+        .mel-bottom-grid .mel-panel:last-child{grid-column:auto}
+        .mel-doughnut{width:125px;height:125px;flex-basis:125px}
+        .mel-attendance-visual{justify-content:space-around}
+        .mel-bar-row{grid-template-columns:82px minmax(50px,1fr) 42px;gap:6px}
+        .mel-panel-heading{font-size:12px}
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  window.renderMuhtasariElimuPage = function (workspace, data = {}) {
+    if (!workspace) return;
+    data = data && typeof data === "object" ? data : {};
+
+    const access = {
+      students: canView(MENU_IDS.WANAFUNZI),
+      staff: canView(MENU_IDS.WATUMISHI),
+      attendance: canView(MENU_IDS.MAHUDHURIO),
+      income: canView(MENU_IDS.MALIPO),
+      expenses: canView(MENU_IDS.MATUMIZI),
+      debt: canView(MENU_IDS.HALI_YA_MICHANGO),
+      academic: canView(MENU_IDS.TAALUMA),
+      announcements: canView(MENU_IDS.TAARIFA)
+    };
+
+    const students = data.students || {};
+    const staff = data.staff || {};
+    const today = data.today || {};
+    const attendance = data.attendance || {};
+    const monthly = data.monthly || {};
+    const academic = data.academic || {};
+    const user = getCurrentUser();
+    const fullName = text(
+      user.fullName || user.FULL_NAME ||
+      [user.firstName || user.FIRST_NAME, user.lastName || user.LAST_NAME].filter(Boolean).join(" ") ||
+      user.username || user.USERNAME
+    ) || "MTUMIAJI";
+
+    const statCards = [];
+    if (access.students) statCards.push(makeCard("🎓", "WANAFUNZI", fmt(students.total), "", "mel-blue"));
+    if (access.staff) statCards.push(makeCard("👥", "WATUMISHI", fmt(staff.total), "", "mel-green"));
+    if (access.attendance) statCards.push(makeCard("📅", "MAHUDHURIO LEO", fmt(attendance.present), attendance.rate !== undefined ? percent(attendance.rate) + " WALIOHUDHURIA" : "", "mel-orange"));
+    if (access.academic) statCards.push(makeCard("📊", "TAALUMA", percent(academic.average), "WASTANI WA TAALUMA", "mel-purple"));
+    if (access.income) statCards.push(makeCard("💰", "MAPATO MWEZI HUU", money(monthly.income), "", "mel-teal"));
+    if (access.debt) statCards.push(makeCard("⚠️", "MADENI", money(monthly.debt), "MADENI YA ADA/MICHANGO", "mel-red"));
+
+    let html = `
+      <div class="mel-dashboard">
+        <div class="mel-welcome">
+          <div><h2>KARIBU, ${escapeHTML(fullName)}</h2><p>MUHTASARI WA TAASISI YA ELIMU</p></div>
+          <div class="mel-date">${currentDateLabel()}</div>
+        </div>
+
+        ${statCards.length ? `<div class="mel-stats">${statCards.join("")}</div>` : ""}
+
+        <div class="mel-grid-two">
+          ${access.academic ? `
+            <section class="mel-panel">
+              <header class="mel-panel-heading"><span>📊 Maendeleo ya Taaluma</span><small>${escapeHTML(academic.year || new Date().getFullYear())}</small></header>
+              ${barChart(academic.classes)}
+            </section>` : ""}
+
+          ${access.attendance ? `
+            <section class="mel-panel">
+              <header class="mel-panel-heading"><span>👥 Mahudhurio ya Wanafunzi</span><small>${escapeHTML(attendance.month || "MUHTASARI")}</small></header>
+              ${doughnut(attendance)}
+            </section>` : ""}
+        </div>
+
+        <div class="mel-grid-two">
+          ${access.income || access.expenses || access.debt ? `
+            <section class="mel-panel">
+              <header class="mel-panel-heading"><span>🪙 Muhtasari wa Fedha</span><small>${escapeHTML(monthly.period || "MWEZI HUU")}</small></header>
+              <table class="mel-finance-table"><tbody>
+                ${access.income ? `<tr><td>Mapato</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
+                ${access.expenses ? `<tr><td>Matumizi</td><td>${escapeHTML(money(monthly.expenses))}</td></tr>` : ""}
+                ${access.debt ? `<tr><td>Madeni</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
+                ${access.income && access.expenses ? `<tr><td>Salio</td><td>${escapeHTML(money(monthly.balance))}</td></tr>` : ""}
+              </tbody></table>
+            </section>` : ""}
+
+          ${access.income || access.expenses ? `
+            <section class="mel-panel">
+              <header class="mel-panel-heading"><span>📈 Mapato na Matumizi</span><small>MIEZI 6</small></header>
+              ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
+            </section>` : ""}
+        </div>
+
+        <div class="mel-bottom-grid">
+          ${access.announcements ? listPanel("Matangazo Muhimu", "📣", data.announcements, "HAKUNA MATANGAZO KWA SASA.", "announcements") : ""}
+          ${listPanel("Taarifa Zinazohitaji Uangalizi", "⚡", data.alerts, "HAKUNA TAHADHARI MPYA.", "alerts")}
+          <section class="mel-panel">
+            <header class="mel-panel-heading"><span>▦ Huduma za Haraka</span></header>
+            <div class="mel-quick-grid">
+              ${access.students ? `<button class="mel-quick-link" data-module="WANAFUNZI">🎓<br>Wanafunzi</button>` : ""}
+              ${access.staff ? `<button class="mel-quick-link" data-module="WATUMISHI">👥<br>Watumishi</button>` : ""}
+              ${access.academic ? `<button class="mel-quick-link" data-module="TAALUMA">📊<br>Taaluma</button>` : ""}
+              ${access.attendance ? `<button class="mel-quick-link" data-module="MAHUDHURIO">📅<br>Mahudhurio</button>` : ""}
+              ${access.income || access.expenses ? `<button class="mel-quick-link" data-module="MALIPO">🪙<br>Fedha</button>` : ""}
+              ${access.announcements ? `<button class="mel-quick-link" data-module="TAARIFA">📄<br>Taarifa</button>` : ""}
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+
+    workspace.innerHTML = html;
+    addStyles();
+
+    workspace.querySelectorAll(".mel-quick-link").forEach(button => {
+      button.addEventListener("click", () => {
+        const moduleName = button.getAttribute("data-module");
+        // Tumia handler ya navigation ya DServices ikiwa ipo.
+        if (typeof window.openModuleFromDashboard === "function") {
+          window.openModuleFromDashboard(moduleName);
+        } else if (typeof window.selectModule === "function") {
+          window.selectModule(moduleName);
+        }
+      });
+    });
+  };
+})();
+'''
+path = Path("/mnt/data/muhtasarielimu.js")
+path.write_text(code, encoding="utf-8")
+print(f"Created {path} ({len(code.splitlines())} lines)")
