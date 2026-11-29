@@ -2642,20 +2642,43 @@ function renderModulePage() {
   switch (selectedMenu) {
 
     case "MUHTASARI":
-      if (
-        selectedService === "BIASHARA" &&
-        selectedModule === "BIASHARA"
-      ) {
-        if (typeof renderBiasharaDashboard === "function") {
-        renderBiasharaDashboard(workspace);
-        } else {
-          workspace.textContent =
-            "biashara.js haijapakiwa vizuri.";
-        }
-      } else if (typeof renderMuhtasariPage === "function") {
-        renderMuhtasariPage(workspace);
-      }
-      return;
+
+  // DASHBOARD YA ELIMU
+  if (selectedService === "ELIMU") {
+
+    if (
+      typeof window.renderMuhtasariElimuPage === "function"
+    ) {
+
+      window.renderMuhtasariElimuPage(workspace);
+
+    } else {
+
+      workspace.textContent =
+        "muhtasarielimu.js haijapakiwa vizuri.";
+
+    }
+
+  }
+
+  // DASHBOARD YA BIASHARA
+  else if (
+    selectedService === "BIASHARA" &&
+    selectedModule === "BIASHARA"
+  ) {
+    if (typeof renderBiasharaDashboard === "function") {
+      renderBiasharaDashboard(workspace);
+    } else {
+      workspace.textContent =
+        "biashara.js haijapakiwa vizuri.";
+    }
+  }
+
+  // DASHBOARD ZA HUDUMA NYINGINE
+  else if (typeof renderMuhtasariPage === "function") {
+    renderMuhtasariPage(workspace);
+  }
+  return;
 
     case "WANAFUNZI":
     case "WATOTO":
@@ -6433,5 +6456,6 @@ if ("serviceWorker" in navigator) {
 <script src="./js/taaluma.js"></script>
 <script src="./js/mpangilio.js"></script>
 <script src="./js/taarifaelimu.js"></script>
+<script src="./js/muhtasarielimu.js"></script>
 </body>
 </html>
