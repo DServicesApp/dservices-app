@@ -530,94 +530,172 @@ ${elimuType === "NURSERY" ? `
      FEDHA - TUITION
 ================================= -->
 ${elimuType === "TUITION" ? `
-  <div class="mel-grid-two">
-    <section class="mel-panel">
-      <header class="mel-panel-heading">
-        <span>💰 Muhtasari wa Ada</span>
-        <small>${escapeHTML(monthly.period || "MWEZI HUU")}</small>
-      </header>
-      <table class="mel-finance-table">
-        <tbody>
-          ${access.income ? `<tr><td>Mapato ya Ada</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
-          ${access.debt ? `<tr><td>Madeni ya Ada</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
-          ${access.income && access.expenses ? `<tr><td>Salio</td><td>${escapeHTML(money(monthly.balance))}</td></tr>` : ""}
-        </tbody>
-      </table>
-    </section>
+  ${access.income || access.debt ? `
+    <div class="mel-grid-two">
 
-    ${access.income ? `
       <section class="mel-panel">
         <header class="mel-panel-heading">
-          <span>📈 Mapato na Matumizi</span>
-          <small>MIEZI 6</small>
+          <span>💰 Muhtasari wa Ada</span>
+          <small>${escapeHTML(monthly.period || "MWEZI HUU")}</small>
         </header>
-        ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
+
+        <table class="mel-finance-table">
+          <tbody>
+            ${access.income ? `
+              <tr>
+                <td>Mapato ya Ada</td>
+                <td>${escapeHTML(money(monthly.income))}</td>
+              </tr>
+            ` : ""}
+
+            ${access.debt ? `
+              <tr>
+                <td>Madeni ya Ada</td>
+                <td>${escapeHTML(money(monthly.debt))}</td>
+              </tr>
+            ` : ""}
+
+            ${access.income && access.expenses ? `
+              <tr>
+                <td>Salio</td>
+                <td>${escapeHTML(money(monthly.balance))}</td>
+              </tr>
+            ` : ""}
+          </tbody>
+        </table>
       </section>
-    ` : ""}
-  </div>
+
+      ${access.income ? `
+        <section class="mel-panel">
+          <header class="mel-panel-heading">
+            <span>📈 Mapato na Matumizi</span>
+            <small>MIEZI 6</small>
+          </header>
+
+          ${trendChart(
+            Array.isArray(data.financialTrend)
+              ? data.financialTrend
+              : []
+          )}
+        </section>
+      ` : ""}
+
+    </div>
+  ` : ""}
 ` : ""}
 
 <!-- =================================
      FEDHA - DAYCARE
 ================================= -->
 ${elimuType === "DAYCARE" ? `
-  <div class="mel-grid-two">
-    <section class="mel-panel">
-      <header class="mel-panel-heading">
-        <span>💰 Fedha za Daycare</span>
-      </header>
-      <table class="mel-finance-table">
-        <tbody>
-          ${access.income ? `<tr><td>Mapato</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
-          ${access.expenses ? `<tr><td>Matumizi</td><td>${escapeHTML(money(monthly.expenses))}</td></tr>` : ""}
-          ${access.debt ? `<tr><td>Madeni</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
-        </tbody>
-      </table>
-    </section>
+  ${access.income || access.expenses || access.debt ? `
+    <div class="mel-grid-two">
 
-    ${access.income || access.expenses ? `
       <section class="mel-panel">
         <header class="mel-panel-heading">
-          <span>📊 Mwelekeo wa Fedha</span>
+          <span>💰 Fedha za Daycare</span>
         </header>
-        ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
+
+        <table class="mel-finance-table">
+          <tbody>
+            ${access.income ? `<tr><td>Mapato</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
+            ${access.expenses ? `<tr><td>Matumizi</td><td>${escapeHTML(money(monthly.expenses))}</td></tr>` : ""}
+            ${access.debt ? `<tr><td>Madeni</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
+          </tbody>
+        </table>
       </section>
-    ` : ""}
-  </div>
+
+      ${access.income || access.expenses ? `
+        <section class="mel-panel">
+          <header class="mel-panel-heading">
+            <span>📊 Mwelekeo wa Fedha</span>
+          </header>
+          ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
+        </section>
+      ` : ""}
+
+    </div>
+  ` : ""}
 ` : ""}
 
 <!-- =================================
      FEDHA - NURSERY
 ================================= -->
 ${elimuType === "NURSERY" ? `
-  <div class="mel-grid-two">
-    <section class="mel-panel">
-      <header class="mel-panel-heading">
-        <span>💰 Muhtasari wa Fedha</span>
-      </header>
-      <table class="mel-finance-table">
-        <tbody>
-          ${access.income ? `<tr><td>Mapato</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
-          ${access.expenses ? `<tr><td>Matumizi</td><td>${escapeHTML(money(monthly.expenses))}</td></tr>` : ""}
-          ${access.debt ? `<tr><td>Madeni</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
-        </tbody>
-      </table>
-    </section>
+  ${access.income || access.expenses || access.debt ? `
+    <div class="mel-grid-two">
 
-    ${access.income || access.expenses ? `
       <section class="mel-panel">
         <header class="mel-panel-heading">
-          <span>📈 Mapato na Matumizi</span>
+          <span>💰 Muhtasari wa Fedha</span>
         </header>
-        ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
+
+        <table class="mel-finance-table">
+          <tbody>
+            ${access.income ? `
+              <tr>
+                <td>Mapato</td>
+                <td>${escapeHTML(money(monthly.income))}</td>
+              </tr>
+            ` : ""}
+
+            ${access.expenses ? `
+              <tr>
+                <td>Matumizi</td>
+                <td>${escapeHTML(money(monthly.expenses))}</td>
+              </tr>
+            ` : ""}
+
+            ${access.debt ? `
+              <tr>
+                <td>Madeni</td>
+                <td>${escapeHTML(money(monthly.debt))}</td>
+              </tr>
+            ` : ""}
+          </tbody>
+        </table>
       </section>
-    ` : ""}
-  </div>
+
+      ${access.income || access.expenses ? `
+        <section class="mel-panel">
+          <header class="mel-panel-heading">
+            <span>📈 Mapato na Matumizi</span>
+          </header>
+
+          ${trendChart(
+            Array.isArray(data.financialTrend)
+              ? data.financialTrend
+              : []
+          )}
+        </section>
+      ` : ""}
+
+    </div>
+  ` : ""}
 ` : ""}
 
-        <div class="mel-bottom-grid">
-          ${access.announcements ? listPanel("Matangazo Muhimu", "📣", data.announcements, "HAKUNA MATANGAZO KWA SASA.", "announcements") : ""}
-          ${listPanel("Taarifa Zinazohitaji Uangalizi", "⚡", data.alerts, "HAKUNA TAHADHARI MPYA.", "alerts")}
+       <div class="mel-bottom-grid">
+
+  ${access.announcements ? `
+    ${listPanel(
+      "Matangazo Muhimu",
+      "📣",
+      data.announcements,
+      "HAKUNA MATANGAZO KWA SASA.",
+      "announcements"
+    )}
+  ` : ""}
+
+  ${access.students || access.attendance || access.academic ||
+     access.staff || access.income || access.expenses || access.debt ? `
+    ${listPanel(
+      "Taarifa Zinazohitaji Uangalizi",
+      "⚡",
+      data.alerts,
+      "HAKUNA TAHADHARI MPYA.",
+      "alerts"
+    )}
+  ` : ""}
         <section class="mel-panel">
   <header class="mel-panel-heading">
     <span>▦ HUDUMA ZA HARAKA</span>
