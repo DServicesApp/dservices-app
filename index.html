@@ -2937,7 +2937,11 @@ if (!selectedService || !selectedModule) {
 selectedMenu = item.label;
 closeDrawer();
 buildDrawerMenu();
-showServiceDashboard();}
+
+// ONESHA UKURASA ULIOCHAGULIWA
+$("welcomePanel").classList.add("hidden");
+$("serviceDashboard").classList.remove("hidden");
+renderModulePage();
 
     /* NOTIFICATIONS */
  $("notificationButton").addEventListener("click", () => {
