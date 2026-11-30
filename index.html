@@ -2637,10 +2637,7 @@ function showServiceDashboard() {
    UWANJA WA KAZI WA KILA MENYU
 =============================== */
 function renderModulePage() {
-  const workspace = $("moduleWokspace");
-
-  if (!workspace) return;
-
+  const workspace = $("moduleWorkspace");
   switch (selectedMenu) {
 
     /* =================================
@@ -3002,7 +2999,7 @@ function openMenuPage(item) {
     $("serviceDashboard").classList.add("hidden");
 
     const headings = {
-      accounts: "TAASISI / ACCOUNTS",
+      accounts: "ACCOUNTS",
       users: "WATUMIAJI",
       teams: "TIMU ZA USIMAMIZI",
       systemServices: "HUDUMA ZA MFUMO",
