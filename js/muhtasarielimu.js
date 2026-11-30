@@ -1,6 +1,4 @@
-from pathlib import Path
-
-code = r'''/* ======================================
+/* ======================================
    DSERVICES - ELIMU SMART DASHBOARD
    File: muhtasarielimu.js
 
@@ -427,7 +425,3 @@ code = r'''/* ======================================
     });
   };
 })();
-'''
-path = Path("/mnt/data/muhtasarielimu.js")
-path.write_text(code, encoding="utf-8")
-print(f"Created {path} ({len(code.splitlines())} lines)")
