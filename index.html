@@ -2633,141 +2633,240 @@ function showServiceDashboard() {
   }
 }
 
-
-/* =================================
+/* ===========================
    UWANJA WA KAZI WA KILA MENYU
-================================= */
+=============================== */
 function renderModulePage() {
-  const workspace = $("moduleWorkspace");
+  const workspace = $("moduleWokspace");
+
+  if (!workspace) return;
 
   switch (selectedMenu) {
+
+    /* =================================
+       DASHBOARD / MUHTASARI
+    ================================= */
 
     case "MUHTASARI":
 
       // DASHBOARD YA ELIMU
-if (selectedService === "ELIMU") {
+      if (selectedService === "ELIMU") {
 
-  if (typeof window.renderMuhtasariElimuPage === "function") {
+        if (typeof window.renderMuhtasariElimuPage === "function") {
 
-    window.renderMuhtasariElimuPage(
-      workspace,
-      {},
-      selectedModule
-    );
-  } else {
-    workspace.textContent =
-      "muhtasarielimu.js haijapakiwa vizuri.";
+          window.renderMuhtasariElimuPage(
+            workspace,
+            {},
+            selectedModule
+          );
 
-  }
-}
+        } else {
+
+          workspace.textContent =
+            "muhtasarielimu.js haijapakiwa vizuri.";
+
+        }
+
+        return;
+      }
 
       // DASHBOARD YA BIASHARA
-      else if (
+      if (
         selectedService === "BIASHARA" &&
         selectedModule === "BIASHARA"
       ) {
+
         if (typeof renderBiasharaDashboard === "function") {
+
           renderBiasharaDashboard(workspace);
+
         } else {
+
           workspace.textContent =
             "biashara.js haijapakiwa vizuri.";
+
         }
 
+        return;
       }
 
       // DASHBOARD ZA HUDUMA NYINGINE
-      else if (typeof renderMuhtasariPage === "function") {
+      if (typeof renderMuhtasariPage === "function") {
+
         renderMuhtasariPage(workspace);
+
+      } else {
+
+        workspace.textContent =
+          "Dashboard haijapakiwa vizuri.";
+
       }
+
       return;
 
+
+    /* =================================
+       WANAFUNZI / WATOTO
+    ================================= */
 
     case "WANAFUNZI":
     case "WATOTO":
 
       if (typeof renderWanafunziPage === "function") {
+
         renderWanafunziPage(workspace);
+
+      } else {
+
+        workspace.textContent =
+          "wanafunzi.js haijapakiwa vizuri.";
+
       }
+
       return;
+
+
+    /* =================================
+       WATUMISHI
+    ================================= */
 
     case "WATUMISHI":
 
       if (typeof renderWatumishiPage === "function") {
+
         renderWatumishiPage(workspace);
+
+      } else {
+
+        workspace.textContent =
+          "watumishi.js haijapakiwa vizuri.";
+
       }
 
       return;
 
+
+    /* =================================
+       MAHUDHURIO
+    ================================= */
 
     case "MAHUDHURIO":
 
       if (typeof renderMahudhurioPage === "function") {
+
         renderMahudhurioPage(workspace);
+
+      } else {
+
+        workspace.textContent =
+          "maudhurio.js haijapakiwa vizuri.";
+
       }
 
       return;
 
+
+    /* =================================
+       TAALUMA
+    ================================= */
 
     case "TAALUMA":
 
       if (typeof renderTaalumaPage === "function") {
+
         renderTaalumaPage(workspace);
+
+      } else {
+
+        workspace.textContent =
+          "taaluma.js haijapakiwa vizuri.";
+
       }
 
       return;
 
 
+    /* ===========================
+       MALIPO / MATUMIZI
+    ============================ */
     case "MALIPO":
     case "MATUMIZI":
 
       if (typeof window.renderFedhaPage === "function") {
+
         window.renderFedhaPage(workspace);
+
       } else {
+
         workspace.textContent =
           "fedha1.js haijapakiwa vizuri.";
+
       }
 
       return;
 
 
+    /* =============================
+       MPANGILIO
+    ============================== */
     case "MPANGILIO":
 
       if (typeof renderMpangilioPage === "function") {
+
         renderMpangilioPage(workspace);
+
       } else {
+
         workspace.textContent =
           "mpangilio.js haijapakiwa vizuri.";
+
       }
 
       return;
 
 
+    /* =================================
+       TAARIFA ZA ELIMU
+    ================================= */
     case "TAARIFA":
 
       if (selectedService === "ELIMU") {
 
         if (typeof window.renderTaarifaelimuPage === "function") {
+
           window.renderTaarifaelimuPage(workspace);
+
         } else {
+
           workspace.textContent =
             "taarifaelimu.js haijapakiwa vizuri.";
+
         }
+
+      } else {
+
+        workspace.textContent =
+          "Sehemu ya taarifa haijapatikana.";
 
       }
 
       return;
 
 
+    /* ===============================
+       MENYU ZINGINE
+    ================================ */
     default:
-
       workspace.innerHTML = `
         <section class="section-panel">
           <h3>${selectedMenu}</h3>
           <p>Ukurasa huu bado haujaunganishwa.</p>
         </section>
       `;
+      return;
 
   }
+
 }
 
     /* PAZIA LA MENYU */
