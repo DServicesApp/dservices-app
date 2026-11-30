@@ -313,9 +313,15 @@
     document.head.appendChild(style);
   }
 
-  window.renderMuhtasariElimuPage = function (workspace, data = {}) {
+  window.renderMuhtasariElimuPage = function (
+  workspace,
+  data = {},
+  elimuType = "TUITION"
+) {
     if (!workspace) return;
     data = data && typeof data === "object" ? data : {};
+
+elimuType = String(elimuType || "TUITION").trim().toUpperCase();
 
     const access = {
       students: canView(MENU_IDS.WANAFUNZI),
@@ -342,69 +348,321 @@
     ) || "MTUMIAJI";
 
     const statCards = [];
-    if (access.students) statCards.push(makeCard("🎓", "WANAFUNZI", fmt(students.total), "", "mel-blue"));
-    if (access.staff) statCards.push(makeCard("👥", "WATUMISHI", fmt(staff.total), "", "mel-green"));
-    if (access.attendance) statCards.push(makeCard("📅", "MAHUDHURIO LEO", fmt(attendance.present), attendance.rate !== undefined ? percent(attendance.rate) + " WALIOHUDHURIA" : "", "mel-orange"));
-    if (access.academic) statCards.push(makeCard("📊", "TAALUMA", percent(academic.average), "WASTANI WA TAALUMA", "mel-purple"));
-    if (access.income) statCards.push(makeCard("💰", "MAPATO MWEZI HUU", money(monthly.income), "", "mel-teal"));
-    if (access.debt) statCards.push(makeCard("⚠️", "MADENI", money(monthly.debt), "MADENI YA ADA/MICHANGO", "mel-red"));
+
+/* =================================
+   DASHBOARD YA TUITION
+================================= */
+if (elimuType === "TUITION") {
+
+  if (access.students)
+    statCards.push(makeCard("🎓", "WANAFUNZI", fmt(students.total), "", "mel-blue"));
+
+  if (access.attendance)
+    statCards.push(makeCard("📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange"));
+
+  if (access.academic)
+    statCards.push(makeCard("📊", "TAALUMA", percent(academic.average), "WASTANI WA TAALUMA", "mel-purple"));
+
+  if (access.income)
+    statCards.push(makeCard("💰", "MAPATO YA ADA", money(monthly.income), "", "mel-teal"));
+
+  if (access.debt)
+    statCards.push(makeCard("⚠️", "MADENI YA ADA", money(monthly.debt), "", "mel-red"));
+}
+
+/* =================================
+   DASHBOARD YA DAYCARE
+================================= */
+else if (elimuType === "DAYCARE") {
+
+  if (access.students)
+    statCards.push(makeCard("👶", "WATOTO", fmt(students.total), "", "mel-blue"));
+
+  if (access.attendance)
+    statCards.push(makeCard("📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange"));
+
+  if (access.staff)
+    statCards.push(makeCard("👩‍🏫", "WALEZI/WATUMISHI", fmt(staff.total), "", "mel-green"));
+
+  if (access.income)
+    statCards.push(makeCard("💰", "MAPATO", money(monthly.income), "", "mel-teal"));
+
+  if (access.expenses)
+    statCards.push(makeCard("🪙", "MATUMIZI", money(monthly.expenses), "", "mel-purple"));
+}
+
+/* =================================
+   DASHBOARD YA NURSERY
+================================= */
+else if (elimuType === "NURSERY") {
+
+  if (access.students)
+    statCards.push(makeCard("🧒", "WATOTO", fmt(students.total), "", "mel-blue"));
+
+  if (access.staff)
+    statCards.push(makeCard("👩‍🏫", "WALIMU", fmt(staff.total), "", "mel-green"));
+
+  if (access.attendance)
+    statCards.push(makeCard("📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange"));
+
+  if (access.academic)
+    statCards.push(makeCard("📊", "MAENDELEO", percent(academic.average), "", "mel-purple"));
+
+  if (access.income)
+    statCards.push(makeCard("💰", "MAPATO", money(monthly.income), "", "mel-teal"));
+}
 
     let html = `
       <div class="mel-dashboard">
         <div class="mel-welcome">
-          <div><h2>KARIBU, ${escapeHTML(fullName)}</h2><p>MUHTASARI WA TAASISI YA ELIMU</p></div>
+<div>
+  <h2>KARIBU, ${escapeHTML(fullName)}</h2>
+  <p>
+    ${
+      elimuType === "TUITION" ? "TUITION MUHTASARI" :
+      elimuType === "DAYCARE" ? "DAYCARE MUHTASARI" :
+      elimuType === "NURSERY" ? "NURSERY MUHTASARI" :
+      "MUHTASARI WA TAASISI YA ELIMU"
+    }
+  </p>
+</div>
           <div class="mel-date">${currentDateLabel()}</div>
         </div>
 
         ${statCards.length ? `<div class="mel-stats">${statCards.join("")}</div>` : ""}
 
-        <div class="mel-grid-two">
-          ${access.academic ? `
-            <section class="mel-panel">
-              <header class="mel-panel-heading"><span>📊 Maendeleo ya Taaluma</span><small>${escapeHTML(academic.year || new Date().getFullYear())}</small></header>
-              ${barChart(academic.classes)}
-            </section>` : ""}
+        <!-- =================================
+     TAARIFA ZA TUITION
+================================= -->
+${elimuType === "TUITION" ? `
+  <div class="mel-grid-two">
+    ${access.academic ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>📊 Maendeleo ya Taaluma</span>
+          <small>${escapeHTML(academic.year || new Date().getFullYear())}</small>
+        </header>
+        ${barChart(academic.classes)}
+      </section>
+    ` : ""}
+
+    ${access.attendance ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>👥 Mahudhurio ya Wanafunzi</span>
+          <small>${escapeHTML(attendance.month || "MUHTASARI")}</small>
+        </header>
+        ${doughnut(attendance)}
+      </section>
+    ` : ""}
+  </div>
+` : ""}
+
+<!-- =================================
+     TAARIFA ZA DAYCARE
+================================= -->
+${elimuType === "DAYCARE" ? `
+  <div class="mel-grid-two">
+
+    ${access.students || access.attendance ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>Muhtasari wa Watoto</span>
+        </header>
+
+        <div class="mel-panel-body">
+          ${access.students ? `
+            <p>Jumla ya watoto:
+              <strong>${fmt(students.total)}</strong>
+            </p>
+          ` : ""}
 
           ${access.attendance ? `
-            <section class="mel-panel">
-              <header class="mel-panel-heading"><span>👥 Mahudhurio ya Wanafunzi</span><small>${escapeHTML(attendance.month || "MUHTASARI")}</small></header>
-              ${doughnut(attendance)}
-            </section>` : ""}
+            <p>Waliohudhuria leo:
+              <strong>${fmt(attendance.present)}</strong>
+            </p>
+          ` : ""}
         </div>
+      </section>
+    ` : ""}
 
-        <div class="mel-grid-two">
-          ${access.income || access.expenses || access.debt ? `
-            <section class="mel-panel">
-              <header class="mel-panel-heading"><span>🪙 Muhtasari wa Fedha</span><small>${escapeHTML(monthly.period || "MWEZI HUU")}</small></header>
-              <table class="mel-finance-table"><tbody>
-                ${access.income ? `<tr><td>Mapato</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
-                ${access.expenses ? `<tr><td>Matumizi</td><td>${escapeHTML(money(monthly.expenses))}</td></tr>` : ""}
-                ${access.debt ? `<tr><td>Madeni</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
-                ${access.income && access.expenses ? `<tr><td>Salio</td><td>${escapeHTML(money(monthly.balance))}</td></tr>` : ""}
-              </tbody></table>
-            </section>` : ""}
+    ${access.staff ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>Walezi na Watumishi</span>
+        </header>
 
-          ${access.income || access.expenses ? `
-            <section class="mel-panel">
-              <header class="mel-panel-heading"><span>📈 Mapato na Matumizi</span><small>MIEZI 6</small></header>
-              ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
-            </section>` : ""}
+        <div class="mel-panel-body">
+          <h3>${fmt(staff.total)}</h3>
+          <p>Jumla ya walezi na watumishi</p>
         </div>
+      </section>
+    ` : ""}
+
+  </div>
+` : ""}
+
+<!-- =================================
+     TAARIFA ZA NURSERY
+================================= -->
+${elimuType === "NURSERY" ? `
+  <div class="mel-grid-two">
+    ${access.academic ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>📚 Maendeleo ya Watoto</span>
+        </header>
+        ${barChart(academic.classes)}
+      </section>
+    ` : ""}
+
+    ${access.attendance ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>📅 Mahudhurio ya Watoto</span>
+        </header>
+        ${doughnut(attendance)}
+      </section>
+    ` : ""}
+  </div>
+` : ""}
+        <!-- =================================
+     FEDHA - TUITION
+================================= -->
+${elimuType === "TUITION" ? `
+  <div class="mel-grid-two">
+    <section class="mel-panel">
+      <header class="mel-panel-heading">
+        <span>💰 Muhtasari wa Ada</span>
+        <small>${escapeHTML(monthly.period || "MWEZI HUU")}</small>
+      </header>
+      <table class="mel-finance-table">
+        <tbody>
+          ${access.income ? `<tr><td>Mapato ya Ada</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
+          ${access.debt ? `<tr><td>Madeni ya Ada</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
+          ${access.income && access.expenses ? `<tr><td>Salio</td><td>${escapeHTML(money(monthly.balance))}</td></tr>` : ""}
+        </tbody>
+      </table>
+    </section>
+
+    ${access.income ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>📈 Mapato na Matumizi</span>
+          <small>MIEZI 6</small>
+        </header>
+        ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
+      </section>
+    ` : ""}
+  </div>
+` : ""}
+
+<!-- =================================
+     FEDHA - DAYCARE
+================================= -->
+${elimuType === "DAYCARE" ? `
+  <div class="mel-grid-two">
+    <section class="mel-panel">
+      <header class="mel-panel-heading">
+        <span>💰 Fedha za Daycare</span>
+      </header>
+      <table class="mel-finance-table">
+        <tbody>
+          ${access.income ? `<tr><td>Mapato</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
+          ${access.expenses ? `<tr><td>Matumizi</td><td>${escapeHTML(money(monthly.expenses))}</td></tr>` : ""}
+          ${access.debt ? `<tr><td>Madeni</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
+        </tbody>
+      </table>
+    </section>
+
+    ${access.income || access.expenses ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>📊 Mwelekeo wa Fedha</span>
+        </header>
+        ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
+      </section>
+    ` : ""}
+  </div>
+` : ""}
+
+<!-- =================================
+     FEDHA - NURSERY
+================================= -->
+${elimuType === "NURSERY" ? `
+  <div class="mel-grid-two">
+    <section class="mel-panel">
+      <header class="mel-panel-heading">
+        <span>💰 Muhtasari wa Fedha</span>
+      </header>
+      <table class="mel-finance-table">
+        <tbody>
+          ${access.income ? `<tr><td>Mapato</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
+          ${access.expenses ? `<tr><td>Matumizi</td><td>${escapeHTML(money(monthly.expenses))}</td></tr>` : ""}
+          ${access.debt ? `<tr><td>Madeni</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
+        </tbody>
+      </table>
+    </section>
+
+    ${access.income || access.expenses ? `
+      <section class="mel-panel">
+        <header class="mel-panel-heading">
+          <span>📈 Mapato na Matumizi</span>
+        </header>
+        ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
+      </section>
+    ` : ""}
+  </div>
+` : ""}
 
         <div class="mel-bottom-grid">
           ${access.announcements ? listPanel("Matangazo Muhimu", "📣", data.announcements, "HAKUNA MATANGAZO KWA SASA.", "announcements") : ""}
           ${listPanel("Taarifa Zinazohitaji Uangalizi", "⚡", data.alerts, "HAKUNA TAHADHARI MPYA.", "alerts")}
-          <section class="mel-panel">
-            <header class="mel-panel-heading"><span>▦ Huduma za Haraka</span></header>
-            <div class="mel-quick-grid">
-              ${access.students ? `<button class="mel-quick-link" data-module="WANAFUNZI">🎓<br>Wanafunzi</button>` : ""}
-              ${access.staff ? `<button class="mel-quick-link" data-module="WATUMISHI">👥<br>Watumishi</button>` : ""}
-              ${access.academic ? `<button class="mel-quick-link" data-module="TAALUMA">📊<br>Taaluma</button>` : ""}
-              ${access.attendance ? `<button class="mel-quick-link" data-module="MAHUDHURIO">📅<br>Mahudhurio</button>` : ""}
-              ${access.income || access.expenses ? `<button class="mel-quick-link" data-module="MALIPO">🪙<br>Fedha</button>` : ""}
-              ${access.announcements ? `<button class="mel-quick-link" data-module="TAARIFA">📄<br>Taarifa</button>` : ""}
-            </div>
-          </section>
+        <section class="mel-panel">
+  <header class="mel-panel-heading">
+    <span>▦ HUDUMA ZA HARAKA</span>
+  </header>
+
+  <div class="mel-quick-grid">
+
+    ${access.students ? `
+      <button class="mel-quick-link" data-module="WANAFUNZI">
+        🎓<br>Wanafunzi
+      </button>
+    ` : ""}
+
+    ${elimuType !== "DAYCARE" && access.academic ? `
+      <button class="mel-quick-link" data-module="TAALUMA">
+        📊<br>Taaluma
+      </button>
+    ` : ""}
+
+    ${access.attendance ? `
+      <button class="mel-quick-link" data-module="MAHUDHURIO">
+        📅<br>Mahudhurio
+      </button>
+    ` : ""}
+
+    ${access.staff ? `
+      <button class="mel-quick-link" data-module="WATUMISHI">
+        👥<br>Watumishi
+      </button>
+    ` : ""}
+
+    ${access.income || access.expenses ? `
+      <button class="mel-quick-link" data-module="MALIPO">
+        💰<br>Fedha
+      </button>
+    ` : ""}
+
+    ${access.announcements ? `
+      <button class="mel-quick-link" data-module="TAARIFA">
+        📄<br>Taarifa
+      </button>
+    ` : ""}
+
+  </div>
+</section>
         </div>
       </div>
     `;
