@@ -2648,125 +2648,243 @@ function showServiceDashboard() {
 ================================= */
 function renderModulePage() {
   const workspace = $("moduleWorkspace");
+
+  workspace.replaceChildren();
+
   switch (selectedMenu) {
 
+    /* =========================
+       DASHBOARD
+    ========================= */
     case "MUHTASARI":
 
-  // DASHBOARD YA ELIMU
-  if (selectedService === "ELIMU") {
+      // DASHBOARD ZA ELIMU
+      if (selectedService === "ELIMU") {
 
-    if (typeof window.renderMuhtasariElimuPage === "function") {
+        // EXAM RMS INA DASHBOARD YAKE
+        if (selectedModule === "EXAM RMS") {
+          workspace.innerHTML = `
+            <section class="section-panel">
+              <h3>EXAM RMS</h3>
+              <p>
+                Eneo la usimamizi wa mitihani na matokeo.
+                Dashboard yake itaunganishwa hapa.
+              </p>
+            </section>
+          `;
+          return;
+        }
 
-      window.renderMuhtasariElimuPage(
-        workspace,
-        {},
-        selectedModule
-      );
+        // TUITION, DAYCARE NA NURSERY
+        if (
+          ["TUITION", "DAYCARE", "NURSERY"]
+          .includes(selectedModule)
+        ) {
 
-    } else {
-      workspace.textContent =
-        "muhtasarielimu.js haijapakiwa vizuri.";
-    }
+          if (
+            typeof window.renderMuhtasariElimuPage === "function"
+          ) {
 
-    return;
-  }
+            window.renderMuhtasariElimuPage(
+              workspace,
+              {},
+              selectedModule
+            );
 
-  // DASHBOARD YA BIASHARA
-  if (
-    selectedService === "BIASHARA" &&
-    selectedModule === "BIASHARA"
-  ) {
+          } else {
+            workspace.textContent =
+              "muhtasarielimu.js haijapakiwa vizuri.";
+          }
 
-    if (typeof renderBiasharaDashboard === "function") {
-      renderBiasharaDashboard(workspace);
-    } else {
-      workspace.textContent =
-        "biashara.js haijapakiwa vizuri.";
-    }
+          return;
+        }
+      }
 
-    return;
-  }
+      // DASHBOARD YA BIASHARA
+      if (
+        selectedService === "BIASHARA" &&
+        selectedModule === "BIASHARA"
+      ) {
 
-  // DASHBOARD YA KAWAIDA
-  if (typeof renderMuhtasariPage === "function") {
-    renderMuhtasariPage(workspace);
-  }
+        if (typeof renderBiasharaDashboard === "function") {
+          renderBiasharaDashboard(workspace);
+        } else {
+          workspace.textContent =
+            "biashara.js haijapakiwa vizuri.";
+        }
 
-  return;
+        return;
+      }
 
+      // DASHBOARD ZA HUDUMA NYINGINE
+      if (typeof renderMuhtasariPage === "function") {
+        renderMuhtasariPage(workspace);
+      } else {
+        workspace.textContent =
+          "Dashboard haijapatikana.";
+      }
+
+      return;
+
+
+    /* =========================
+       WANAFUNZI / WATOTO
+    ========================= */
     case "WANAFUNZI":
     case "WATOTO":
+
       if (typeof renderWanafunziPage === "function") {
         renderWanafunziPage(workspace);
+      } else {
+        workspace.textContent =
+          "wanafunzit.js haijapakiwa vizuri.";
       }
+
       return;
 
+
+    /* =========================
+       WATUMISHI
+    ========================= */
     case "WATUMISHI":
+
       if (typeof renderWatumishiPage === "function") {
-    renderWatumishiPage(workspace);
+        renderWatumishiPage(workspace);
+      } else {
+        workspace.textContent =
+          "watumishi.js haijapakiwa vizuri.";
       }
+
       return;
 
+
+    /* =========================
+       MAHUDHURIO
+    ========================= */
     case "MAHUDHURIO":
+
       if (typeof renderMahudhurioPage === "function") {
         renderMahudhurioPage(workspace);
+      } else {
+        workspace.textContent =
+          "mahudhurio.js haijapakiwa vizuri.";
       }
+
       return;
 
+
+    /* =========================
+       TAALUMA
+    ========================= */
     case "TAALUMA":
+
       if (typeof renderTaalumaPage === "function") {
         renderTaalumaPage(workspace);
+      } else {
+        workspace.textContent =
+          "taaluma.js haijapakiwa vizuri.";
       }
+
       return;
 
+
+    /* =========================
+       MALIPO / MATUMIZI
+    ========================= */
     case "MALIPO":
     case "MATUMIZI":
+
       if (typeof window.renderFedhaPage === "function") {
         window.renderFedhaPage(workspace);
       } else {
         workspace.textContent =
           "fedha1.js haijapakiwa vizuri.";
       }
+
       return;
 
+
+    /* =========================
+       MPANGILIO
+    ========================= */
     case "MPANGILIO":
+
       if (typeof renderMpangilioPage === "function") {
         renderMpangilioPage(workspace);
       } else {
         workspace.textContent =
           "mpangilio.js haijapakiwa vizuri.";
       }
+
       return;
 
+
+    /* =========================
+       TAARIFA
+    ========================= */
     case "TAARIFA":
-  if (selectedService === "ELIMU") {
-    if (typeof window.renderTaarifaelimuPage === "function") { window.renderTaarifaelimuPage(workspace);
-    } else {
-      workspace.textContent =
-        "taarifaelimu.js haijapakiwa vizuri.";
-    }
-  }
+
+      if (
+        selectedService === "ELIMU" &&
+        typeof window.renderTaarifaelimuPage === "function"
+      ) {
+
+        window.renderTaarifaelimuPage(workspace);
+
+      } else {
+
+        workspace.innerHTML = `
+          <section class="section-panel">
+            <h3>TAARIFA</h3>
+            <p>
+              Eneo la taarifa za huduma hii litaunganishwa hapa.
+            </p>
+          </section>
+        `;
+
+      }
+
       return;
+
+
+    /* =========================
+       MENYU ZA EXAM RMS
+    ========================= */
+    case "WEKA TAARIFA":
+    case "UCHAKATAJI":
+    case "MATOKEO":
+    case "RIPOTI":
 
       workspace.innerHTML = `
         <section class="section-panel">
           <h3>${selectedMenu}</h3>
-          <p>Sehemu ya taarifa na tathmini itaandaliwa hapa.</p>
+          <p>
+            Eneo la ${selectedMenu} la EXAM RMS.
+          </p>
         </section>
       `;
+
       return;
 
+
+    /* =========================
+       MENYU NYINGINE
+    ========================= */
     default:
 
       workspace.innerHTML = `
         <section class="section-panel">
           <h3>${selectedMenu}</h3>
-          <p>Ukurasa huu bado haujaunganishwa.</p>
+          <p>
+            Ukurasa huu bado haujaunganishwa.
+          </p>
         </section>
       `;
+
+      return;
+
   }
 }
-
     /* PAZIA LA MENYU */
     function openDrawer() {
       buildDrawerMenu();
