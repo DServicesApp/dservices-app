@@ -2645,16 +2645,21 @@ function renderModulePage() {
     case "MUHTASARI":
 
       // DASHBOARD YA ELIMU
-      if (selectedService === "ELIMU") {
+if (selectedService === "ELIMU") {
 
-        if (typeof window.renderMuhtasariElimuPage === "function") {
-          window.renderMuhtasariElimuPage(workspace);
-        } else {
-          workspace.textContent =
-            "muhtasarielimu.js haijapakiwa vizuri.";
-        }
+  if (typeof window.renderMuhtasariElimuPage === "function") {
 
-      }
+    window.renderMuhtasariElimuPage(
+      workspace,
+      {},
+      selectedModule
+    );
+  } else {
+    workspace.textContent =
+      "muhtasarielimu.js haijapakiwa vizuri.";
+
+  }
+}
 
       // DASHBOARD YA BIASHARA
       else if (
