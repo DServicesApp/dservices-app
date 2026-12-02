@@ -215,86 +215,67 @@ Kwa sasa data zinatunzwa kwenye DB ya muda
      4. MAIN PAGE
   ================================== */
   function renderTaalumaPage(container) {
-    if (!container) return;
+  if (!container) return;
 
-    workspace = container;
-    currentPage = "HOME";
+  workspace = container;
+  currentPage = "HOME";
 
-    injectStyles();
+  injectStyles();
 
-    workspace.innerHTML = `
-      <section class="taaluma-container">
+  workspace.innerHTML = `
+    <section class="taaluma-container">
 
-        <div class="card-actions">
+      <div class="card-actions">
 
-          ${createCard(
-            "RATIBA YA MASOMO",
-            "Ratiba za vipindi",
-            "RATIBA_MASOMO"
-          )}
+        ${createCard(
+          "RATIBA YA MASOMO",
+          "Ona ratiba kamili ya masomo",
+          "RATIBA_MASOMO"
+        )}
 
-          ${createCard(
-            "RATIBA YA MITIHANI",
-            "Ratiba za mitihani",
-            "RATIBA_MITIHANI"
-          )}
+        ${createCard(
+          "RATIBA YA MITIHANI",
+          "Ona ratiba kamili ya mitihani",
+          "RATIBA_MITIHANI"
+        )}
 
-          ${createCard(
-            "SAJILI DARASA",
-            "Usajili wa madarasa",
-            "DARASA"
-          )}
+        ${createCard(
+          "SAJILI DSM",
+          "Darasa, somo, mtihani na majukumu",
+          "SAJILI_DSM"
+        )}
 
-          ${createCard(
-            "SAJILI MASOMO/MITIHANI",
-            "Usajili wa masomo/mitihani",
-            "MASOMO/MITIHANI"
-          )}
+        ${createCard(
+          "WEKA RATIBA",
+          "Ratiba za masomo na mitihani",
+          "WEKA_RATIBA"
+        )}
 
-          ${createCard(
-            "SAJILI MAJUKUMU",
-            "Walimu na majukumu",
-            "MAJUKUMU"
-          )}
+        ${createCard(
+          "WEKA ALAMA",
+          "Ingiza alama za wanafunzi",
+          "ALAMA"
+        )}
 
-          ${createCard(
-            "WEKA RATIBA MASOMO",
-            "Panga vipindi",
-            "WEKA_RATIBA_MASOMO"
-          )}
+        ${createCard(
+          "MATOKEO DARASA",
+          "Matokeo ya darasa",
+          "MATOKEO_DARASA"
+        )}
 
-          ${createCard(
-            "WEKA RATIBA MITIHANI",
-            "Panga mitihani",
-            "WEKA_RATIBA_MITIHANI"
-          )}
+        ${createCard(
+          "MATOKEO MWANAFUNZI",
+          "Matokeo ya mwanafunzi",
+          "MATOKEO_MWANAFUNZI"
+        )}
 
-          ${createCard(
-            "WEKA ALAMA",
-            "Ingiza alama za wanafunzi",
-            "ALAMA"
-          )}
+      </div>
 
-          ${createCard(
-            "MATOKEO DARASA",
-            "Ripoti ya darasa",
-            "MATOKEO_DARASA"
-          )}
+      <div id="taalumaWorkspace"></div>
 
-          ${createCard(
-            "MATOKEO MWANAFUNZI",
-            "Ripoti ya mwanafunzi",
-            "MATOKEO_MWANAFUNZI"
-          )}
-
-        </div>
-
-        <div id="taalumaWorkspace"></div>
-
-      </section>
-    `;
-
-  }
+    </section>
+  `;
+}
 
   function createCard(title, description, action) {
 
@@ -333,27 +314,32 @@ Kwa sasa data zinatunzwa kwenye DB ya muda
 
   if (!area) return;
 
-  // FICHA CARD ZOTE
   if (cards) {
     cards.style.display = "none";
   }
 
   const pages = {
 
+    SAJILI_DSM: formSajiliDSM,
+
     DARASA: formDarasa,
+
     MASOMO: formMasomo,
+
     "MASOMO/MITIHANI": formMasomo,
+
     MAJUKUMU: formMajukumu,
 
-    WEKA_RATIBA_MASOMO: formRatibaMasomo,
-    WEKA_RATIBA_MITIHANI: formRatibaMitihani,
+    WEKA_RATIBA: formWekaRatiba,
 
     RATIBA_MASOMO: () => viewRatiba("MASOMO"),
+
     RATIBA_MITIHANI: () => viewRatiba("MITIHANI"),
 
     ALAMA: formAlama,
 
     MATOKEO_DARASA: resultsDarasa,
+
     MATOKEO_MWANAFUNZI: resultsMwanafunzi
 
   };
@@ -363,12 +349,13 @@ Kwa sasa data zinatunzwa kwenye DB ya muda
     area.innerHTML = pages[page]();
 
     loadPageData(page);
+
   }
+
   area.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
-
 }
 
   function pageHeader(title) {
@@ -404,6 +391,98 @@ Kwa sasa data zinatunzwa kwenye DB ya muda
     cards.style.display = "grid";
   }
   currentPage = "HOME";
+}
+/* =================================
+   SAJILI DSM
+================================= */
+function formSajiliDSM() {
+
+  const mwaka = new Date().getFullYear();
+
+  return `
+    ${pageHeader("SAJILI DRS/SOMO/MTIHANI/MAJUKUM")}
+
+    <div class="taaluma-form">
+
+      <div class="tal-top-filters">
+
+        <select id="talDSMYear">
+          ${createYearOptions(mwaka)}
+        </select>
+
+        <select id="talDSMClass">
+          <option value="">DRS</option>
+        </select>
+
+        <select id="talDSMType"
+          onchange="taalumaDSMOpenForm()">
+
+          <option value="">CHAGUA</option>
+          <option value="DARASA">DARASA</option>
+          <option value="SOMO">SOMO</option>
+          <option value="MTIHANI">MTIHANI</option>
+          <option value="MAJUKUMU">MAJUKUMU</option>
+
+        </select>
+
+      </div>
+
+      <div id="talDSMFormArea"></div>
+
+    </div>
+  `;
+}
+
+function createYearOptions(selectedYear) {
+
+  let html = "";
+
+  for (
+    let year = selectedYear - 2;
+    year <= selectedYear + 2;
+    year++
+  ) {
+
+    html += `
+      <option value="${year}"
+        ${year === selectedYear ? "selected" : ""}>
+        ${year}
+      </option>
+    `;
+  }
+
+  return html;
+}
+
+function taalumaDSMOpenForm() {
+
+  const type = document.getElementById(
+    "talDSMType"
+  ).value;
+
+  const area = document.getElementById(
+    "talDSMFormArea"
+  );
+
+  if (!area) return;
+
+  area.innerHTML = "";
+
+  if (type === "DARASA") {
+    area.innerHTML = formDarasa();
+  }
+
+  if (type === "SOMO" || type === "MTIHANI") {
+    area.innerHTML = formMasomo();
+
+    loadPageData("MASOMO");
+  }
+
+  if (type === "MAJUKUMU") {
+    area.innerHTML = formMajukumu();
+
+    loadPageData("MAJUKUMU");
+  }
 }
 
   /* ==================================
@@ -699,7 +778,6 @@ function taalumaExamRow(index) {
 /* ===================================
    KUONGEZA SOMO
 ==================================== */
-
 function taalumaAddSubject() {
 
   const area = document.getElementById(
@@ -1055,6 +1133,320 @@ async function taalumaSaveExams() {
       taalumaOpen("MAJUKUMU");
     }
   }
+/* =================================
+   WEKA RATIBA
+================================= */
+function formWekaRatiba() {
+
+  return `
+    ${pageHeader("WEKA RATIBA YA MASOMO/MTIHANI")}
+
+    <div class="taaluma-form">
+
+      <div class="tal-top-filters">
+
+        <select id="talWekaYear">
+          ${createYearOptions(new Date().getFullYear())}
+        </select>
+
+        <select id="talWekaClass">
+          <option value="">DRS</option>
+        </select>
+
+        <select id="talWekaType"
+          onchange="taalumaOpenWekaRatibaForm()">
+
+          <option value="">CHAGUA</option>
+          <option value="MASOMO">MASOMO</option>
+          <option value="MITIHANI">MITIHANI</option>
+
+        </select>
+
+      </div>
+
+      <div id="talWekaRatibaArea"></div>
+
+    </div>
+  `;
+}
+
+function taalumaOpenWekaRatibaForm() {
+
+  const type = document.getElementById(
+    "talWekaType"
+  ).value;
+
+  const area = document.getElementById(
+    "talWekaRatibaArea"
+  );
+
+  if (!area) return;
+
+  area.innerHTML = "";
+
+  if (!type) return;
+
+  const mwaka = document.getElementById(
+    "talWekaYear"
+  ).value;
+
+  const darasa = document.getElementById(
+    "talWekaClass"
+  ).value;
+
+  if (!darasa) {
+    alert("Chagua darasa kwanza.");
+    document.getElementById("talWekaType").value = "";
+    return;
+  }
+
+  area.innerHTML = `
+    <div class="tal-sajili-box">
+
+      <h4>
+        RATIBA YA ${type} -
+        ${escapeHTML(getClassName(darasa))}
+      </h4>
+
+      <div style="overflow-x:auto">
+
+        <table class="taaluma-table">
+
+          <thead>
+            <tr>
+              <th>SIKU</th>
+              <th>SOMO</th>
+              <th>KUANZA</th>
+              <th>MWISHO</th>
+              <th></th>
+            </tr>
+          </thead>
+
+          <tbody id="talRatibaRows">
+
+            ${taalumaRatibaRow(type)}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <button type="button"
+        class="tal-add-button"
+        onclick="taalumaAddRatibaRow()">
+        + ONGEZA ROW
+      </button>
+
+      <button type="button"
+        onclick="taalumaSaveRatibaRows()">
+        HIFADHI
+      </button>
+
+    </div>
+  `;
+  
+  taalumaLoadRatibaSubjects(darasa);
+}
+
+function taalumaRatibaRow(type) {
+
+  const id = uid();
+
+  return `
+    <tr data-ratiba-row="${id}">
+
+      <td>
+        <select class="tal-row-day">
+          <option value="">SIKU</option>
+          <option>JUMATATU</option>
+          <option>JUMANNE</option>
+          <option>JUMATANO</option>
+          <option>ALHAMISI</option>
+          <option>IJUMAA</option>
+          <option>JUMAMOSI</option>
+        </select>
+      </td>
+
+      <td>
+        <select class="tal-row-subject">
+          <option value="">SOMO</option>
+        </select>
+      </td>
+
+      <td>
+        <input type="time"
+          class="tal-row-start">
+      </td>
+
+      <td>
+        <input type="time"
+          class="tal-row-end">
+      </td>
+
+      <td>
+        <button type="button"
+          onclick="this.closest('tr').remove()">
+          X
+        </button>
+      </td>
+
+    </tr>
+  `;
+}
+
+function taalumaAddRatibaRow() {
+
+  const type = document.getElementById(
+    "talWekaType"
+  ).value;
+
+  const tbody = document.getElementById(
+    "talRatibaRows"
+  );
+
+  if (!tbody) return;
+
+  tbody.insertAdjacentHTML(
+    "beforeend",
+    taalumaRatibaRow(type)
+  );
+
+  const darasa = document.getElementById(
+    "talWekaClass"
+  ).value;
+
+  taalumaLoadRatibaSubjects(darasa);
+}
+
+function taalumaLoadRatibaSubjects(darasa) {
+
+  document.querySelectorAll(
+    ".tal-row-subject"
+  ).forEach(select => {
+
+    select.innerHTML = `
+      <option value="">CHAGUA SOMO</option>
+    `;
+
+    if (!darasa) return;
+
+    // Tafuta masomo yaliyounganishwa na darasa
+    const linkedSubjects = DB.masomoDarasa.filter(item => {
+
+      return String(
+        item.ID_DARASA || item.DARASA_ID || item.DARASA || ""
+      ) === String(darasa);
+
+    });
+
+    // Chukua ID za masomo husika
+    const subjectIds = linkedSubjects.map(item =>
+      String(item.ID_SOMO || item.SOMO_ID || "")
+    );
+
+    // Tafuta majina ya masomo
+    const subjects = DB.masomo.filter(item => {
+
+      const id = String(item.ID_SOMO || item.ID || "");
+
+      return subjectIds.includes(id);
+
+    });
+
+    subjects.forEach(item => {
+
+      const option = document.createElement("option");
+
+      option.value = item.ID_SOMO || item.ID;
+
+      option.textContent = item.JINA_LA_SOMO || "";
+
+      select.appendChild(option);
+
+    });
+
+  });
+}
+async function taalumaSaveRatibaRows() {
+  const mwaka = document.getElementById(
+    "talWekaYear"
+  ).value;
+
+  const darasa = document.getElementById(
+    "talWekaClass"
+  ).value;
+
+  const type = document.getElementById(
+    "talWekaType"
+  ).value;
+
+  const rows = [
+    ...document.querySelectorAll(
+      "#talRatibaRows tr"
+    )
+  ];
+
+  if (!mwaka || !darasa || !type || !rows.length) {
+    alert("Kamilisha uchaguzi wa mwaka, darasa na aina ya ratiba.");
+    return;
+  }
+
+  const records = [];
+
+  for (const row of rows) {
+
+    const siku = row.querySelector(
+      ".tal-row-day"
+    ).value;
+
+    const somo = row.querySelector(
+      ".tal-row-subject"
+    ).value;
+
+    const mwanzo = row.querySelector(
+      ".tal-row-start"
+    ).value;
+
+    const mwisho = row.querySelector(
+      ".tal-row-end"
+    ).value;
+
+    if (!siku || !somo || !mwanzo || !mwisho) {
+      alert("Jaza taarifa zote kwenye kila row.");
+      return;
+    }
+
+    if (mwanzo >= mwisho) {
+      alert("Muda wa mwisho lazima uwe baada ya muda wa kuanza.");
+      return;
+    }
+
+    records.push({
+      MWAKA: mwaka,
+      ID_DARASA: darasa,
+      ID_SOMO: somo,
+      SIKU: siku,
+      MWANZO: mwanzo,
+      MWISHO: mwisho
+    });
+  }
+
+  const recordType = type === "MASOMO"
+    ? "RATIBA_MASOMO"
+    : "RATIBA_MITIHANI";
+
+  for (const record of records) {
+
+    const ok = await saveRecord(recordType, record);
+
+    if (!ok) return;
+  }
+
+  alert("Ratiba imehifadhiwa kikamilifu.");
+
+  taalumaOpen("WEKA_RATIBA");
+}
 
   /* =================================
    9. RATIBA ZA MASOMO
@@ -1662,87 +2054,10 @@ function getGrade(mark, darasa) {
 
 
 
-/* =================================
-   KUKOKOTOA DARAJA
-==================================== */
-function taalumaCalculateGrade(input) {
-
-  const mark = Number(input.value);
-
-  const gradeCell = input.closest("tr")
-    .querySelector(".tal-alama-grade");
-
-  if (input.value === "") {
-
-    gradeCell.textContent = "-";
-    return;
-
-  }
-
-  if (!Number.isFinite(mark) || mark < 0 || mark > 100) {
-
-    gradeCell.textContent = "!";
-    return;
-
-  }
-
-  const darasa = document.getElementById(
-    "talAlamaDarasa"
-  ).value;
-
-  gradeCell.textContent = getGrade(mark, darasa);
-
-}
-
-
-/* =================================
-   KUPATA DARAJA KUTOKA DB.MADARAJA
-==================================== */
-function getGrade(mark, darasa) {
-
-  const madaraja = (DB.madaraja || [])
-    .filter(item => {
-
-      const classId = String(
-        item.DARASA || item.ID_DARASA || ""
-      );
-
-      return (
-        !classId ||
-        classId === String(darasa)
-      );
-
-    })
-    .sort((a, b) => {
-
-      return Number(a.ALAMA_KUANZIA) -
-             Number(b.ALAMA_KUANZIA);
-
-    });
-
-  const found = madaraja.find(item => {
-
-    const kuanzia = Number(item.ALAMA_KUANZIA);
-    const hadi = Number(item.ALAMA_HADI);
-
-    return (
-      mark >= kuanzia &&
-      mark <= hadi
-    );
-
-  });
-
-  return found
-    ? String(found.DARAJA || "-")
-    : "-";
-
-}
-
 
 /* =================================
    KUHIFADHI ALAMA
 ==================================== */
-
 async function taalumaSaveAlama() {
 
   const mwaka = document.getElementById(
@@ -2031,7 +2346,6 @@ async function taalumaSaveAlama() {
   /* ===================================
      13. MATOKEO YA MWANAFUNZI
   ==================================== */
-
   function resultsMwanafunzi() {
 
     return `
@@ -2315,31 +2629,131 @@ async function taalumaSaveAlama() {
   =============================== */
   function viewRatiba(type) {
 
-    const title = type === "MASOMO"
-      ? "RATIBA YA MASOMO"
-      : "RATIBA YA MITIHANI";
+  const title = type === "MASOMO"
+    ? "RATIBA YA MASOMO"
+    : "RATIBA YA MITIHANI";
 
-    return `
-      ${pageHeader(title)}
+  return `
+    ${pageHeader(title)}
 
-      <div class="taaluma-form">
+    <div class="taaluma-form">
 
-        <label>DARASA</label>
+      <div class="tal-top-filters">
 
-        <select id="viewRatibaClass">
-          <option value="">MADARASA YOTE</option>
+        <select id="viewRatibaYear"
+          onchange="taalumaShowFullRatiba('${type}')">
+
+          ${createYearOptions(new Date().getFullYear())}
+
         </select>
 
-        <div id="viewRatibaTable"></div>
+        <select id="viewRatibaClass"
+          onchange="taalumaShowFullRatiba('${type}')">
 
-        <button onclick="taalumaPrintReport()">
-          PAKUA
-        </button>
+          <option value="">DRS</option>
+
+        </select>
+
+        <select id="viewRatibaType"
+          onchange="taalumaShowFullRatiba('${type}')">
+
+          <option value="">CHAGUA</option>
+          <option value="YOTE">YOTE</option>
+          <option value="JUMATATU">JUMATATU</option>
+          <option value="JUMANNE">JUMANNE</option>
+          <option value="JUMATANO">JUMATANO</option>
+          <option value="ALHAMISI">ALHAMISI</option>
+          <option value="IJUMAA">IJUMAA</option>
+          <option value="JUMAMOSI">JUMAMOSI</option>
+
+        </select>
 
       </div>
-    `;
-  }
 
+      <div id="viewRatibaTable"></div>
+
+    </div>
+  `;
+}
+
+function taalumaShowFullRatiba(type) {
+
+  const mwaka = document.getElementById(
+    "viewRatibaYear"
+  ).value;
+
+  const darasa = document.getElementById(
+    "viewRatibaClass"
+  ).value;
+
+  const siku = document.getElementById(
+    "viewRatibaType"
+  ).value;
+
+  const area = document.getElementById(
+    "viewRatibaTable"
+  );
+
+  const key = type === "MASOMO"
+    ? "ratibaMasomo"
+    : "ratibaMitihani";
+
+  const records = (DB[key] || []).filter(item => {
+
+    return (
+      String(item.MWAKA || item.MWAKA_WA_MASOMO || "") === String(mwaka) &&
+      String(item.ID_DARASA || item.DARASA || "") === String(darasa) &&
+      (!siku || siku === "YOTE" || String(item.SIKU || "") === siku)
+    );
+
+  });
+
+  const rows = records.map((item, index) => {
+
+    return `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${escapeHTML(item.SIKU || "")}</td>
+        <td>${escapeHTML(getSubjectName(item.ID_SOMO || item.SOMO))}</td>
+        <td>${escapeHTML(item.MWANZO || "")}</td>
+        <td>${escapeHTML(item.MWISHO || "")}</td>
+      </tr>
+    `;
+
+  }).join("");
+
+  area.innerHTML = `
+    <div style="overflow-x:auto">
+
+      <table class="taaluma-table">
+
+        <thead>
+          <tr>
+            <th>NA.</th>
+            <th>SIKU</th>
+            <th>SOMO</th>
+            <th>KUANZA</th>
+            <th>MWISHO</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          ${rows || `
+            <tr>
+              <td colspan="5">
+                HAKUNA RATIBA ILIYOPATIKANA.
+              </td>
+            </tr>
+          `}
+
+        </tbody>
+
+      </table>
+
+    </div>
+  `;
+}
   /* ==================================
      16. DATA HELPERS
   =================================== */
@@ -2433,6 +2847,12 @@ async function loadPageData(page) {
     "JINA_LA_DARASA"
   );
 
+fillSelect(
+  "talWekaClass",
+  DB.madarasa,
+  "ID_DARASA",
+  "JINA_LA_DARASA"
+);
   fillSelect(
     "talMtihaniDarasa",
     DB.madarasa,
@@ -2593,6 +3013,47 @@ async function loadPageData(page) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   width: 100%;
+}
+.tal-top-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.tal-top-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.taaluma-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.taaluma-table th,
+.taaluma-table td {
+  border: 1px solid #ccc;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.taaluma-table input,
+.taaluma-table select {
+  width: 100%;
+  min-width: 65px;
+  padding: 7px 3px;
+  box-sizing: border-box;
+  font-size: 11px;
 }
 
 .taaluma-filter-grid select {
@@ -2925,3 +3386,17 @@ window.taalumaAddExam = taalumaAddExam;
 window.taalumaSaveSubjects = taalumaSaveSubjects;
 window.taalumaSaveExams = taalumaSaveExams;
 })();
+
+window.taalumaDSMOpenForm = taalumaDSMOpenForm;
+
+window.taalumaOpenWekaRatibaForm =
+  taalumaOpenWekaRatibaForm;
+
+window.taalumaAddRatibaRow =
+  taalumaAddRatibaRow;
+
+window.taalumaSaveRatibaRows =
+  taalumaSaveRatibaRows;
+
+window.taalumaShowFullRatiba =
+  taalumaShowFullRatiba;
