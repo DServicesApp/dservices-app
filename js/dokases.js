@@ -423,7 +423,7 @@
 
             <div>
 
-              <h3>JUMLA YA WATUMIAJI</h3>
+              <h3>JUMLA WATUMIAJI</h3>
 
               <strong id="dkUsers">—</strong>
 
@@ -457,7 +457,7 @@
 
             <div>
 
-              <h3>AKAUNTI ZILIZOSIMAMA</h3>
+              <h3>AKAUNTI ZISIZOHAI</h3>
 
               <strong id="dkSuspendedAccounts">—</strong>
 
@@ -512,7 +512,7 @@
 
               <strong id="dkRevenue">—</strong>
 
-              <small>Mapato ya jumla</small>
+              <small>Mapato jumla</small>
 
             </div>
 
@@ -584,9 +584,8 @@
         </div>
 
 
-        <!-- AKAUNTI MPYA NA TAHADHARI -->
+     <!-- AKAUNTI MPYA NA TAHADHARI -->
         <div class="dk-panels">
-
 
           <section class="dk-panel">
 
@@ -805,9 +804,7 @@
   /* ================================
      6. KUPATA TAARIFA ZA DASHBOARD
   ================================= */
-
   async function loadDashboardData() {
-
     if (DOKASES.loading) return;
 
     if (!navigator.onLine) {
