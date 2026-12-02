@@ -661,10 +661,6 @@ function showWanafunziForm() {
 
                 <option value="MWAKA">MWAKA</option>
 
-                <option value="MALIPO KAMILI">
-                  MALIPO KAMILI
-                </option>
-
               </select>
 
             </div>
