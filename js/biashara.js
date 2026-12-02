@@ -191,42 +191,33 @@
   ============================== */
   function renderHTML() {
     const data = getDashboardData();
-
     return `
 
       <div id="biasharaRoot">
 
         <!-- FILTERS -->
 
-        <div class="bi-filter-section">
+<div class="bi-filter-section">
 
-          <div class="bi-filter-title">
-            BIASHARA MUHTASARI 
-          </div>
+  <div class="bi-filter-title">
 
-          <div class="bi-filters">
+    BIASHARA MUHTASARI
 
-            <div class="bi-filter-item">
+    <select id="biasharaYear" class="bi-year-select">
+      ${getYears()}
+    </select>
 
-              <label>MWAKA</label>
+  </div>
 
-              <select id="biasharaYear">
-                ${getYears()}
-              </select>
+  <div class="bi-month-wrapper">
 
-            </div>
+    <select id="biasharaMonth" class="bi-month-select">
+      ${getMonths()}
+    </select>
 
-            <div class="bi-filter-item">
+  </div>
 
-              <label>MWEZI</label>
-
-              <select id="biasharaMonth">
-                ${getMonths()}
-              </select>
-
-            </div>
-
-          </div>
+</div>
 
         </div>
 
@@ -354,28 +345,48 @@
         box-sizing: border-box;
       }
 
-      .bi-filter-section {
-        margin-bottom: 13px;
-      }
+      /* FILTER SECTION */
 
-      .bi-filter-title {
-        font-size: 16px;
-        font-weight: 800;
-        color: #4b5320;
-        margin-bottom: 12px;
-      }
+.bi-filter-section {
+  margin-bottom: 14px;
+}
 
-      .bi-filters {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
+.bi-filter-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #4b5320;
+  margin-bottom: 3px;
+}
 
-      .bi-filter-item {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-      }
+.bi-year-select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #4b5320;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 2px;
+  max-width: 105px;
+}
+
+.bi-month-wrapper {
+  margin-top: 2px;
+}
+
+.bi-month-select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f28c28;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 3px 0;
+  cursor: pointer;
+}
 
       .bi-filter-item label {
         font-size: 11px;
