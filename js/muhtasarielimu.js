@@ -488,152 +488,81 @@ ${elimuType === "NURSERY" ? `
     ` : ""}
   </div>
 ` : ""}
-        <!-- =================================
-     FEDHA - TUITION
-================================= -->
-${elimuType === "TUITION" ? `
-  ${access.income || access.debt ? `
-    <div class="mel-grid-two">
+        <!-- ======================
+   MUHTASARI WA FEDHA - TUITION, DAYCARE NA NURSERY
+============================= -->
 
+${access.income || access.expenses || access.debt ? `
+  <div class="mel-grid-two">
+
+    <!-- MUHTASARI WA ADA -->
+    <section class="mel-panel">
+
+      <header class="mel-panel-heading">
+        <span>💰 Muhtasari wa Ada</span>
+        <small>${escapeHTML(monthly.period || "MWEZI HUU")}</small>
+      </header>
+
+      <table class="mel-finance-table">
+        <tbody>
+
+          ${access.income ? `
+            <tr>
+              <td>Mapato ya Ada</td>
+              <td>${escapeHTML(money(monthly.income))}</td>
+            </tr>
+
+            <tr>
+              <td>Mapato mengine</td>
+              <td>${escapeHTML(money(monthly.otherIncome))}</td>
+            </tr>
+          ` : ""}
+
+          ${access.debt ? `
+            <tr>
+              <td>Madeni ya Ada</td>
+              <td>${escapeHTML(money(monthly.debt))}</td>
+            </tr>
+          ` : ""}
+
+          ${access.expenses ? `
+            <tr>
+              <td>Matumizi</td>
+              <td>${escapeHTML(money(monthly.expenses))}</td>
+            </tr>
+          ` : ""}
+
+          ${access.income && access.expenses ? `
+            <tr>
+              <td><strong>Salio</strong></td>
+              <td><strong>${escapeHTML(money(monthly.balance))}</strong></td>
+            </tr>
+          ` : ""}
+
+        </tbody>
+      </table>
+
+    </section>
+
+    <!-- MAPATO NA MATUMIZI KWA MWEZI -->
+    ${access.income || access.expenses ? `
       <section class="mel-panel">
+
         <header class="mel-panel-heading">
-          <span>💰 Muhtasari wa Ada</span>
-          <small>${escapeHTML(monthly.period || "MWEZI HUU")}</small>
+          <span>📈 Mapato na Matumizi</span>
+          <small>KILA MWEZI</small>
         </header>
 
-        <table class="mel-finance-table">
-          <tbody>
-            ${access.income ? `
-              <tr>
-                <td>Mapato ya Ada</td>
-                <td>${escapeHTML(money(monthly.income))}</td>
-              </tr>
-            ` : ""}
+        ${trendChart(
+          Array.isArray(data.financialTrend)
+            ? data.financialTrend
+            : []
+        )}
 
-            ${access.debt ? `
-              <tr>
-                <td>Madeni ya Ada</td>
-                <td>${escapeHTML(money(monthly.debt))}</td>
-              </tr>
-            ` : ""}
-
-            ${access.income && access.expenses ? `
-              <tr>
-                <td>Salio</td>
-                <td>${escapeHTML(money(monthly.balance))}</td>
-              </tr>
-            ` : ""}
-          </tbody>
-        </table>
       </section>
+    ` : ""}
 
-      ${access.income ? `
-        <section class="mel-panel">
-          <header class="mel-panel-heading">
-            <span>📈 Mapato na Matumizi</span>
-            <small>MIEZI 6</small>
-          </header>
-
-          ${trendChart(
-            Array.isArray(data.financialTrend)
-              ? data.financialTrend
-              : []
-          )}
-        </section>
-      ` : ""}
-
-    </div>
-  ` : ""}
-` : ""}
-
-<!-- =================================
-     FEDHA - DAYCARE
-================================= -->
-${elimuType === "DAYCARE" ? `
-  ${access.income || access.expenses || access.debt ? `
-    <div class="mel-grid-two">
-
-      <section class="mel-panel">
-        <header class="mel-panel-heading">
-          <span>💰 Fedha za Daycare</span>
-        </header>
-
-        <table class="mel-finance-table">
-          <tbody>
-            ${access.income ? `<tr><td>Mapato</td><td>${escapeHTML(money(monthly.income))}</td></tr>` : ""}
-            ${access.expenses ? `<tr><td>Matumizi</td><td>${escapeHTML(money(monthly.expenses))}</td></tr>` : ""}
-            ${access.debt ? `<tr><td>Madeni</td><td>${escapeHTML(money(monthly.debt))}</td></tr>` : ""}
-          </tbody>
-        </table>
-      </section>
-
-      ${access.income || access.expenses ? `
-        <section class="mel-panel">
-          <header class="mel-panel-heading">
-            <span>📊 Mwelekeo wa Fedha</span>
-          </header>
-          ${trendChart(Array.isArray(data.financialTrend) ? data.financialTrend : [])}
-        </section>
-      ` : ""}
-
-    </div>
-  ` : ""}
-` : ""}
-
-<!-- =================================
-     FEDHA - NURSERY
-================================= -->
-${elimuType === "NURSERY" ? `
-  ${access.income || access.expenses || access.debt ? `
-    <div class="mel-grid-two">
-
-      <section class="mel-panel">
-        <header class="mel-panel-heading">
-          <span>💰 Muhtasari wa Fedha</span>
-        </header>
-
-        <table class="mel-finance-table">
-          <tbody>
-            ${access.income ? `
-              <tr>
-                <td>Mapato</td>
-                <td>${escapeHTML(money(monthly.income))}</td>
-              </tr>
-            ` : ""}
-
-            ${access.expenses ? `
-              <tr>
-                <td>Matumizi</td>
-                <td>${escapeHTML(money(monthly.expenses))}</td>
-              </tr>
-            ` : ""}
-
-            ${access.debt ? `
-              <tr>
-                <td>Madeni</td>
-                <td>${escapeHTML(money(monthly.debt))}</td>
-              </tr>
-            ` : ""}
-          </tbody>
-        </table>
-      </section>
-
-      ${access.income || access.expenses ? `
-        <section class="mel-panel">
-          <header class="mel-panel-heading">
-            <span>📈 Mapato na Matumizi</span>
-          </header>
-
-          ${trendChart(
-            Array.isArray(data.financialTrend)
-              ? data.financialTrend
-              : []
-          )}
-        </section>
-      ` : ""}
-
-    </div>
-  ` : ""}
+  </div>
 ` : ""}
 
        <div class="mel-bottom-grid">
@@ -667,13 +596,13 @@ ${elimuType === "NURSERY" ? `
 
     ${access.students ? `
       <button class="mel-quick-link" data-module="WANAFUNZI">
-        🎓<br>Wanafunzi
+        🎓<br>${elimuType === "TUITION" ? "Wanafunzi" : "Watoto"}
       </button>
     ` : ""}
 
-    ${elimuType !== "DAYCARE" && access.academic ? `
+    ${access.academic ? `
       <button class="mel-quick-link" data-module="TAALUMA">
-        📊<br>Taaluma
+        📊<br>${elimuType === "NURSERY" ? "Maendeleo" : "Taaluma"}
       </button>
     ` : ""}
 
@@ -685,13 +614,13 @@ ${elimuType === "NURSERY" ? `
 
     ${access.staff ? `
       <button class="mel-quick-link" data-module="WATUMISHI">
-        👥<br>Watumishi
+        👥<br>${elimuType === "DAYCARE" ? "Walezi" : "Watumishi"}
       </button>
     ` : ""}
 
     ${access.income || access.expenses ? `
       <button class="mel-quick-link" data-module="MALIPO">
-        💰<br>Fedha
+        💰<br>Mapato
       </button>
     ` : ""}
 
@@ -707,8 +636,8 @@ ${elimuType === "NURSERY" ? `
       </div>
     `;
 
-    workspace.innerHTML = html;
-    addStyles();
+workspace.innerHTML = html;
+addStyles();
 
     workspace.querySelectorAll(".mel-quick-link").forEach(button => {
       button.addEventListener("click", () => {
