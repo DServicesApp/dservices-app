@@ -2680,8 +2680,7 @@ function renderModulePage() {
             );
 
           } else {
-            workspace.textContent =
-              "muhtasarielimu.js haijapakiwa vizuri.";
+            workspace.textContent =  "muhtasarielimu.js haijapakiwa vizuri.";
           }
 
           return;
@@ -2694,8 +2693,8 @@ function renderModulePage() {
         selectedModule === "BIASHARA"
       ) {
 
-        if (typeof renderBiasharaDashboard === "function") {
-          renderBiasharaDashboard(workspace);
+        if (typeof renderBiasharaPage === "function") {
+          renderBiasharaPage (workspace);
         } else {
           workspace.textContent =
             "biashara.js haijapakiwa vizuri.";
