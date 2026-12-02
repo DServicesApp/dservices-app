@@ -493,15 +493,14 @@ ${elimuType === "NURSERY" ? `
    MUHTASARI WA FEDHA
 TUITION, DAYCARE NA NURSERY
 ============================= -->
-
 ${access.income || access.expenses || access.debt ? `
   <div class="mel-grid-two">
 
-    <!-- MUHTASARI WA ADA -->
+    <!-- MUHTASARI WA FEDHA -->
     <section class="mel-panel">
 
       <header class="mel-panel-heading">
-        <span>💰 Muhtasari wa Ada</span>
+        <span>💰 Muhtasari wa Fedha</span>
         <small>${escapeHTML(monthly.period || "MWEZI HUU")}</small>
       </header>
 
@@ -515,7 +514,7 @@ ${access.income || access.expenses || access.debt ? `
             </tr>
 
             <tr>
-              <td>Mapato mengine</td>
+              <td>Mapato Mengine</td>
               <td>${escapeHTML(money(monthly.otherIncome))}</td>
             </tr>
           ` : ""}
