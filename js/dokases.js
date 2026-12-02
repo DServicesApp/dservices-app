@@ -361,10 +361,9 @@
   }
 
 
-  /* ==============================================
+  /* ==================================
      4. DASHBOARD HTML
-  ============================================== */
-
+  ================================= */
   function renderDashboardHTML() {
 
     return `
@@ -379,7 +378,7 @@
             <h2>⌂ Karibu, Mmiliki wa Mfumo</h2>
 
             <p>
-              Hapa una muhtasari wa hali ya mfumo wote wa DServices.
+              Muhtasari wa hali ya mfumo wa DServices.
             </p>
 
           </div>
@@ -412,7 +411,7 @@
 
             <div>
 
-              <h3>JUMLA YA TAASISI / ACCOUNTS</h3>
+              <h3>JUMLA YA ACCOUNTS</h3>
 
               <strong id="dkAccounts">—</strong>
 
