@@ -488,8 +488,10 @@ ${elimuType === "NURSERY" ? `
     ` : ""}
   </div>
 ` : ""}
-        <!-- ======================
-   MUHTASARI WA FEDHA - TUITION, DAYCARE NA NURSERY
+  
+<!-- ========================
+   MUHTASARI WA FEDHA
+TUITION, DAYCARE NA NURSERY
 ============================= -->
 
 ${access.income || access.expenses || access.debt ? `
@@ -633,7 +635,6 @@ ${access.income || access.expenses || access.debt ? `
   </div>
 </section>
         </div>
-      </div>
     `;
 
 workspace.innerHTML = html;
