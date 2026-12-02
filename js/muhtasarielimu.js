@@ -240,7 +240,7 @@
       .mel-welcome h2{font-size:18px;margin:0 0 4px;color:#103b78}
       .mel-welcome p{font-size:12px;color:#68758a;margin:0}
       .mel-date{font-size:11px;color:#53647b;font-weight:700;text-align:right}
-      .mel-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+      .mel-stats {display:grid; grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:0;}
       .mel-stat-card{min-width:0;min-height:112px;padding:12px 8px;border-radius:11px;color:#fff;text-align:center;box-shadow:0 2px 7px rgba(20,40,80,.12)}
       .mel-stat-icon{font-size:25px;line-height:1.2;margin-bottom:5px}
       .mel-stat-value{font-size:clamp(17px,2vw,25px);font-weight:800;overflow-wrap:anywhere}
@@ -350,85 +350,51 @@ elimuType = String(elimuType || "TUITION").trim().toUpperCase();
     const statCards = [];
 
 /* =================================
-   DASHBOARD YA TUITION
+   KADI SITA ZA DASHBOARD
 ================================= */
-if (elimuType === "TUITION") {
 
-  if (access.students)
-    statCards.push(makeCard("🎓", "WANAFUNZI", fmt(students.total), "", "mel-blue"));
+const dashboardCards = {
+  TUITION: [
+    ["🎓", "WANAFUNZI", fmt(students.total), "", "mel-blue", access.students],
+    ["📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange", access.attendance],
+    ["📊", "TAALUMA", percent(academic.average), "", "mel-purple", access.academic],
+    ["💰", "MAPATO YA ADA", money(monthly.income), "", "mel-teal", access.income],
+    ["🪙", "MATUMIZI", money(monthly.expenses), "", "mel-purple", access.expenses],
+    ["⚠️", "MADENI YA ADA", money(monthly.debt), "", "mel-red", access.debt]
+  ],
 
-  if (access.attendance)
-    statCards.push(makeCard("📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange"));
+  DAYCARE: [
+    ["👶", "WATOTO", fmt(students.total), "", "mel-blue", access.students],
+    ["📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange", access.attendance],
+    ["👩‍🏫", "WALEZI", fmt(staff.total), "", "mel-green", access.staff],
+    ["💰", "MAPATO YA ADA", money(monthly.income), "", "mel-teal", access.income],
+    ["🪙", "MATUMIZI", money(monthly.expenses), "", "mel-purple", access.expenses],
+    ["⚠️", "MADENI YA ADA", money(monthly.debt), "", "mel-red", access.debt]
+  ],
 
-  if (access.academic)
-    statCards.push(makeCard("📊", "TAALUMA", percent(academic.average), "WASTANI WA TAALUMA", "mel-purple"));
+  NURSERY: [
+    ["🧒", "WATOTO", fmt(students.total), "", "mel-blue", access.students],
+    ["📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange", access.attendance],
+    ["📊", "MAENDELEO", percent(academic.average), "", "mel-purple", access.academic],
+    ["💰", "MAPATO YA ADA", money(monthly.income), "", "mel-teal", access.income],
+    ["🪙", "MATUMIZI", money(monthly.expenses), "", "mel-purple", access.expenses],
+    ["⚠️", "MADENI YA ADA", money(monthly.debt), "", "mel-red", access.debt]
+  ]
+};
 
-  if (access.income)
-    statCards.push(makeCard("💰", "MAPATO YA ADA", money(monthly.income), "", "mel-teal"));
+const selectedCards = dashboardCards[elimuType] || dashboardCards.TUITION;
 
-  if (access.debt)
-    statCards.push(makeCard("⚠️", "MADENI YA ADA", money(monthly.debt), "", "mel-red"));
-}
-
-/* =================================
-   DASHBOARD YA DAYCARE
-================================= */
-else if (elimuType === "DAYCARE") {
-
-  if (access.students)
-    statCards.push(makeCard("👶", "WATOTO", fmt(students.total), "", "mel-blue"));
-
-  if (access.attendance)
-    statCards.push(makeCard("📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange"));
-
-  if (access.staff)
-    statCards.push(makeCard("👩‍🏫", "WALEZI/WATUMISHI", fmt(staff.total), "", "mel-green"));
-
-  if (access.income)
-    statCards.push(makeCard("💰", "MAPATO", money(monthly.income), "", "mel-teal"));
-
-  if (access.expenses)
-    statCards.push(makeCard("🪙", "MATUMIZI", money(monthly.expenses), "", "mel-purple"));
-}
-
-/* =================================
-   DASHBOARD YA NURSERY
-================================= */
-else if (elimuType === "NURSERY") {
-
-  if (access.students)
-    statCards.push(makeCard("🧒", "WATOTO", fmt(students.total), "", "mel-blue"));
-
-  if (access.staff)
-    statCards.push(makeCard("👩‍🏫", "WALIMU", fmt(staff.total), "", "mel-green"));
-
-  if (access.attendance)
-    statCards.push(makeCard("📅", "MAHUDHURIO", fmt(attendance.present), "", "mel-orange"));
-
-  if (access.academic)
-    statCards.push(makeCard("📊", "MAENDELEO", percent(academic.average), "", "mel-purple"));
-
-  if (access.income)
-    statCards.push(makeCard("💰", "MAPATO", money(monthly.income), "", "mel-teal"));
-}
+selectedCards.forEach(card => {
+  if (card[5]) {
+    statCards.push(
+      makeCard(card[0], card[1], card[2], card[3], card[4])
+    );
+  }
+});
 
     let html = `
       <div class="mel-dashboard">
-        <div class="mel-welcome">
-<div>
-  <h2>KARIBU, ${escapeHTML(fullName)}</h2>
-  <p>
-    ${
-      elimuType === "TUITION" ? "TUITION MUHTASARI" :
-      elimuType === "DAYCARE" ? "DAYCARE MUHTASARI" :
-      elimuType === "NURSERY" ? "NURSERY MUHTASARI" :
-      "MUHTASARI WA TAASISI YA ELIMU"
-    }
-  </p>
-</div>
-          <div class="mel-date">${currentDateLabel()}</div>
-        </div>
-
+        
         ${statCards.length ? `<div class="mel-stats">${statCards.join("")}</div>` : ""}
 
         <!-- =================================
