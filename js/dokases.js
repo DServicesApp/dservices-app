@@ -416,7 +416,7 @@
 
               <strong id="dkAccounts">—</strong>
 
-              <small>Ona taasisi zote</small>
+              <small>Taasisi zote</small>
 
             </div>
 
@@ -433,7 +433,7 @@
 
               <strong id="dkUsers">—</strong>
 
-              <small>Watumiaji wote wa mfumo</small>
+              <small>Watumiaji wote</small>
 
             </div>
 
@@ -446,7 +446,7 @@
 
             <div>
 
-              <h3>AKAUNTI ZINAZOTUMIKA</h3>
+              <h3>AKAUNTI HAI</h3>
 
               <strong id="dkActiveAccounts">—</strong>
 
@@ -463,7 +463,7 @@
 
             <div>
 
-              <h3>AKAUNTI ZILIZOSIMAMISHWA</h3>
+              <h3>AKAUNTI ZILIZOSIMAMA</h3>
 
               <strong id="dkSuspendedAccounts">—</strong>
 
@@ -501,7 +501,7 @@
 
               <strong id="dkManagers">—</strong>
 
-              <small>Timu za usimamizi</small>
+              <small>Timu ya usimamizi</small>
 
             </div>
 
