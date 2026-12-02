@@ -234,12 +234,8 @@
     const style = document.createElement("style");
     style.id = "muhtasariElimuStyles";
     style.textContent = `
-      .mel-dashboard{width:100%;box-sizing:border-box;color:#14213d;font-family:inherit}
+      .mel-dashboard{width:100%;box-sizing:border-box;color:#14213d;font-family:inherit; margin-top:-12px;}
       .mel-dashboard *{box-sizing:border-box}
-      .mel-welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;padding:4px 2px}
-      .mel-welcome h2{font-size:18px;margin:0 0 4px;color:#103b78}
-      .mel-welcome p{font-size:12px;color:#68758a;margin:0}
-      .mel-date{font-size:11px;color:#53647b;font-weight:700;text-align:right}
       .mel-stats {display:grid; grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:0;}
       .mel-stat-card{min-width:0;min-height:112px;padding:12px 8px;border-radius:11px;color:#fff;text-align:center;box-shadow:0 2px 7px rgba(20,40,80,.12)}
       .mel-stat-icon{font-size:25px;line-height:1.2;margin-bottom:5px}
