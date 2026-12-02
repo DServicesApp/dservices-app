@@ -1466,7 +1466,7 @@
       </section>
 
 
-      <--MANAGEMENT DASHBOARD -->
+      <!--MANAGEMENT DASHBOARD -->
 <section id="adminDashboard" class="hidden">
 
   <div class="page-heading">
@@ -2532,60 +2532,35 @@ $("moduleSelect").addEventListener("change", () => {
       $("serviceDashboard").classList.add("hidden");
     }
 
-    /* DASHBOARD YA MSIMAMIZI */
     async function showAdminDashboard() {
-      $("welcomePanel").classList.add("hidden");
-      $("serviceDashboard").classList.add("hidden");
-      $("adminDashboard").classList.remove("hidden");
 
-      if (adminStatsLoaded) return;
+  if (!isOwner()) {
+    showWelcome();
+    return;
+  }
 
-      hideMessage($("adminMessage"));
+  $("welcomePanel").classList.add("hidden");
+  $("serviceDashboard").classList.add("hidden");
+  $("adminDashboard").classList.remove("hidden");
 
-      try {
-        const result = await callAPI({
-          action: "getAdminDashboard",
-          token: sessionToken
-        });
+  if (
+    typeof window.renderDokasesDashboard !== "function"
+  ) {
+    $("adminDashboard").innerHTML = `
+      <div class="section-panel">
+        <h3>DOKASES MANAGEMENT</h3>
+        <p style="color:red">
+          dokases.js haijapakiwa au function haijapatikana.
+        </p>
+      </div>
+    `;
+    return;
+  }
 
-        if (result && result.success) {
-          const stats = result.stats || {};
-
-          $("statAccounts").textContent =
-            stats.accounts ?? 0;
-
-
-          $("statUsers").textContent =
-            stats.users ?? 0;
-
-          $("statServices").textContent =
-            stats.services ?? 0;
-
-          $("statTeams").textContent =
-            stats.teams ?? 0;
-
-          adminStatsLoaded = true;
-
-        } else {
-          showMessage(
-            $("adminMessage"),
-            result?.message ||
-              "Muhtasari wa mfumo haukupatikana.",
-            "error"
-          );
-        }
-
-      } catch (error) {
-        console.error("Dashboard error:", error);
-
-
-        showMessage(
-          $("adminMessage"),
-          "Imeshindikana kupata muhtasari wa mfumo.",
-          "error"
-        );
-      }
-    }
+  window.renderDokasesDashboard(
+    $("adminDashboard")
+  );
+}
 
 /* =================================
    DASHBOARD YA HUDUMA NA MENYU
