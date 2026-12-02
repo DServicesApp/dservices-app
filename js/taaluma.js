@@ -320,41 +320,56 @@ Kwa sasa data zinatunzwa kwenye DB ya muda
      5. PAGE NAVIGATION
   =================================== */
   function taalumaOpen(page) {
-    currentPage = page;
-    const area = document.getElementById(
-      "taalumaWorkspace"
-    );
-    if (!area) return;
 
-    const pages = {
+  currentPage = page;
 
-      DARASA: formDarasa,
-      MASOMO: formMasomo,
-      MAJUKUMU: formMajukumu,
+  const area = document.getElementById(
+    "taalumaWorkspace"
+  );
 
-      WEKA_RATIBA_MASOMO: formRatibaMasomo,
-      WEKA_RATIBA_MITIHANI: formRatibaMitihani,
+  const cards = workspace?.querySelector(
+    ".card-actions"
+  );
 
-      RATIBA_MASOMO: () => viewRatiba("MASOMO"),
-      RATIBA_MITIHANI: () => viewRatiba("MITIHANI"),
+  if (!area) return;
 
-      ALAMA: formAlama,
-
-      MATOKEO_DARASA: resultsDarasa,
-      MATOKEO_MWANAFUNZI: resultsMwanafunzi
-
-    };
-
-    if (pages[page]) {
-      area.innerHTML = pages[page]();
-      loadPageData(page);
-    }
-
-    area.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+  // FICHA CARD ZOTE
+  if (cards) {
+    cards.style.display = "none";
   }
+
+  const pages = {
+
+    DARASA: formDarasa,
+    MASOMO: formMasomo,
+    "MASOMO/MITIHANI": formMasomo,
+    MAJUKUMU: formMajukumu,
+
+    WEKA_RATIBA_MASOMO: formRatibaMasomo,
+    WEKA_RATIBA_MITIHANI: formRatibaMitihani,
+
+    RATIBA_MASOMO: () => viewRatiba("MASOMO"),
+    RATIBA_MITIHANI: () => viewRatiba("MITIHANI"),
+
+    ALAMA: formAlama,
+
+    MATOKEO_DARASA: resultsDarasa,
+    MATOKEO_MWANAFUNZI: resultsMwanafunzi
+
+  };
+
+  if (pages[page]) {
+
+    area.innerHTML = pages[page]();
+
+    loadPageData(page);
+  }
+  area.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
 
   function pageHeader(title) {
     return `
@@ -367,19 +382,29 @@ Kwa sasa data zinatunzwa kwenye DB ya muda
           onclick="taalumaBack()">
           ← RUDI
         </button>
-
       </div>
     `;
   }
 
   function taalumaBack() {
-    const area = document.getElementById(
-      "taalumaWorkspace"
-    );
-    if (area) area.innerHTML = "";
+  const area = document.getElementById(
+    "taalumaWorkspace"
+  );
+  const cards = workspace?.querySelector(
+    ".card-actions"
+  );
 
-    currentPage = "HOME";
+  // FUTA UKURASA ULIOFUNGULIWA
+  if (area) {
+    area.innerHTML = "";
   }
+
+  // ONESHA CARD ZOTE TENA
+  if (cards) {
+    cards.style.display = "grid";
+  }
+  currentPage = "HOME";
+}
 
   /* ==================================
      6. SAJILI DARASA
@@ -1633,310 +1658,13 @@ function getGrade(mark, darasa) {
   return found
     ? String(found.DARAJA || "-")
     : "-";
-
 }
 
-
-/* =================================
-   KUHIFADHI ALAMA
-==================================== */
-async function taalumaSaveAlama() {
-
-  const mwaka = document.getElementById(
-    "talAlamaMwaka"
-  ).value;
-
-  const darasa = document.getElementById(
-    "talAlamaDarasa"
-  ).value;
-
-  const mtihani = document.getElementById(
-    "talAlamaMtihani"
-  ).value;
-
-  const somo = document.getElementById(
-    "talAlamaSomo"
-  ).value;
-
-
-  if (!mwaka || !darasa || !mtihani || !somo) {
-
-    alert(
-      "Chagua MWAKA, DRS, MTIHANI na SOMO."
-    );
-
-    return;
-
-  }
-
-
-  const inputs = [
-    ...document.querySelectorAll(".tal-alama-input")
-  ];
-
-
-  if (!inputs.length) {
-
-    alert("Hakuna wanafunzi wa kuhifadhi.");
-
-    return;
-
-  }
-
-
-  const records = [];
-
-
-  // HAKIKI ALAMA ZOTE
-  for (const input of inputs) {
-
-    if (input.value === "") {
-
-      alert(
-        "Weka alama za wanafunzi wote kabla ya kuhifadhi."
-      );
-
-      input.focus();
-
-      return;
-
-    }
-
-
-    const alama = Number(input.value);
-
-
-    if (
-      !Number.isFinite(alama) ||
-      alama < 0 ||
-      alama > 100
-    ) {
-
-      alert(
-        "Alama lazima ziwe kati ya 0 na 100."
-      );
-
-      input.focus();
-
-      return;
-
-    }
-
-
-    const daraja = getGrade(alama, darasa);
-
-
-    if (daraja === "-") {
-
-      alert(
-        "Daraja halijapatikana. Kagua mpangilio wa MADARAJA."
-      );
-
-      return;
-
-    }
-
-
-    records.push({
-
-      MWAKA_WA_MASOMO: mwaka,
-
-      ID_DARASA: darasa,
-
-      ID_MTIHANI: mtihani,
-
-      ID_SOMO: somo,
-
-      NA_USAJILI: input.dataset.usajili,
-
-      JINA: input.dataset.jina,
-
-      ALAMA: alama,
-
-      DARAJA: daraja
-
-    });
-
-  }
-
-
-  // HIFADHI RECORDS
-  for (const record of records) {
-
-    const ok = await saveRecord(
-      "ALAMA",
-      record
-    );
-
-    if (!ok) {
-
-      alert(
-        "Kuna tatizo kuhifadhi alama. Jaribu tena."
-      );
-
-      return;
-
-    }
-
-  }
-  alert(
-    "Alama za darasa zimehifadhiwa kikamilifu."
-  );
-}
-
-
-/* =================================
-   KUPATA WANAFUNZI
-==================================== */
-
-function taalumaLoadAlamaStudents() {
-
-  const mwaka = document.getElementById(
-    "talAlamaMwaka"
-  ).value;
-
-  const darasa = document.getElementById(
-    "talAlamaDarasa"
-  ).value;
-
-  const mtihani = document.getElementById(
-    "talAlamaMtihani"
-  ).value;
-
-  const somo = document.getElementById(
-    "talAlamaSomo"
-  ).value;
-
-  const tbody = document.getElementById(
-    "talAlamaStudentRows"
-  );
-
-  if (!tbody) return;
-
-  if (!mwaka || !darasa || !mtihani || !somo) {
-
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="4">
-          CHAGUA MWAKA, DRS, MTIHANI NA SOMO.
-        </td>
-      </tr>
-    `;
-
-    return;
-  }
-
-  // PATA JINA LA DARASA
-  const classItem = (DB.madarasa || []).find(item =>
-    String(item.ID_DARASA || item.ID) === String(darasa)
-  );
-
-  const className = classItem
-    ? String(classItem.JINA_LA_DARASA || "")
-    : "";
-
-  // CHUJA WANAFUNZI
-  const wanafunzi = (DB.wanafunzi || []).filter(student => {
-
-    const studentYear = String(
-      student.MWAKA_WA_MASOMO ||
-      student.MWAKA ||
-      ""
-    );
-
-    const studentClass = String(
-      student.DARASA_ID ||
-      student.ID_DARASA ||
-      student.DARASA ||
-      ""
-    );
-
-    const status = String(
-      student.HALI || "ACTIVE"
-    ).trim().toUpperCase();
-
-    const classMatches =
-      studentClass === String(darasa) ||
-      studentClass === className;
-
-    return (
-      studentYear === String(mwaka) &&
-      classMatches &&
-      status !== "INACTIVE" &&
-      status !== "HAIFAI"
-    );
-
-  });
-
-  if (!wanafunzi.length) {
-
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="4">
-          HAKUNA WANAFUNZI WALIOPATIKANA.
-        </td>
-      </tr>
-    `;
-
-    return;
-  }
-
-  // ONYESHA WANAFUNZI
-  tbody.innerHTML = wanafunzi.map(student => {
-
-    const usajili =
-      student.NA_USAJILI || "";
-
-    const jina =
-      student.JINA ||
-      student.JINA_KAMILI ||
-      [
-        student.JINA_LA_KWANZA,
-        student.JINA_LA_KATI,
-        student.JINA_LA_MWISHO
-      ].filter(Boolean).join(" ");
-
-    return `
-      <tr>
-
-        <td>
-          ${escapeHTML(usajili)}
-        </td>
-
-        <td>
-          ${escapeHTML(jina)}
-        </td>
-
-        <td>
-          <input
-            type="number"
-            class="tal-alama-input"
-            data-usajili="${escapeHTML(usajili)}"
-            data-jina="${escapeHTML(jina)}"
-            min="0"
-            max="100"
-            step="0.01"
-            oninput="taalumaCalculateGrade(this)"
-            style="width:75px"
-          >
-        </td>
-
-        <td class="tal-alama-grade">
-          -
-        </td>
-
-      </tr>
-    `;
-
-  }).join("");
-
-}
 
 
 /* =================================
    KUKOKOTOA DARAJA
 ==================================== */
-
 function taalumaCalculateGrade(input) {
 
   const mark = Number(input.value);
@@ -1970,7 +1698,6 @@ function taalumaCalculateGrade(input) {
 /* =================================
    KUPATA DARAJA KUTOKA DB.MADARAJA
 ==================================== */
-
 function getGrade(mark, darasa) {
 
   const madaraja = (DB.madaraja || [])
