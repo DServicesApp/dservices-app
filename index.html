@@ -1466,43 +1466,56 @@
       </section>
 
 
-      <!-- DASHBOARD YA ALL -->
-      <section id="adminDashboard" class="hidden">
-        <div class="page-heading">
-          <h2>DASHBOARD YA DS APP</h2>
-         <p>Muhtasari wa mfumo mzima.</p>
-        </div>
-        <div class="stats-grid">
-          <article class="stat-card">
-            <h3>TAASISI / ACCOUNTS</h3>
-            <div class="stat-number" id="statAccounts">—</div>
-          </article>
-          <article class="stat-card">
-            <h3>WATUMIAJI</h3>
-            <div class="stat-number" id="statUsers">—</div>
-          </article>
+      <--MANAGEMENT DASHBOARD -->
+<section id="adminDashboard" class="hidden">
 
+  <div class="page-heading">
+    <h2>DOKASES MANAGEMENT</h2>
+  </div>
 
-          <article class="stat-card">
-            <h3>HUDUMA ZA MFUMO</h3>
-            <div class="stat-number" id="statServices">—</div>
-          </article>
-          <article class="stat-card">
-            <h3>TIMU</h3>
-            <div class="stat-number" id="statTeams">—</div>
-          </article>
-        </div>
+  <!-- TAKWIMU ZA MFUMO -->
+  <div class="stats-grid">
 
-        <div class="section-panel">
-          <h3>Usimamizi wa mfumo</h3>
-          <p>
-           Tumia menyu kusimamia taasisi,
-            watumiaji, timu, huduma, usajili na mipangilio
-            inayopatikana kwa ruhusa zako.
-          </p>
-          <div id="adminMessage" class="message" role="status"></div>
-        </div>
-      </section>
+    <article class="stat-card">
+      <h3>TAASISI / ACCOUNTS</h3>
+      <div class="stat-number" id="statAccounts">—</div>
+    </article>
+
+    <article class="stat-card">
+      <h3>WATUMIAJI</h3>
+      <div class="stat-number" id="statUsers">—</div>
+    </article>
+
+    <article class="stat-card">
+      <h3>HUDUMA ZA MFUMO</h3>
+      <div class="stat-number" id="statServices">—</div>
+    </article>
+
+    <article class="stat-card">
+      <h3>TIMU ZA USIMAMIZI</h3>
+      <div class="stat-number" id="statTeams">—</div>
+    </article>
+
+  </div>
+
+  <!-- MAELEZO YA DASHBOARD -->
+  <div class="section-panel">
+
+    <h3>KARIBU DOKASES MANAGEMENT</h3>
+
+    <p>
+      Hapa ndipo kitovu cha usimamizi wa mfumo mzima
+      wa DServices. Tumia menyu kusimamia taasisi,
+      watumiaji, timu, huduma, usajili, malipo,
+      mipangilio na ukaguzi wa mfumo.
+    </p>
+
+    <div id="adminMessage"
+         class="message"
+         role="status">
+    </div>
+  </div>
+</section>
 
 <!-- DASHBOARD YA HUDUMA YA KAWAIDA -->
 <section id="serviceDashboard" class="hidden">
@@ -2202,7 +2215,7 @@ function getRoleLabel() {
 
     function getAuthorizedServices() {
   if (isOwner()) {
-    return ["ALL", ...allServices];
+   return ["MANAGEMENT", ...allServices];
   }
   const user = currentUser || {};
   const supplied =
@@ -2413,8 +2426,8 @@ $("clearButton").addEventListener("click", () => {
         const option = document.createElement("option");
         option.value = service;
         option.textContent =
-          service === "ALL"
-            ? "ALL (USIMAMIZI)"
+          service === "MANAGEMENT"
+            ? "MANAAGEMENT"
             : service;
         select.appendChild(option);
       });
@@ -2447,7 +2460,7 @@ $("serviceSelect").addEventListener("change", async () => {
   }
 
   /* USIMAMIZI MKUU */
-  if (selectedService === "ALL") {
+  if (selectedService === "MANAGEMENT") {
     moduleSelect.disabled = true;
     await showAdminDashboard();
     buildDrawerMenu();
@@ -2911,7 +2924,7 @@ function buildDrawerMenu() {
   let items = [];
 
   /* MENYU ZA MSIMAMIZI MKUU */
-  if (selectedService === "ALL" && isOwner()) {
+  if (selectedService === "MANAGEMENT" && isOwner()) {
     $("drawerCaption").textContent = "MENYU ZA USIMAMIZI";
     items = adminMenu;
 
@@ -3008,7 +3021,7 @@ function openMenuPage(item) {
   closeFloatingPanels();
 
   // DASHBOARD YA MSIMAMIZI
-  if (selectedService === "ALL" && isOwner()) {
+  if (selectedService === "MANAGEMENT" && isOwner()) {
     if (item.page === "adminDashboard") {
       showAdminDashboard();
       return;
