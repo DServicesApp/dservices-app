@@ -15,6 +15,67 @@
 (function () {
   "use strict";
 
+/* =====================================
+   DASHBOARD FILTER STATE
+===================================== */
+
+let elimuDashboardYear = new Date().getFullYear();
+
+let elimuAttendanceMonth = new Date().getMonth() + 1;
+
+let elimuFinanceMonth = new Date().getMonth() + 1;
+
+let elimuTrendPeriod = "OCT-DEC";
+
+const ELIMU_MONTHS = [
+  "JANUARI",
+  "FEBRUARI",
+  "MACHI",
+  "APRILI",
+  "MEI",
+  "JUNI",
+  "JULAI",
+  "AGOSTI",
+  "SEPTEMBA",
+  "OKTOBA",
+  "NOVEMBA",
+  "DESEMBA"
+];
+
+
+function elimuMonthOptions(selected) {
+
+  return ELIMU_MONTHS.map((month, index) => `
+    <option value="${index + 1}"
+      ${Number(selected) === index + 1 ? "selected" : ""}>
+      ${month}
+    </option>
+  `).join("");
+
+}
+
+
+function elimuYearOptions(selected) {
+
+  const currentYear = new Date().getFullYear();
+
+  let html = "";
+
+  for (let year = currentYear - 5; year <= currentYear + 1; year++) {
+
+    html += `
+      <option value="${year}"
+        ${Number(selected) === year ? "selected" : ""}>
+        ${year}
+      </option>
+    `;
+
+  }
+
+  return html;
+
+}
+
   const MENU_IDS = {
     WATUMISHI: "MOD006",
     WANAFUNZI: "MOD007",
@@ -292,6 +353,34 @@
       .mel-quick-link:nth-child(2){background:#13a95a}.mel-quick-link:nth-child(3){background:#8138d8}
       .mel-quick-link:nth-child(4){background:#e99a00}.mel-quick-link:nth-child(5){background:#009b86}.mel-quick-link:nth-child(6){background:#174b91}
       .mel-empty{padding:18px 10px;text-align:center;color:#8490a1;font-size:11px}
+/* DASHBOARD FILTERS */
+
+.mel-filter-select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  max-width: 125px;
+  text-align: right;
+}
+
+.mel-filter-select option {
+  background: #fff;
+  color: #14213d;
+}
+
+.mel-panel-heading {
+  flex-wrap: wrap;
+}
+
+.mel-panel-heading small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
       @media(max-width:900px){.mel-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.mel-bottom-grid{grid-template-columns:1fr 1fr}.mel-bottom-grid .mel-panel:last-child{grid-column:1/-1}}
       @media(max-width:600px){
         .mel-welcome h2{font-size:15px}.mel-date{font-size:9px}
@@ -402,7 +491,11 @@ ${elimuType === "TUITION" ? `
       <section class="mel-panel">
         <header class="mel-panel-heading">
           <span>📊 Maendeleo ya Taaluma</span>
-          <small>${escapeHTML(academic.year || new Date().getFullYear())}</small>
+          <small>
+  <select class="mel-filter-select" id="melAcademicYear">
+    ${elimuYearOptions(elimuDashboardYear)}
+  </select>
+</small>
         </header>
         ${barChart(academic.classes)}
       </section>
@@ -412,7 +505,11 @@ ${elimuType === "TUITION" ? `
       <section class="mel-panel">
         <header class="mel-panel-heading">
           <span>👥 Mahudhurio ya Wanafunzi</span>
-          <small>${escapeHTML(attendance.month || "MUHTASARI")}</small>
+          <small>
+  <select class="mel-filter-select" id="melAttendanceMonth">
+    ${elimuMonthOptions(elimuAttendanceMonth)}
+  </select>
+</small>
         </header>
         ${doughnut(attendance)}
       </section>
@@ -501,7 +598,11 @@ ${access.income || access.expenses || access.debt ? `
 
       <header class="mel-panel-heading">
         <span>💰 Muhtasari wa Fedha</span>
-        <small>${escapeHTML(monthly.period || "MWEZI HUU")}</small>
+        <small>
+  <select class="mel-filter-select" id="melFinanceMonth">
+    ${elimuMonthOptions(elimuFinanceMonth)}
+  </select>
+</small>
       </header>
 
       <table class="mel-finance-table">
@@ -551,7 +652,31 @@ ${access.income || access.expenses || access.debt ? `
 
         <header class="mel-panel-heading">
           <span>📈 Mapato na Matumizi</span>
-          <small>KILA MWEZI</small>
+          <small>
+  <select class="mel-filter-select" id="melTrendPeriod">
+
+    <option value="JAN-MAR"
+      ${elimuTrendPeriod === "JAN-MAR" ? "selected" : ""}>
+      JAN - MAR
+    </option>
+
+    <option value="APR-JUN"
+      ${elimuTrendPeriod === "APR-JUN" ? "selected" : ""}>
+      APR - JUN
+    </option>
+
+    <option value="JUL-SEP"
+      ${elimuTrendPeriod === "JUL-SEP" ? "selected" : ""}>
+      JUL - SEP
+    </option>
+
+    <option value="OCT-DEC"
+      ${elimuTrendPeriod === "OCT-DEC" ? "selected" : ""}>
+      OCT - DEC
+    </option>
+
+  </select>
+</small>
         </header>
 
         ${trendChart(
