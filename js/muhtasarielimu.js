@@ -297,12 +297,45 @@ function elimuYearOptions(selected) {
     style.textContent = `
       .mel-dashboard{width:100%;box-sizing:border-box;color:#14213d;font-family:inherit; margin-top:-12px;}
       .mel-dashboard *{box-sizing:border-box}
-      .mel-stats {display:grid; grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:0;}
-      .mel-stat-card{min-width:0;min-height:112px;padding:12px 8px;border-radius:11px;color:#fff;text-align:center;box-shadow:0 2px 7px rgba(20,40,80,.12)}
-      .mel-stat-icon{font-size:25px;line-height:1.2;margin-bottom:5px}
-      .mel-stat-value{font-size:clamp(17px,2vw,25px);font-weight:800;overflow-wrap:anywhere}
-      .mel-stat-title{font-size:11px;font-weight:800;margin-top:4px}
-      .mel-stat-note{font-size:10px;margin-top:4px;opacity:.9}
+      .mel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+    .mel-stat-card {
+  min-width: 0;
+  min-height: 85px;
+  padding: 7px 5px;
+  border-radius: 9px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 2px 7px rgba(20,40,80,.12);
+}
+      .mel-stat-icon {
+  font-size: 18px;
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+
+.mel-stat-value {
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.mel-stat-title {
+  font-size: 9px;
+  font-weight: 800;
+  margin-top: 3px;
+}
+
+.mel-stat-note {
+  font-size: 8px;
+  margin-top: 3px;
+  opacity: .9;
+}
       .mel-blue{background:linear-gradient(135deg,#0878f9,#0644a9)}
       .mel-green{background:linear-gradient(135deg,#16bd58,#00834b)}
       .mel-orange{background:linear-gradient(135deg,#ffb000,#ec7900)}
@@ -381,11 +414,13 @@ function elimuYearOptions(selected) {
   align-items: center;
   gap: 4px;
 }
-      @media(max-width:900px){.mel-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.mel-bottom-grid{grid-template-columns:1fr 1fr}.mel-bottom-grid .mel-panel:last-child{grid-column:1/-1}}
-      @media(max-width:600px){
+      @media(max-width:900px){
+  .mel-bottom-grid{grid-template-columns:1fr 1fr}
+  .mel-bottom-grid .mel-panel:last-child{grid-column:1/-1}
+}
+
+@media(max-width:600px){
         .mel-welcome h2{font-size:15px}.mel-date{font-size:9px}
-        .mel-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-        .mel-stat-card{min-height:100px;padding:10px 6px}
         .mel-grid-two{grid-template-columns:1fr;gap:10px}
         .mel-bottom-grid{grid-template-columns:1fr}
         .mel-bottom-grid .mel-panel:last-child{grid-column:auto}
