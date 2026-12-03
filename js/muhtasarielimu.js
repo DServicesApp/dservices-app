@@ -561,28 +561,52 @@ ${elimuType === "DAYCARE" ? `
   </div>
 ` : ""}
 
+
 <!-- =================================
      TAARIFA ZA NURSERY
 ================================= -->
 ${elimuType === "NURSERY" ? `
   <div class="mel-grid-two">
+
     ${access.academic ? `
       <section class="mel-panel">
+
         <header class="mel-panel-heading">
           <span>📚 Maendeleo ya Watoto</span>
+
+          <small>
+            <select class="mel-filter-select" id="melAcademicYearNursery">
+              ${elimuYearOptions(elimuDashboardYear)}
+            </select>
+          </small>
+
         </header>
+
         ${barChart(academic.classes)}
+
       </section>
     ` : ""}
 
+
     ${access.attendance ? `
       <section class="mel-panel">
+
         <header class="mel-panel-heading">
           <span>📅 Mahudhurio ya Watoto</span>
+
+          <small>
+            <select class="mel-filter-select" id="melAttendanceMonthNursery">
+              ${elimuMonthOptions(elimuAttendanceMonth)}
+            </select>
+          </small>
+
         </header>
+
         ${doughnut(attendance)}
+
       </section>
     ` : ""}
+
   </div>
 ` : ""}
   
