@@ -1798,7 +1798,7 @@ const serviceModules = {
   ],
 
   "SALUNI": [
-    "USUSI"
+    "BEAUTY SALON"
   ],
 
   "MATUKIO": [
@@ -1907,19 +1907,18 @@ const moduleMenu = {
   /* =========================
      SALUNI
   ========================= */
-  "MAPAMBO": [
+  "BEAUTY SALON": [
     "MUHTASARI",
     "WATUMISHI",
     "WATEJA",
     "ODA",
-    "MANUNUZI",
-    "MATUMIZI",
-    "MAUZO",
-    "MALIPO",
-    "VIFAA",
+    "HUDUMA",
+    "MAHUDHURIO",
+    "FEDHA",
+    "BIDHAA & VIFAA",
     "TAARIFA",
     "MPANGILIO"
-  ],
+],
 
 
   /* =========================
@@ -2703,6 +2702,19 @@ function renderModulePage() {
         return;
       }
 
+// DASHBOARD YA BEAUTY SALON
+if (
+  selectedService === "BEAUTY SALON" &&
+  selectedModule === "BEAUTY SALON"
+) {
+  if (window.renderBeautySalonDashboard) {   window.renderBeautySalonDashboard(workspace);
+  } else {
+    workspace.innerHTML =
+      "beautysalon.js haijapakiwa vizuri.";
+  }
+  return;
+}
+
       // DASHBOARD ZA HUDUMA NYINGINE
       if (typeof renderMuhtasariPage === "function") {
         renderMuhtasariPage(workspace);
@@ -3366,6 +3378,7 @@ if ("serviceWorker" in navigator) {
 <script src="./js/mpangilio.js"></script>
 <script src="./js/taarifaelimu.js"></script>
 <script src="./js/dokases.js"></script>
+<script src="./js/beautysalon.js"></script>
 
 </body>
 </html>
