@@ -1,17 +1,14 @@
-/* =====================================================
-   DSERVICES - BEAUTY SALON SMART DASHBOARD
+/* ===================================
+ DSERVICES - BEAUTY SALON SMART DASHBOARD
    FILE: beautysalon.js
    VERSION: 1.0.0
-===================================================== */
-
+================================ */
 (function () {
-
   "use strict";
 
-  /* =====================================================
+  /* ============================
      1. CONFIGURATION
-  ===================================================== */
-
+  ============================== */
   const BEAUTY_CONFIG = {
     green: "#4b5320",
     orange: "#f28c28",
@@ -20,10 +17,9 @@
   };
 
 
-  /* =====================================================
+  /* ================================
      2. HELPERS
-  ===================================================== */
-
+  ================================ */
   const money = value =>
     "Tsh " + Number(value || 0).toLocaleString("en-US");
 
@@ -56,12 +52,10 @@
   };
 
 
-  /* =====================================================
+  /* ================================
      3. DATE HELPERS
-  ===================================================== */
-
+  =============================== */
   function getToday() {
-
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Africa/Dar_es_Salaam",
       year: "numeric",
@@ -85,7 +79,6 @@
 
 
   function formatDate(date) {
-
     return new Intl.DateTimeFormat("sw-TZ", {
       timeZone: "Africa/Dar_es_Salaam",
       day: "numeric",
@@ -97,18 +90,14 @@
 
 
   function dateKey(date) {
-
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, "0");
     const d = String(date.getDate()).padStart(2, "0");
-
     return `${y}-${m}-${d}`;
-
   }
 
 
   function getMonthName(month) {
-
     return [
       "JANUARI",
       "FEBRUARI",
@@ -127,13 +116,11 @@
   }
 
 
-  /* =====================================================
+  /* =============================
      4. WEEK CALCULATION
      MONDAY - SUNDAY
-  ===================================================== */
-
+  ============================== */
   function getWeeks(year, month) {
-
     const firstDay = new Date(year, month, 1);
 
     const lastDay = new Date(year, month + 1, 0);
@@ -173,10 +160,9 @@
   }
 
 
-  /* =====================================================
+  /* ================================
      5. DASHBOARD DATA
-  ===================================================== */
-
+  ================================= */
   let BEAUTY_DATA = {
 
     customers: [],
@@ -191,7 +177,6 @@
 
 
   function normalizeData(data) {
-
     return {
       customers: data.customers || [],
       orders: data.orders || [],
@@ -205,12 +190,10 @@
   }
 
 
-  /* =====================================================
+  /* =============================
      6. FINANCIAL CALCULATIONS
-  ===================================================== */
-
+  ================================ */
   function getFinancialSummary(start, end) {
-
     const transactions = BEAUTY_DATA.transactions.filter(item => {
 
       const date = String(
@@ -288,10 +271,9 @@
   }
 
 
-  /* =====================================================
+  /* ===============================
      7. MAIN DASHBOARD
-  ===================================================== */
-
+  ================================== */
   window.renderBeautySalonDashboard = function (
     workspace,
     data = {}
@@ -311,9 +293,7 @@
     /* =================================
        DASHBOARD HTML
     ================================= */
-
     workspace.innerHTML = `
-
       <div id="beautySalonDashboard">
 
         <!-- WELCOME -->
@@ -390,7 +370,6 @@
 
 
         <!-- FINANCIAL SUMMARY -->
-
         <section class="bs-section bs-finance">
 
           <div class="bs-section-heading">
@@ -402,15 +381,12 @@
 
           </div>
 
-
           <div class="bs-finance-controls">
 
             <select id="bsYear"></select>
 
             <select id="bsMonth"></select>
-
           </div>
-
 
           <div class="bs-period-buttons">
 
@@ -626,14 +602,12 @@
     /* =================================
        LOAD CSS
     ================================= */
-
     addBeautyStyles();
 
 
     /* =================================
        INITIALIZE DASHBOARD
     ================================= */
-
     initializeFinance(year, month);
 
     updateStatistics();
@@ -649,10 +623,9 @@
   };
 
 
-  /* =====================================================
+  /* ===============================
      8. FINANCIAL PERIOD CONTROLS
-  ===================================================== */
-
+  =============================== */
   function initializeFinance(year, month) {
 
     const yearSelect = document.getElementById("bsYear");
@@ -688,9 +661,7 @@
     yearSelect.onchange = updateFinance;
 
     monthSelect.onchange = updateFinance;
-
-
-    document.getElementById("bsTodayBtn").onclick = () => {
+ document.getElementById("bsTodayBtn").onclick = () => {
 
       setFinanceMode("today");
 
@@ -716,7 +687,6 @@
 
 
   function setFinanceMode(mode) {
-
     financeMode = mode;
 
     document.getElementById("bsTodayBtn")
@@ -734,7 +704,6 @@
 
 
   function updateFinance() {
-
     const year = Number(document.getElementById("bsYear").value);
 
     const month = Number(document.getElementById("bsMonth").value);
@@ -800,12 +769,7 @@
         " - " + formatDate(end);
 
     }
-
-
-    const summary = getFinancialSummary(start, end);
-
-
-    document.getElementById("bsFinanceIncome").textContent =
+    const summary = getFinancialSummary(start, end); document.getElementById("bsFinanceIncome").textContent =
       money(summary.income);
 
     document.getElementById("bsFinanceExpenses").textContent =
@@ -823,12 +787,10 @@
   }
 
 
-  /* =====================================================
+  /* =================================
      9. STATISTICS
-  ===================================================== */
-
+  ================================= */
   function updateStatistics() {
-
     const today = dateKey(getToday());
 
     const orders = BEAUTY_DATA.orders;
@@ -849,37 +811,29 @@
       getToday(),
       getToday()
     );
-
-
-    document.getElementById("bsCustomers").textContent =
+ document.getElementById("bsCustomers").textContent =
       BEAUTY_DATA.customers.length;
 
     document.getElementById("bsOrders").textContent =
       orders.filter(item =>
         String(item.DATE || item.date || "").slice(0, 10) === today
       ).length;
-
     document.getElementById("bsServices").textContent =
       completed.length;
-
     document.getElementById("bsIncome").textContent =
       money(finance.income);
-
-    document.getElementById("bsExpenses").textContent =
+ document.getElementById("bsExpenses").textContent =
       money(finance.expenses);
-
-    document.getElementById("bsProfit").textContent =
+ document.getElementById("bsProfit").textContent =
       money(finance.profit);
 
   }
 
 
-  /* =====================================================
+  /* ==============================
      10. ORDERS
-  ===================================================== */
-
+  ================================= */
   function updateOrders() {
-
     const today = dateKey(getToday());
 
     const orders = BEAUTY_DATA.orders.filter(item => {
@@ -891,20 +845,14 @@
 
     const status = item =>
       String(item.STATUS || item.status || "").toUpperCase();
-
-
-    document.getElementById("bsNewOrders").textContent =
+ document.getElementById("bsNewOrders").textContent =
       orders.length;
-
     document.getElementById("bsPendingOrders").textContent =
       orders.filter(x => ["PENDING", "INASUBIRI"].includes(status(x))).length;
-
-    document.getElementById("bsActiveOrders").textContent =
+ document.getElementById("bsActiveOrders").textContent =
       orders.filter(x => ["ACTIVE", "INAENDELEA"].includes(status(x))).length;
-
-    document.getElementById("bsCompletedOrders").textContent =
+ document.getElementById("bsCompletedOrders").textContent =
       orders.filter(x => ["COMPLETED", "IMEKAMILIKA"].includes(status(x))).length;
-
 
     const list = document.getElementById("bsOrderList");
 
@@ -946,14 +894,11 @@
   }
 
 
-  /* =====================================================
+  /* ===============================
      11. STAFF
-  ===================================================== */
-
+  ================================= */
   function updateStaff() {
-
     const today = dateKey(getToday());
-
     const present = BEAUTY_DATA.attendance.filter(item => {
 
       const date = String(item.DATE || item.date || "").slice(0, 10);
@@ -965,21 +910,16 @@
         ["PRESENT", "YUPO", "YES"].includes(status);
 
     });
-
-
-    document.getElementById("bsStaffTotal").textContent =
+ document.getElementById("bsStaffTotal").textContent =
       BEAUTY_DATA.staff.length;
-
-    document.getElementById("bsStaffPresent").textContent =
+ document.getElementById("bsStaffPresent").textContent =
       present.length;
-
   }
 
 
-  /* =====================================================
+  /* ===============================
      12. INVENTORY
-  ===================================================== */
-
+  ================================== */
   function updateInventory() {
 
     const products = BEAUTY_DATA.products;
@@ -1006,10 +946,7 @@
       `;
 
       return;
-
     }
-
-
     container.innerHTML = low.slice(0, 5).map(item => {
 
       const quantity = Number(item.QUANTITY || item.quantity || 0);
@@ -1030,9 +967,7 @@
   /* =====================================================
      13. PERFORMANCE
   ===================================================== */
-
   function updatePerformance() {
-
     const services = BEAUTY_DATA.services;
 
     const container = document.getElementById("bsPopularServices");
@@ -1067,7 +1002,6 @@
   /* =====================================================
      14. CSS
   ===================================================== */
-
   function addBeautyStyles() {
 
     if (document.getElementById("beautySalonStyles")) return;
@@ -1124,26 +1058,26 @@
       }
 
       .bs-stats-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-        margin-top: -12px;
-        margin-bottom: 15px;
-      }
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: -12px;
+  margin-bottom: 12px;
+}
 
-      .bs-stat-card {
-        background: #fff;
-        padding: 13px;
-        border-radius: 11px;
-        border-left: 3px solid #f28c28;
-        box-shadow: 0 2px 8px rgba(0,0,0,.04);
-        min-width: 0;
-      }
+.bs-stat-card {
+  background: #fff;
+  padding: 9px;
+  border-radius: 9px;
+  border-left: 3px solid #f28c28;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  min-width: 0;
+}
 
-      .bs-stat-icon {
-        font-size: 20px;
-        margin-bottom: 7px;
-      }
+.bs-stat-icon {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
 
       .bs-stat-label {
         font-size: 10px;
@@ -1442,7 +1376,6 @@
         }
       }
     `;
-
     document.head.appendChild(style);
 
   }
