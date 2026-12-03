@@ -1012,9 +1012,9 @@
   }
 
 
-  /* =====================================================
+  /* ===============================
      14. CSS
-  ===================================================== */
+  ================================== */
   function addBeautyStyles() {
 
     if (document.getElementById("beautySalonStyles")) return;
@@ -1072,44 +1072,44 @@
 
       .bs-stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
   margin-top: -12px;
   margin-bottom: 12px;
 }
 
 .bs-stat-card {
   background: #fff;
-  padding: 9px;
-  border-radius: 9px;
+  padding: 7px;
+  border-radius: 8px;
   border-left: 3px solid #f28c28;
   box-shadow: 0 2px 8px rgba(0,0,0,.04);
   min-width: 0;
 }
 
 .bs-stat-icon {
-  font-size: 17px;
-  margin-bottom: 4px;
+  font-size: 15px;
+  margin-bottom: 3px;
 }
 
-      .bs-stat-label {
-        font-size: 10px;
-        font-weight: 700;
-        color: #718096;
-      }
+.bs-stat-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #718096;
+}
 
-      .bs-stat-value {
-        font-size: 18px;
-        font-weight: 800;
-        color: #4b5320;
-        margin: 5px 0;
-        overflow-wrap: anywhere;
-      }
+.bs-stat-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: #4b5320;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
 
-      .bs-stat-card small {
-        font-size: 10px;
-        color: #87919b;
-      }
+.bs-stat-card small {
+  font-size: 8px;
+  color: #87919b;
+}
 
       .bs-section {
         background: #fff;
@@ -1344,12 +1344,10 @@
 
 
       /* TABLET */
-
       @media(max-width: 850px) {
-
-        .bs-stats-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
+  .bs-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 
         .bs-performance-grid {
           grid-template-columns: 1fr;
@@ -1359,7 +1357,6 @@
 
 
       /* MOBILE */
-
       @media(max-width: 500px) {
 
         .bs-welcome {
@@ -1367,14 +1364,6 @@
         }
 
         .bs-welcome h2 {
-          font-size: 16px;
-        }
-
-        .bs-stat-card {
-          padding: 11px;
-        }
-
-        .bs-stat-value {
           font-size: 16px;
         }
 
