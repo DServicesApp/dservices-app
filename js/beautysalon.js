@@ -31,11 +31,8 @@
       '"': "&quot;",
       "'": "&#039;"
     })[char]);
-
-  const getUserName = () => {
-
+ 
     const getUserName = () => {
-
   const user =
     window.currentUser ||
     window.currentUserData ||
