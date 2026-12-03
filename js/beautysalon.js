@@ -34,22 +34,39 @@
 
   const getUserName = () => {
 
-    const user =
-      window.currentUser ||
-      window.user ||
-      {};
+    const getUserName = () => {
 
-    return (
-      user.FULL_NAME ||
-      user.fullName ||
-      user.NAME ||
-      user.name ||
-      user.USERNAME ||
-      user.username ||
-      "Mtumiaji"
-    );
+  const user =
+    window.currentUser ||
+    window.currentUserData ||
+    window.user ||
+    {};
 
-  };
+  const fullName =
+    user.FULL_NAME ||
+    user.fullName ||
+    user.NAME ||
+    user.name ||
+    user.JINA ||
+    user.jina ||
+    "";
+
+  const names = String(fullName)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (!names.length) return "MTUMIAJI";
+
+  if (names.length === 1) {
+    return names[0].toUpperCase();
+  }
+
+  return (
+    names[0] + " " + names[names.length - 1]
+  ).toUpperCase();
+
+};
 
 
   /* ================================
@@ -289,47 +306,12 @@
 
     const month = today.getMonth();
 
-    /* =================================
-       JINA HALISI LA MTUMIAJI
-    ================================= */
-    function getUserName() {
-      const user =
-        window.currentUser ||
-        window.currentUserData ||
-        window.user ||
-        {};
-
-      const fullName =
-        user.FULL_NAME ||
-        user.fullName ||
-        user.NAME ||
-        user.name ||
-        user.JINA ||
-        user.jina ||
-        "";
-
-      const names = String(fullName)
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean);
-
-      if (names.length === 0) return "MTUMIAJI";
-
-      if (names.length === 1) {
-        return names[0].toUpperCase();
-      }
-
-      return (
-        names[0] + " " + names[names.length - 1]
-      ).toUpperCase();
-    }
 
     /* =================================
        DASHBOARD HTML
     ================================= */
     workspace.innerHTML = `
       <div id="beautySalonDashboard">
-
         <!-- WELCOME -->
 
         <div class="bs-welcome">
