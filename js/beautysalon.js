@@ -200,8 +200,8 @@
   /* =============================
      6. GLOBAL DASHBOARD YEAR
   ================================ */
-
   let selectedDashboardYear = getToday().getFullYear();
+let financeMode = "today";
 
   function getDashboardYear() {
     return selectedDashboardYear;
@@ -383,21 +383,18 @@
         </div>
 
 
-        <!-- FINANCIAL SUMMARY -->
-
-<section class="bs-section bs-finance">
-
-  <div class="bs-section-heading">
+     <!-- FINANCIAL SUMMARY -->
+<section class="bs-section bs-finance">q
+  <div class="bs-section-heading bs-finance-heading">
 
     <h3>
       💰 MUHTASARI WA FEDHA
-      <span id="bsMonthTitle"></span>
+      <span class="bs-month-title">
+        <select id="bsMonth" aria-label="Chagua mwezi"></select>
+        <span>▼</span>
+      </span>
     </h3>
 
-  </div>
-
-  <div class="bs-finance-controls">
-    <select id="bsMonth"></select>
   </div>
 
   <div class="bs-period-buttons">
@@ -453,7 +450,6 @@
 
 
         <!-- ORDERS -->
-
         <section class="bs-section">
 
           <div class="bs-section-heading">
@@ -500,7 +496,6 @@
 
 
         <!-- BUSINESS PERFORMANCE -->
-
         <section class="bs-section">
 
           <h3>📊 UTENDAJI WA BIASHARA</h3>
@@ -523,7 +518,6 @@
 
 
         <!-- STAFF -->
-
         <section class="bs-section">
 
           <div class="bs-section-heading">
@@ -555,7 +549,6 @@
 
 
         <!-- INVENTORY -->
-
         <section class="bs-section">
 
           <div class="bs-section-heading">
@@ -568,8 +561,7 @@
             </button>
 
           </div>
-
-          <div id="bsInventoryAlerts"></div>
+     <div id="bsInventoryAlerts"></div>
 
         </section>
 
@@ -609,7 +601,6 @@
     /* =================================
        LOAD CSS
     ================================= */
-
     addBeautyStyles();
 
     /* =================================
@@ -636,7 +627,6 @@
   /* ===============================
      9. DASHBOARD YEAR CONTROL
   =============================== */
-
   function initializeDashboardYear() {
 
     const yearSelect = document.getElementById("bsDashboardYear");
@@ -674,10 +664,10 @@
 
 
   /* ===============================
-     10. FINANCIAL PERIOD CONTROLS
-  =============================== */
+   10. FINANCIAL PERIOD CONTROLS
+=============================== */
 
-  function initializeFinance(year, month) {
+function initializeFinance(year, month) {
 
   const monthSelect = document.getElementById("bsMonth");
 
@@ -717,16 +707,35 @@
 
   document.getElementById("bsWeek").onchange = updateFinance;
 
-  updateFinance();
-
+  setFinanceMode("today");
 }
 
 
-  /* ===============================
-     11. UPDATE FINANCIAL SUMMARY
-  =============================== */
+/* ===============================
+   11. FINANCIAL MODE
+=============================== */
+function setFinanceMode(mode) {
 
-  function updateFinance() {
+  financeMode = mode;
+
+  const todayBtn = document.getElementById("bsTodayBtn");
+  const weekBtn = document.getElementById("bsWeekBtn");
+  const weekSelector = document.getElementById("bsWeekSelector");
+
+  todayBtn.classList.toggle("active", mode === "today");
+  weekBtn.classList.toggle("active", mode === "week");
+
+  weekSelector.classList.toggle("hidden", mode !== "week");
+
+  updateFinance();
+}
+
+
+/* ===============================
+   12. UPDATE FINANCIAL SUMMARY
+=============================== */
+
+function updateFinance() {
 
   const monthSelect = document.getElementById("bsMonth");
 
@@ -736,12 +745,6 @@
   const month = Number(monthSelect.value);
 
   const today = getToday();
-
-  const monthTitle = document.getElementById("bsMonthTitle");
-
-  if (monthTitle) {
-    monthTitle.textContent = `(${getMonthName(month)} ▼)`;
-  }
 
   let start;
   let end;
@@ -825,16 +828,12 @@
 
   document.getElementById("bsFinanceIncome").textContent =
     money(summary.income);
-
   document.getElementById("bsFinanceExpenses").textContent =
     money(summary.expenses);
-
   document.getElementById("bsFinanceProfit").textContent =
     money(summary.profit);
-
   document.getElementById("bsFinanceDebts").textContent =
     money(summary.debts);
-
   document.getElementById("bsFinanceCount").textContent =
     summary.count;
 
@@ -892,7 +891,6 @@
   /* ==============================
      13. ORDERS
   ================================= */
-
   function updateOrders() {
 
     const today = dateKey(getToday());
@@ -994,7 +992,6 @@
   /* ===============================
      15. INVENTORY
   ================================== */
-
   function updateInventory() {
 
     const products = BEAUTY_DATA.products;
@@ -1433,25 +1430,51 @@
         display: none !important;
       }
 
-.bs-finance .bs-section-heading {
-  margin-bottom: 8px;
-}
-
-.bs-finance .bs-section-heading h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-#bsMonthTitle {
-  color: #4b5320;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.bs-finance-controls {
+.bs-finance-heading {
   margin-bottom: 10px;
+}
+
+.bs-finance-heading h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.bs-month-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+#bsMonth {
+  width: auto;
+  max-width: 115px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #4b5320;
+  font-size: 14px;
+  font-weight: 800;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+#bsWeekSelector {
+  margin-bottom: 12px;
+}
+
+#bsWeek {
+  width: 100%;
+  padding: 11px;
+  background: #fff;
+  color: #4b5320;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
 }
 
 #bsWeekSelector {
