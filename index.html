@@ -2066,12 +2066,10 @@ const OFFLINE_WRITE_ACTIONS = [
 ];
 
 
-/* ==========================================
+/* ===========================
    KUTUMA MAOMBI YA API
-========================================== */
-
+================================ */
 async function callAPI(payload) {
-
   const action = String(payload.action || "").trim();
 
   const isWriteAction =
@@ -2715,6 +2713,19 @@ if (
   return;
 }
 
+// DASHBOARD YA USAIDIZI
+if (selectedService === "USAIDIZI") {
+    if (typeof window.renderUsaidiziDashboard === "function") { window.renderUsaidiziDashboard(workspace);
+    } else {
+        workspace.innerHTML = `
+            <p style="color:red;">
+        usaidizi.js haijapakiwa vizuri.
+            </p>
+        `;
+    }
+    return;
+}
+
       // DASHBOARD ZA HUDUMA NYINGINE
       if (typeof renderMuhtasariPage === "function") {
         renderMuhtasariPage(workspace);
@@ -2722,7 +2733,6 @@ if (
         workspace.textContent =
           "Dashboard haijapatikana.";
       }
-
       return;
 
 
@@ -2735,10 +2745,8 @@ if (
       if (typeof renderWanafunziPage === "function") {
         renderWanafunziPage(workspace);
       } else {
-        workspace.textContent =
-          "wanafunzit.js haijapakiwa vizuri.";
+        workspace.textContent =  "wanafunzit.js haijapakiwa vizuri.";
       }
-
       return;
 
 
@@ -2746,14 +2754,12 @@ if (
        WATUMISHI
     ========================= */
     case "WATUMISHI":
-
       if (typeof renderWatumishiPage === "function") {
         renderWatumishiPage(workspace);
       } else {
         workspace.textContent =
-          "watumishi.js haijapakiwa vizuri.";
+    "watumishi.js haijapakiwa vizuri.";
       }
-
       return;
 
 
@@ -2761,7 +2767,6 @@ if (
        MAHUDHURIO
     ========================= */
     case "MAHUDHURIO":
-
       if (typeof renderMahudhurioPage === "function") {
         renderMahudhurioPage(workspace);
       } else {
@@ -3377,6 +3382,7 @@ if ("serviceWorker" in navigator) {
 <script src="./js/taarifaelimu.js"></script>
 <script src="./js/dokases.js"></script>
 <script src="./js/beautysalon.js"></script>
+<script src="./js/usaidizi.js"></script>
 
 </body>
 </html>
