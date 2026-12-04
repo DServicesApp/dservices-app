@@ -335,7 +335,6 @@ let financeMode = "today";
 
 
         <!-- STATISTICS -->
-
         <div class="bs-stats-grid">
 
           <div class="bs-stat-card">
@@ -384,17 +383,15 @@ let financeMode = "today";
 
 
      <!-- FINANCIAL SUMMARY -->
-<section class="bs-section bs-finance">q
+<section class="bs-section bs-finance">
+
   <div class="bs-section-heading bs-finance-heading">
+    <h3>💰 MUHTASARI WA FEDHA</h3>
 
-    <h3>
-      💰 MUHTASARI WA FEDHA
-      <span class="bs-month-title">
-        <select id="bsMonth" aria-label="Chagua mwezi"></select>
-        <span>▼</span>
-      </span>
-    </h3>
-
+    <div class="bs-month-title">
+      <select id="bsMonth" aria-label="Chagua mwezi"></select>
+      <span>▼</span>
+    </div>
   </div>
 
   <div class="bs-period-buttons">
@@ -1317,7 +1314,6 @@ function updateFinance() {
       }
 
       /* ORDERS AND STAFF */
-
       .bs-order-summary,
       .bs-staff-summary {
         display: grid;
@@ -1434,34 +1430,32 @@ function updateFinance() {
   margin-bottom: 10px;
 }
 
-.bs-finance-heading h3 {
+.bs-finance-heading {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bs-finance-heading h3 {
+  margin: 0;
 }
 
 .bs-month-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 3px;
   white-space: nowrap;
 }
-
 #bsMonth {
   width: auto;
   max-width: 115px;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
+  padding: 5px;
+  border: 1px solid #e1e5e9;
+  border-radius: 7px;
+  background: #f8fafc;
   color: #4b5320;
-  font-size: 14px;
   font-weight: 800;
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
 }
 
 #bsWeekSelector {
