@@ -757,115 +757,93 @@
         ${stat("MAPATO MWAKA", money(allYearTransactions.filter(r=>getType(r)==="MAPATO").reduce((s,r)=>s+getAmount(r),0)))}
       </div>
 
-          <!-- MUHTASARI WA FEDHA -->
-        <section class="uz-panel">
+         <!-- MUHTASARI WA FEDHA -->
+<section class="uz-panel">
 
-          <div class="uz-panel-head">
+  <div class="uz-panel-head">
+    <h3>💰 MUHTASARI WA FEDHA</h3>
 
-            <h3>💰 MUHTASARI WA FEDHA</h3>
+    <select class="uz-select" id="uzMonth"
+      aria-label="Chagua mwezi"
+      style="width:auto;min-width:115px;padding:6px 9px;font-size:13px;font-weight:800;">
 
-            <select class="uz-select" id="uzMonth"
-              aria-label="Chagua mwezi"
-              style="width:auto;min-width:115px;padding:6px 9px;font-size:13px;font-weight:800;">
+      ${MONTHS.map((m,i)=>`
+        <option value="${i}" ${i===state.month?"selected":""}>
+          ${m}
+        </option>
+      `).join("")}
 
-              ${MONTHS.map((m,i)=>`
-                <option value="${i}" ${i===state.month?"selected":""}>
-                  ${m}
-                </option>
-              `).join("")}
-
-            </select>
-
-          </div>
-
-          <div class="uz-panel-body">
-
-         <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:15px">
-
-  <div style="font-size:11px;color:#687064;font-weight:700">
-    ${safe(periodLabel)}
+    </select>
   </div>
 
-  <div class="uz-filters" style="justify-content:center;width:100%">
-    <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">
-      LEO
-    </button>
-    <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">
-      WIKI
-    </button>
-  </div>
+  <div class="uz-panel-body">
 
-</div>
-                <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">
-                  LEO
-                </button>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:15px">
 
-                <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">
-                  WIKI
-                </button>
+      <div style="font-size:11px;color:#687064;font-weight:700">
+        ${safe(periodLabel)}
+      </div>
 
-              </div>
+      <div class="uz-filters" style="justify-content:center;width:100%">
+        <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">
+          LEO
+        </button>
 
-            </div>
+        <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">
+          WIKI
+        </button>
+      </div>
 
-            <div class="uz-finance-cards">
+    </div>
 
-       ${finCard("JUMLA MAPATO",income)}
+    <div class="uz-finance-cards">
+      ${finCard("JUMLA MAPATO",income)}
       ${finCard("JUMLA MATUMIZI",expenses)}
-              ${finCard("SALIO",balance)}
-              ${finCard("MADENI",debts)}
-              ${finCard("MALIPO YANAYOSUBIRI",pending)}
+      ${finCard("SALIO",balance)}
+      ${finCard("MADENI",debts)}
+      ${finCard("MALIPO YANAYOSUBIRI",pending)}
+    </div>
 
-            </div>
+    <h4 style="font-size:13px;margin:16px 0 0">
+      Mchoro wa Fedha
+    </h4>
 
-            <h4 style="font-size:13px;margin:16px 0 0">
-              Mchoro wa Fedha
-            </h4>
+    <div class="uz-chart">
+      <div class="uz-bar-group">
 
-            <div class="uz-chart">
+        <div class="uz-bar in"
+          style="height:${barHeight(income,income,expenses)}%">
+        </div>
 
-              <div class="uz-bar-group">
+        <div class="uz-bar out"
+          style="height:${barHeight(expenses,income,expenses)}%">
+        </div>
 
-                <div class="uz-bar in"
-                  style="height:${barHeight(income,income,expenses)}%">
-                </div>
+        <span class="uz-bar-label">Kipindi</span>
 
-                <div class="uz-bar out"
-                  style="height:${barHeight(expenses,income,expenses)}%">
-                </div>
+      </div>
+    </div>
 
-                <span class="uz-bar-label">Kipindi</span>
+    <div class="uz-legend">
+      <span>
+        <i class="uz-dot" style="background:#31933b"></i>
+        Mapato
+      </span>
 
-              </div>
+      <span>
+        <i class="uz-dot" style="background:${CONFIG.orange}"></i>
+        Matumizi
+      </span>
+    </div>
 
-            </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px">
+      <button class="uz-link" id="uzAllTransactions">
+        Tazama yote →
+      </button>
+    </div>
 
-            <div class="uz-legend">
-
-              <span>
-                <i class="uz-dot" style="background:#31933b"></i>
-                Mapato
-              </span>
-
-              <span>
-                <i class="uz-dot" style="background:${CONFIG.orange}"></i>
-                Matumizi
-              </span>
-
-            </div>
-
-            <div style="display:flex;justify-content:flex-end;margin-top:12px">
-
-              <button class="uz-link" id="uzAllTransactions">
-                Tazama yote →
-              </button>
-
-            </div>
-
-          </div>
-
-        </section>
-
+  </div>
+</section>
 
         <!-- UTEKELEZAJI KAZI -->
         <section class="uz-panel">
