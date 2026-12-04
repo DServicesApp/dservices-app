@@ -1,7 +1,7 @@
 /* ===================================
  DSERVICES - BEAUTY SALON SMART DASHBOARD
-   FILE: beautysalon.js
-   VERSION: 1.0.0
+ FILE: beautysalon.js
+ VERSION: 1.1.0
 ================================ */
 (function () {
   "use strict";
@@ -15,7 +15,6 @@
     background: "#f4f6f8",
     refreshInterval: 60000
   };
-
 
   /* ================================
      2. HELPERS
@@ -31,40 +30,38 @@
       '"': "&quot;",
       "'": "&#039;"
     })[char]);
- 
-    const getUserName = () => {
-  const user =
-    window.currentUser ||
-    window.currentUserData ||
-    window.user ||
-    {};
 
-  const fullName =
-    user.FULL_NAME ||
-    user.fullName ||
-    user.NAME ||
-    user.name ||
-    user.JINA ||
-    user.jina ||
-    "";
+  const getUserName = () => {
+    const user =
+      window.currentUser ||
+      window.currentUserData ||
+      window.user ||
+      {};
 
-  const names = String(fullName)
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
+    const fullName =
+      user.FULL_NAME ||
+      user.fullName ||
+      user.NAME ||
+      user.name ||
+      user.JINA ||
+      user.jina ||
+      "";
 
-  if (!names.length) return "MTUMIAJI";
+    const names = String(fullName)
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
 
-  if (names.length === 1) {
-    return names[0].toUpperCase();
-  }
+    if (!names.length) return "MTUMIAJI";
 
-  return (
-    names[0] + " " + names[names.length - 1]
-  ).toUpperCase();
+    if (names.length === 1) {
+      return names[0].toUpperCase();
+    }
 
-};
-
+    return (
+      names[0] + " " + names[names.length - 1]
+    ).toUpperCase();
+  };
 
   /* ================================
      3. DATE HELPERS
@@ -88,9 +85,7 @@
       Number(result.month) - 1,
       Number(result.day)
     );
-
   }
-
 
   function formatDate(date) {
     return new Intl.DateTimeFormat("sw-TZ", {
@@ -99,17 +94,15 @@
       month: "long",
       year: "numeric"
     }).format(date);
-
   }
-
 
   function dateKey(date) {
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, "0");
     const d = String(date.getDate()).padStart(2, "0");
+
     return `${y}-${m}-${d}`;
   }
-
 
   function getMonthName(month) {
     return [
@@ -126,9 +119,7 @@
       "NOVEMBA",
       "DESEMBA"
     ][month];
-
   }
-
 
   /* =============================
      4. WEEK CALCULATION
@@ -136,7 +127,6 @@
   ============================== */
   function getWeeks(year, month) {
     const firstDay = new Date(year, month, 1);
-
     const lastDay = new Date(year, month + 1, 0);
 
     const weeks = [];
@@ -166,19 +156,15 @@
       start.setDate(start.getDate() + 7);
 
       number++;
-
     }
 
     return weeks;
-
   }
-
 
   /* ================================
      5. DASHBOARD DATA
   ================================= */
   let BEAUTY_DATA = {
-
     customers: [],
     orders: [],
     services: [],
@@ -186,9 +172,7 @@
     attendance: [],
     transactions: [],
     products: []
-
   };
-
 
   function normalizeData(data) {
     return {
@@ -200,14 +184,23 @@
       transactions: data.transactions || [],
       products: data.products || []
     };
-
   }
 
+  /* =============================
+     6. GLOBAL DASHBOARD YEAR
+  ================================ */
+
+  let selectedDashboardYear = getToday().getFullYear();
+
+  function getDashboardYear() {
+    return selectedDashboardYear;
+  }
 
   /* =============================
-     6. FINANCIAL CALCULATIONS
+     7. FINANCIAL CALCULATIONS
   ================================ */
   function getFinancialSummary(start, end) {
+
     const transactions = BEAUTY_DATA.transactions.filter(item => {
 
       const date = String(
@@ -228,9 +221,7 @@
         date <= dateKey(end) &&
         !["CANCELLED", "CANCELED", "VOID", "IMEFUTWA"].includes(status)
       );
-
     });
-
 
     let income = 0;
     let expenses = 0;
@@ -270,9 +261,7 @@
       }
 
       debts += debt;
-
     });
-
 
     return {
       income,
@@ -281,12 +270,10 @@
       debts,
       count: transactions.length
     };
-
   }
 
-
   /* ===============================
-     7. MAIN DASHBOARD
+     8. MAIN DASHBOARD
   ================================== */
   window.renderBeautySalonDashboard = function (
     workspace,
@@ -299,35 +286,38 @@
 
     const today = getToday();
 
-    const year = today.getFullYear();
+    const year = getDashboardYear();
 
     const month = today.getMonth();
-
 
     /* =================================
        DASHBOARD HTML
     ================================= */
+
     workspace.innerHTML = `
+
       <div id="beautySalonDashboard">
+
         <!-- WELCOME -->
 
         <div class="bs-welcome">
 
-          <div>
+          <div class="bs-welcome-user">
 
             <h2>
-              ✨ Karibu, ${escapeHTML(getUserName())}
+              ✨ Hi, ${escapeHTML(getUserName())}
             </h2>
-
-            <p>
-              Muhtasari wa shughuli za Beauty Salon.
-            </p>
 
           </div>
 
-          <div class="bs-business-status">
-            <span></span>
-            BIASHARA
+          <div class="bs-year-control">
+
+            <label for="bsDashboardYear">
+              Mwaka:
+            </label>
+
+            <select id="bsDashboardYear"></select>
+
           </div>
 
         </div>
@@ -383,6 +373,7 @@
 
 
         <!-- FINANCIAL SUMMARY -->
+
         <section class="bs-section bs-finance">
 
           <div class="bs-section-heading">
@@ -396,9 +387,8 @@
 
           <div class="bs-finance-controls">
 
-            <select id="bsYear"></select>
-
             <select id="bsMonth"></select>
+
           </div>
 
           <div class="bs-period-buttons">
@@ -413,16 +403,13 @@
 
           </div>
 
-
           <div id="bsWeekSelector" class="hidden">
 
             <select id="bsWeek"></select>
 
           </div>
 
-
           <div class="bs-period-label" id="bsPeriodLabel"></div>
-
 
           <div class="bs-finance-grid">
 
@@ -447,7 +434,6 @@
             </div>
 
           </div>
-
 
           <div class="bs-finance-footer">
             IDADI YA MIAMALA:
@@ -611,16 +597,18 @@
 
     `;
 
-
     /* =================================
        LOAD CSS
     ================================= */
-    addBeautyStyles();
 
+    addBeautyStyles();
 
     /* =================================
        INITIALIZE DASHBOARD
     ================================= */
+
+    initializeDashboardYear();
+
     initializeFinance(year, month);
 
     updateStatistics();
@@ -637,28 +625,56 @@
 
 
   /* ===============================
-     8. FINANCIAL PERIOD CONTROLS
+     9. DASHBOARD YEAR CONTROL
   =============================== */
-  function initializeFinance(year, month) {
 
-    const yearSelect = document.getElementById("bsYear");
-    const monthSelect = document.getElementById("bsMonth");
+  function initializeDashboardYear() {
 
-    if (!yearSelect || !monthSelect) return;
+    const yearSelect = document.getElementById("bsDashboardYear");
 
+    if (!yearSelect) return;
 
     const currentYear = getToday().getFullYear();
 
-    for (let y = currentYear; y >= currentYear - 5; y--) {
+    yearSelect.innerHTML = "";
+
+    for (
+      let y = currentYear;
+      y >= currentYear - 10;
+      y--
+    ) {
 
       yearSelect.innerHTML += `
-        <option value="${y}" ${y === year ? "selected" : ""}>
+        <option value="${y}"
+          ${y === selectedDashboardYear ? "selected" : ""}>
           ${y}
         </option>
       `;
 
     }
 
+    yearSelect.onchange = function () {
+
+      selectedDashboardYear = Number(this.value);
+
+      updateFinance();
+
+    };
+
+  }
+
+
+  /* ===============================
+     10. FINANCIAL PERIOD CONTROLS
+  =============================== */
+
+  function initializeFinance(year, month) {
+
+    const monthSelect = document.getElementById("bsMonth");
+
+    if (!monthSelect) return;
+
+    monthSelect.innerHTML = "";
 
     for (let m = 0; m < 12; m++) {
 
@@ -670,26 +686,27 @@
 
     }
 
+    monthSelect.onchange = function () {
 
-    yearSelect.onchange = updateFinance;
+      const weekSelect = document.getElementById("bsWeek");
 
-    monthSelect.onchange = updateFinance;
- document.getElementById("bsTodayBtn").onclick = () => {
+      if (weekSelect) {
+        delete weekSelect.dataset.initialized;
+      }
 
-      setFinanceMode("today");
+      updateFinance();
 
     };
 
+    document.getElementById("bsTodayBtn").onclick = () => {
+      setFinanceMode("today");
+    };
 
     document.getElementById("bsWeekBtn").onclick = () => {
-
       setFinanceMode("week");
-
     };
 
-
     document.getElementById("bsWeek").onchange = updateFinance;
-
 
     updateFinance();
 
@@ -700,6 +717,7 @@
 
 
   function setFinanceMode(mode) {
+
     financeMode = mode;
 
     document.getElementById("bsTodayBtn")
@@ -716,10 +734,19 @@
   }
 
 
-  function updateFinance() {
-    const year = Number(document.getElementById("bsYear").value);
+  /* ===============================
+     11. UPDATE FINANCIAL SUMMARY
+  =============================== */
 
-    const month = Number(document.getElementById("bsMonth").value);
+  function updateFinance() {
+
+    const monthSelect = document.getElementById("bsMonth");
+
+    if (!monthSelect) return;
+
+    const year = getDashboardYear();
+
+    const month = Number(monthSelect.value);
 
     const today = getToday();
 
@@ -730,7 +757,6 @@
 
     const weekSelect = document.getElementById("bsWeek");
 
-
     if (financeMode === "today") {
 
       const selectedDate =
@@ -740,12 +766,16 @@
           : new Date(year, month + 1, 0);
 
       start = new Date(selectedDate);
+
       end = new Date(selectedDate);
 
       document.getElementById("bsPeriodLabel").textContent =
-        "Kipindi: " + formatDate(start);
+        "Mwaka: " + year +
+        " | Kipindi: " + formatDate(start);
 
     } else {
+
+      const oldValue = weekSelect.value;
 
       weekSelect.innerHTML = weeks.map((week, index) => {
 
@@ -758,15 +788,26 @@
 
       }).join("");
 
+      if (
+        weekSelect.dataset.initialized &&
+        Number(oldValue) < weeks.length
+      ) {
 
-      const selectedIndex = Math.min(
-        Math.floor((today.getDate() - 1) / 7),
-        weeks.length - 1
-      );
+        weekSelect.value = oldValue;
 
-      if (!weekSelect.dataset.initialized) {
+      } else {
 
-        weekSelect.value = String(selectedIndex);
+        const selectedIndex = Math.min(
+          Math.floor((today.getDate() - 1) / 7),
+          weeks.length - 1
+        );
+
+        weekSelect.value = String(
+          year === today.getFullYear() &&
+          month === today.getMonth()
+            ? selectedIndex
+            : 0
+        );
 
         weekSelect.dataset.initialized = "true";
 
@@ -775,14 +816,19 @@
       const week = weeks[Number(weekSelect.value)] || weeks[0];
 
       start = week.start;
+
       end = week.end;
 
       document.getElementById("bsPeriodLabel").textContent =
-        "Kipindi: " + formatDate(start) +
+        "Mwaka: " + year +
+        " | Kipindi: " + formatDate(start) +
         " - " + formatDate(end);
 
     }
-    const summary = getFinancialSummary(start, end); document.getElementById("bsFinanceIncome").textContent =
+
+    const summary = getFinancialSummary(start, end);
+
+    document.getElementById("bsFinanceIncome").textContent =
       money(summary.income);
 
     document.getElementById("bsFinanceExpenses").textContent =
@@ -801,9 +847,11 @@
 
 
   /* =================================
-     9. STATISTICS
+     12. STATISTICS
   ================================= */
+
   function updateStatistics() {
+
     const today = dateKey(getToday());
 
     const orders = BEAUTY_DATA.orders;
@@ -816,7 +864,7 @@
       const date = String(item.DATE || item.date || "").slice(0, 10);
 
       return date === today &&
-        ["COMPLETED", "COMPLETED", "IMEKAMILIKA"].includes(status);
+        ["COMPLETED", "IMEKAMILIKA"].includes(status);
 
     });
 
@@ -824,29 +872,36 @@
       getToday(),
       getToday()
     );
- document.getElementById("bsCustomers").textContent =
+
+    document.getElementById("bsCustomers").textContent =
       BEAUTY_DATA.customers.length;
 
     document.getElementById("bsOrders").textContent =
       orders.filter(item =>
         String(item.DATE || item.date || "").slice(0, 10) === today
       ).length;
+
     document.getElementById("bsServices").textContent =
       completed.length;
+
     document.getElementById("bsIncome").textContent =
       money(finance.income);
- document.getElementById("bsExpenses").textContent =
+
+    document.getElementById("bsExpenses").textContent =
       money(finance.expenses);
- document.getElementById("bsProfit").textContent =
+
+    document.getElementById("bsProfit").textContent =
       money(finance.profit);
 
   }
 
 
   /* ==============================
-     10. ORDERS
+     13. ORDERS
   ================================= */
+
   function updateOrders() {
+
     const today = dateKey(getToday());
 
     const orders = BEAUTY_DATA.orders.filter(item => {
@@ -855,17 +910,26 @@
 
     });
 
-
     const status = item =>
       String(item.STATUS || item.status || "").toUpperCase();
- document.getElementById("bsNewOrders").textContent =
+
+    document.getElementById("bsNewOrders").textContent =
       orders.length;
+
     document.getElementById("bsPendingOrders").textContent =
-      orders.filter(x => ["PENDING", "INASUBIRI"].includes(status(x))).length;
- document.getElementById("bsActiveOrders").textContent =
-      orders.filter(x => ["ACTIVE", "INAENDELEA"].includes(status(x))).length;
- document.getElementById("bsCompletedOrders").textContent =
-      orders.filter(x => ["COMPLETED", "IMEKAMILIKA"].includes(status(x))).length;
+      orders.filter(x =>
+        ["PENDING", "INASUBIRI"].includes(status(x))
+      ).length;
+
+    document.getElementById("bsActiveOrders").textContent =
+      orders.filter(x =>
+        ["ACTIVE", "INAENDELEA"].includes(status(x))
+      ).length;
+
+    document.getElementById("bsCompletedOrders").textContent =
+      orders.filter(x =>
+        ["COMPLETED", "IMEKAMILIKA"].includes(status(x))
+      ).length;
 
     const list = document.getElementById("bsOrderList");
 
@@ -878,9 +942,7 @@
       `;
 
       return;
-
     }
-
 
     list.innerHTML = orders.slice(0, 5).map(item => {
 
@@ -908,10 +970,13 @@
 
 
   /* ===============================
-     11. STAFF
+     14. STAFF
   ================================= */
+
   function updateStaff() {
+
     const today = dateKey(getToday());
+
     const present = BEAUTY_DATA.attendance.filter(item => {
 
       const date = String(item.DATE || item.date || "").slice(0, 10);
@@ -923,16 +988,20 @@
         ["PRESENT", "YUPO", "YES"].includes(status);
 
     });
- document.getElementById("bsStaffTotal").textContent =
+
+    document.getElementById("bsStaffTotal").textContent =
       BEAUTY_DATA.staff.length;
- document.getElementById("bsStaffPresent").textContent =
+
+    document.getElementById("bsStaffPresent").textContent =
       present.length;
+
   }
 
 
   /* ===============================
-     12. INVENTORY
+     15. INVENTORY
   ================================== */
+
   function updateInventory() {
 
     const products = BEAUTY_DATA.products;
@@ -947,7 +1016,6 @@
 
     });
 
-
     const container = document.getElementById("bsInventoryAlerts");
 
     if (!low.length) {
@@ -960,6 +1028,7 @@
 
       return;
     }
+
     container.innerHTML = low.slice(0, 5).map(item => {
 
       const quantity = Number(item.QUANTITY || item.quantity || 0);
@@ -978,9 +1047,11 @@
 
 
   /* =====================================================
-     13. PERFORMANCE
+     16. PERFORMANCE
   ===================================================== */
+
   function updatePerformance() {
+
     const services = BEAUTY_DATA.services;
 
     const container = document.getElementById("bsPopularServices");
@@ -994,9 +1065,7 @@
       `;
 
       return;
-
     }
-
 
     container.innerHTML = services.slice(0, 5).map(item => {
 
@@ -1013,8 +1082,9 @@
 
 
   /* ===============================
-     14. CSS
+     17. CSS
   ================================== */
+
   function addBeautyStyles() {
 
     if (document.getElementById("beautySalonStyles")) return;
@@ -1032,84 +1102,103 @@
         font-family: inherit;
       }
 
+      /* WELCOME */
+
       .bs-welcome {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
         background: #fff;
-        padding: 17px;
+        padding: 12px 15px;
         border-radius: 12px;
         border-left: 4px solid #f28c28;
         margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+
+      .bs-welcome-user {
+        min-width: 0;
       }
 
       .bs-welcome h2 {
-        margin: 0 0 5px;
+        margin: 0;
         font-size: 19px;
         color: #4b5320;
+        font-weight: 800;
       }
 
-      .bs-welcome p {
-        margin: 0;
-        font-size: 12px;
-        color: #718096;
-      }
+      /* YEAR SELECTOR */
 
-      .bs-business-status {
-        font-size: 10px;
-        color: #23833d;
+      .bs-year-control {
+        display: flex;
+        align-items: center;
+        gap: 7px;
         white-space: nowrap;
       }
 
-      .bs-business-status span {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        background: #23833d;
-        border-radius: 50%;
+      .bs-year-control label {
+        color: #222;
+        font-size: 12px;
+        font-weight: 700;
       }
 
+      #bsDashboardYear {
+        padding: 9px 12px;
+        border: 1px solid #e1e5e9;
+        border-radius: 8px;
+        background: #fff;
+        color: #222;
+        font-size: 13px;
+        font-weight: 700;
+        min-width: 90px;
+        cursor: pointer;
+      }
+
+      /* STATISTICS */
+
       .bs-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 7px;
-  margin-top: -12px;
-  margin-bottom: 12px;
-}
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 7px;
+        margin-top: -12px;
+        margin-bottom: 12px;
+      }
 
-.bs-stat-card {
-  background: #fff;
-  padding: 7px;
-  border-radius: 8px;
-  border-left: 3px solid #f28c28;
-  box-shadow: 0 2px 8px rgba(0,0,0,.04);
-  min-width: 0;
-}
+      .bs-stat-card {
+        background: #fff;
+        padding: 7px;
+        border-radius: 8px;
+        border-left: 3px solid #f28c28;
+        box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        min-width: 0;
+      }
 
-.bs-stat-icon {
-  font-size: 15px;
-  margin-bottom: 3px;
-}
+      .bs-stat-icon {
+        font-size: 15px;
+        margin-bottom: 3px;
+      }
 
-.bs-stat-label {
-  font-size: 9px;
-  font-weight: 700;
-  color: #718096;
-}
+      .bs-stat-label {
+        font-size: 9px;
+        font-weight: 700;
+        color: #718096;
+      }
 
-.bs-stat-value {
-  font-size: 14px;
-  font-weight: 800;
-  color: #4b5320;
-  margin: 4px 0;
-  overflow-wrap: anywhere;
-}
+      .bs-stat-value {
+        font-size: 14px;
+        font-weight: 800;
+        color: #4b5320;
+        margin: 4px 0;
+        overflow-wrap: anywhere;
+      }
 
-.bs-stat-card small {
-  font-size: 8px;
-  color: #87919b;
-}
+      .bs-stat-card small {
+        font-size: 8px;
+        color: #87919b;
+      }
+
+      /* SECTIONS */
 
       .bs-section {
         background: #fff;
@@ -1152,6 +1241,8 @@
         cursor: pointer;
       }
 
+      /* FINANCE */
+
       .bs-finance-controls {
         display: flex;
         gap: 10px;
@@ -1169,6 +1260,10 @@
         min-width: 0;
       }
 
+      .bs-finance-controls select {
+        width: 100%;
+      }
+
       .bs-period-buttons {
         display: flex;
         gap: 8px;
@@ -1183,6 +1278,7 @@
         background: #f5f6f4;
         color: #4b5320;
         font-weight: 700;
+        cursor: pointer;
       }
 
       .bs-period-buttons button.active {
@@ -1235,6 +1331,8 @@
         color: #4b5320;
       }
 
+      /* ORDERS AND STAFF */
+
       .bs-order-summary,
       .bs-staff-summary {
         display: grid;
@@ -1286,6 +1384,8 @@
         color: #718096;
       }
 
+      /* PERFORMANCE */
+
       .bs-performance-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1315,6 +1415,8 @@
         float: right;
       }
 
+      /* QUICK ACTIONS */
+
       .bs-quick-actions {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -1329,6 +1431,7 @@
         padding: 13px 8px;
         font-size: 11px;
         font-weight: 700;
+        cursor: pointer;
       }
 
       .bs-empty {
@@ -1342,12 +1445,13 @@
         display: none !important;
       }
 
-
       /* TABLET */
+
       @media(max-width: 850px) {
-  .bs-stats-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+
+        .bs-stats-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
 
         .bs-performance-grid {
           grid-template-columns: 1fr;
@@ -1355,30 +1459,46 @@
 
       }
 
-
       /* MOBILE */
+
       @media(max-width: 500px) {
 
         .bs-welcome {
-          padding: 13px;
+          padding: 12px;
+          gap: 10px;
         }
 
         .bs-welcome h2 {
           font-size: 16px;
         }
 
+        .bs-year-control label {
+          font-size: 11px;
+        }
+
+        #bsDashboardYear {
+          padding: 8px;
+          min-width: 80px;
+          font-size: 12px;
+        }
+
         .bs-order-summary {
           grid-template-columns: repeat(2, 1fr);
         }
+
         .bs-section {
           padding: 12px;
         }
-        .bs-finance-controls select {
-          width: 50%;
+
+        .bs-finance-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
+
     `;
+
     document.head.appendChild(style);
 
   }
+
 })();
