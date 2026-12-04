@@ -719,60 +719,118 @@
         ${stat("MAPATO YA MWAKA", money(allYearTransactions.filter(r=>getType(r)==="MAPATO").reduce((s,r)=>s+getAmount(r),0)))}
       </div>
 
+        <!-- MUHTASARI WA FEDHA -->
       <div class="uz-grid">
 
-  <section class="uz-panel">
+        <!-- MUHTASARI WA FEDHA -->
+        <section class="uz-panel">
 
-    <div class="uz-panel-head">
-      <h3>💰 MUHTASARI WA FEDHA</h3>
+          <div class="uz-panel-head">
 
-      <div class="uz-filters">
-        <button class="uz-toggle active" id="uzToday">LEO</button>
-        <button class="uz-toggle" id="uzWeek">WIKI</button>
-      </div>
-    </div>
+            <h3 style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              💰 MUHTASARI WA FEDHA
 
-    <div class="uz-panel-body">
-      <!-- Maudhui ya muhtasari wa fedha yaende hapa -->
-    </div>
-  </section>
-</div>
+              <select class="uz-select" id="uzMonth"
+                aria-label="Chagua mwezi"
+                style="width:auto;min-width:115px;padding:5px 8px;font-size:13px;font-weight:800;">
 
- class="uz-finance-cards">
+                ${MONTHS.map((m,i)=>`
+                  <option value="${i}" ${i===state.month?"selected":""}>
+                    ${m}
+                  </option>
+                `).join("")}
+
+              </select>
+            </h3>
+
+            <div class="uz-filters">
+
+              <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">
+                LEO
+              </button>
+
+              <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">
+                WIKI
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="uz-panel-body">
+
+            <div style="font-size:11px;color:#687064;font-weight:700;margin-bottom:10px">
+              ${safe(periodLabel)}
+            </div>
+
+            <div class="uz-finance-cards">
+
               ${finCard("JUMLA MAPATO",income)}
               ${finCard("JUMLA MATUMIZI",expenses)}
               ${finCard("SALIO",balance)}
               ${finCard("MADENI",debts)}
               ${finCard("MALIPO YANAYOSUBIRI",pending)}
+
             </div>
 
-            <h4 style="font-size:13px;margin:16px 0 0">Mchoro wa Fedha</h4>
+            <h4 style="font-size:13px;margin:16px 0 0">
+              Mchoro wa Fedha
+            </h4>
 
             <div class="uz-chart">
+
               <div class="uz-bar-group">
-                <div class="uz-bar in" style="height:${barHeight(income,income,expenses)}%"></div>
-                <div class="uz-bar out" style="height:${barHeight(expenses,income,expenses)}%"></div>
+
+                <div class="uz-bar in"
+                  style="height:${barHeight(income,income,expenses)}%">
+                </div>
+
+                <div class="uz-bar out"
+                  style="height:${barHeight(expenses,income,expenses)}%">
+                </div>
+
                 <span class="uz-bar-label">Kipindi</span>
+
               </div>
+
             </div>
 
             <div class="uz-legend">
-              <span><i class="uz-dot" style="background:#31933b"></i>Mapato</span>
-              <span><i class="uz-dot" style="background:${CONFIG.orange}"></i>Matumizi</span>
+
+              <span>
+                <i class="uz-dot" style="background:#31933b"></i>
+                Mapato
+              </span>
+
+              <span>
+                <i class="uz-dot" style="background:${CONFIG.orange}"></i>
+                Matumizi
+              </span>
+
             </div>
 
             <div style="display:flex;justify-content:flex-end;margin-top:12px">
-              <button class="uz-link" id="uzAllTransactions">Tazama yote →</button>
+
+              <button class="uz-link" id="uzAllTransactions">
+                Tazama yote →
+              </button>
+
             </div>
+
           </div>
+
         </section>
 
+
+        <!-- UTEKELEZAJI KAZI -->
         <section class="uz-panel">
+
           <div class="uz-panel-head">
             <h3>UTEKELEZAJI KAZI</h3>
           </div>
 
           <div class="uz-panel-body">
+
             <div style="font-size:32px;font-weight:800;color:${CONFIG.blue};text-align:center;margin:8px 0">
               ${activities.length ? Math.round(completed/activities.length*100) : 0}%
             </div>
@@ -782,45 +840,73 @@
             </div>
 
             <div class="uz-progress-list">
+
               ${progressRow("Zilizokamilika",completed,activities.length)}
+
               ${progressRow("Zinazoendelea",progressing,activities.length)}
+
               ${progressRow("Zisizoanza / nyingine",Math.max(0,activities.length-completed-progressing),activities.length)}
+
             </div>
 
             <div style="background:#e5f2e1;border-radius:9px;padding:14px;color:${CONFIG.blue};font-weight:700;font-size:13px">
               ✓ Endelea kufuatilia utekelezaji wa shughuli zako.
             </div>
+
           </div>
+
         </section>
+
       </div>
 
+
+      <!-- SHUGHULI NA MIAMALA YA HIVI KARIBUNI -->
       <div class="uz-grid">
+
+        <!-- SHUGHULI ZA HIVI KARIBUNI -->
         <section class="uz-panel">
+
           <div class="uz-panel-head">
+
             <h3>SHUGHULI ZA HIVI KARIBUNI</h3>
-            <button class="uz-link" id="uzAllActivities">Tazama zote →</button>
+
+            <button class="uz-link" id="uzAllActivities">
+              Tazama zote →
+            </button>
+
           </div>
 
           <div class="uz-table-wrap">
             ${activityTable(activities.slice().sort(sortNewest).slice(0,6))}
           </div>
+
         </section>
 
+
+        <!-- MIAMALA YA FEDHA -->
         <section class="uz-panel">
+
           <div class="uz-panel-head">
+
             <h3>MIAMALA YA FEDHA</h3>
-            <button class="uz-link" id="uzRecentTransactions">Tazama yote →</button>
+
+            <button class="uz-link" id="uzRecentTransactions">
+              Tazama yote →
+            </button>
+
           </div>
 
           <div class="uz-table-wrap">
             ${transactionTable(transactions.slice().sort(sortNewest).slice(0,6))}
           </div>
+
         </section>
+
       </div>
 
+      <!-- MODAL HOST -->
       <div id="uzModalHost"></div>
     `;
-
     bindEvents(root);
   }
 
