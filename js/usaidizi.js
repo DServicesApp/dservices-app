@@ -728,7 +728,6 @@
       style="width:auto;min-width:115px;padding:5px 8px;font-size:14px;font-weight:800;">
       ${MONTHS.map((m,i)=>`
         <option value="${i}" ${i===state.month?"selected":""}>
-          ${m} ▼
         </option>
       `).join("")}
     </select>
