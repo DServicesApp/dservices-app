@@ -1,5 +1,5 @@
-/* ===================================
-   DSERVICES - USAIDIZI SMART DASHBOARD
+/* =================================
+   USAIDIZI SMART DASHBOARD
    FILE: usaidizi.js
    ================================ */
 (function () {
@@ -669,26 +669,42 @@
       state.period === "MONTH" ? MONTHS[state.month] : `MWAKA ${state.year}`;
 
     root.innerHTML = `
-      <div class="uz-welcome">
-       <div class="uz-welcome">
-  <div>
-    <h2>✨ Hi, ${safe(
-      (currentData.userName || currentData.user || "Mtumiaji")
+  <!-- WELCOME -->
+  <div class="uz-welcome">
+
+    <div class="uz-welcome-user">
+      <h2>✨ Hi, ${safe(
+        String(
+          currentData.userName ||
+          currentData.fullName ||
+          currentData.user ||
+          "Mtumiaji"
+        )
         .trim()
         .split(/\s+/)
         .filter(Boolean)
-        .filter((name, index, arr) => index === 0 || index === arr.length - 1)
+        .filter((name, index, arr) =>
+          index === 0 || index === arr.length - 1
+        )
         .join(" ")
-    )}</h2>
-  </div>
+      )}</h2>
+    </div>
 
-        <div class="uz-year-wrap">
-          <span>MWAKA:</span>
-          <select class="uz-year" id="uzYear" aria-label="Chagua mwaka">
-            ${Array.from({length:8},(_,i)=>state.year-4+i).map(y=>`<option value="${y}" ${y===state.year?"selected":""}>${y}⌄</option>`).join("")}
-          </select>
-        </div>
-      </div>
+    <div class="uz-year-wrap">
+      <span>MWAKA:</span>
+
+      <select class="uz-year" id="uzYear" aria-label="Chagua mwaka">
+        ${Array.from({length:8},(_,i)=>state.year-4+i)
+          .map(y=>`
+            <option value="${y}" ${y===state.year?"selected":""}>
+              ${y}
+            </option>
+          `).join("")}
+      </select>
+    </div>
+
+  </div>
+`;
 
       <div class="uz-stats">
         ${stat("JUMLA SHUGHULI", activities.length)}
