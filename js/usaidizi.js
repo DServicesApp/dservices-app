@@ -574,15 +574,17 @@
       start.setDate(start.getDate() + 1);
       index++;
     }
-
     return weeks;
   }
 
-  function selectedRange() {
+    function selectedRange() {
     if (state.period === "TODAY") {
       const today = new Date();
 
-      if (today.getFullYear() !== state.year || today.getMonth() !== state.month) return null;
+      if (
+        today.getFullYear() !== state.year ||
+        today.getMonth() !== state.month
+      ) return null;
 
       return {
         start: dateKey(today),
@@ -590,10 +592,17 @@
       };
     }
 
-    if (state.week) {
+    if (state.period === "WEEK" && state.week) {
       return {
         start: dateKey(state.week.start),
         end: dateKey(state.week.end)
+      };
+    }
+
+    if (state.period === "MONTH") {
+      return {
+        start: dateKey(new Date(state.year,state.month,1)),
+        end: dateKey(new Date(state.year,state.month+1,0))
       };
     }
 
@@ -719,48 +728,47 @@
         ${stat("MAPATO YA MWAKA", money(allYearTransactions.filter(r=>getType(r)==="MAPATO").reduce((s,r)=>s+getAmount(r),0)))}
       </div>
 
-        <!-- MUHTASARI WA FEDHA -->
-      <div class="uz-grid">
-
-        <!-- MUHTASARI WA FEDHA -->
+          <!-- MUHTASARI WA FEDHA -->
         <section class="uz-panel">
 
           <div class="uz-panel-head">
 
-            <h3 style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-              💰 MUHTASARI WA FEDHA
+            <h3>💰 MUHTASARI WA FEDHA</h3>
 
-              <select class="uz-select" id="uzMonth"
-                aria-label="Chagua mwezi"
-                style="width:auto;min-width:115px;padding:5px 8px;font-size:13px;font-weight:800;">
+            <select class="uz-select" id="uzMonth"
+              aria-label="Chagua mwezi"
+              style="width:auto;min-width:115px;padding:6px 9px;font-size:13px;font-weight:800;">
 
-                ${MONTHS.map((m,i)=>`
-                  <option value="${i}" ${i===state.month?"selected":""}>
-                    ${m}
-                  </option>
-                `).join("")}
+              ${MONTHS.map((m,i)=>`
+                <option value="${i}" ${i===state.month?"selected":""}>
+                  ${m}
+                </option>
+              `).join("")}
 
-              </select>
-            </h3>
-
-            <div class="uz-filters">
-
-              <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">
-                LEO
-              </button>
-
-              <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">
-                WIKI
-              </button>
-
-            </div>
+            </select>
 
           </div>
 
           <div class="uz-panel-body">
 
-            <div style="font-size:11px;color:#687064;font-weight:700;margin-bottom:10px">
-              ${safe(periodLabel)}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+
+              <div style="font-size:11px;color:#687064;font-weight:700">
+                ${safe(periodLabel)}
+              </div>
+
+              <div class="uz-filters">
+
+                <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">
+                  LEO
+                </button>
+
+                <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">
+                  WIKI
+                </button>
+
+              </div>
+
             </div>
 
             <div class="uz-finance-cards">
@@ -850,7 +858,7 @@
             </div>
 
             <div style="background:#e5f2e1;border-radius:9px;padding:14px;color:${CONFIG.blue};font-weight:700;font-size:13px">
-              ✓ Endelea kufuatilia utekelezaji wa shughuli zako.
+  ✓ Kufuatilia utekelezaji wa shughuli.
             </div>
 
           </div>
@@ -1076,9 +1084,10 @@
       render();
     };
 
-    root.querySelector("#uzMonth").onchange=e=>{
+        root.querySelector("#uzMonth").onchange=e=>{
       state.month=Number(e.target.value);
       state.week=null;
+      state.period="MONTH";
       render();
     };
 
