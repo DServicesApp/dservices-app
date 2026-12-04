@@ -1,7 +1,6 @@
 /* ===================================
    DSERVICES - USAIDIZI SMART DASHBOARD
    FILE: usaidizi.js
-   Render: window.renderUsaidiziDashboard(workspace, data)
    ================================ */
 (function () {
   "use strict";
@@ -203,7 +202,7 @@
       </div>
 
       <div class="uz-stats">
-        ${stat("JUMLA YA SHUGHULI", activities.length)}
+        ${stat("JUMLA SHUGHULI", activities.length)}
         ${stat("SHUGHULI MPYA", activities.filter(r=>/NEW|MPYA|PENDING/i.test(String(r.status||r.hali||""))).length)}
         ${stat("ZINAZOENDELEA", progressing)}
         ${stat("ZILIZOKAMILIKA", completed)}
@@ -235,12 +234,12 @@
               <div class="uz-bar-group"><div class="uz-bar in" style="height:${barHeight(income,income,expenses)}%"></div><div class="uz-bar out" style="height:${barHeight(expenses,income,expenses)}%"></div><span class="uz-bar-label">Kipindi</span></div>
             </div>
             <div class="uz-legend"><span><i class="uz-dot" style="background:#31933b"></i>Mapato</span><span><i class="uz-dot" style="background:${CONFIG.orange}"></i>Matumizi</span></div>
-            <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="uz-link" id="uzAllTransactions">TAZAMA MIAMALA YOTE →</button></div>
+            <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="uz-link" id="uzAllTransactions">Tazama yote →</button></div>
           </div>
         </section>
 
         <section class="uz-panel">
-          <div class="uz-panel-head"><h3>UTEKELEZAJI WA KAZI</h3></div>
+          <div class="uz-panel-head"><h3>UTEKELEZAJI KAZI</h3></div>
           <div class="uz-panel-body">
             <div style="font-size:32px;font-weight:800;color:${CONFIG.green};text-align:center;margin:8px 0">${activities.length ? Math.round(completed/activities.length*100) : 0}%</div>
             <div style="text-align:center;font-size:12px;color:#687064">Kiwango cha ukamilishaji</div>
@@ -256,11 +255,11 @@
 
       <div class="uz-grid">
         <section class="uz-panel">
-          <div class="uz-panel-head"><h3>SHUGHULI ZA HIVI KARIBUNI</h3><button class="uz-link" id="uzAllActivities">TAZAMA ZOTE →</button></div>
+          <div class="uz-panel-head"><h3>SHUGHULI ZA HIVI KARIBUNI</h3><button class="uz-link" id="uzAllActivities">Tazama zote →</button></div>
           <div class="uz-table-wrap">${activityTable(activities.slice().sort(sortNewest).slice(0,6))}</div>
         </section>
         <section class="uz-panel">
-          <div class="uz-panel-head"><h3>MIAMALA YA FEDHA</h3><button class="uz-link" id="uzRecentTransactions">TAZAMA YOTE →</button></div>
+          <div class="uz-panel-head"><h3>MIAMALA YA FEDHA</h3><button class="uz-link" id="uzRecentTransactions">Tazama yote →</button></div>
           <div class="uz-table-wrap">${transactionTable(transactions.slice().sort(sortNewest).slice(0,6))}</div>
         </section>
       </div>
@@ -276,11 +275,11 @@
   function progressRow(label,value,total){const pct=total?Math.round(value/total*100):0;return `<div><div class="uz-progress-top"><span>${label}</span><span>${value} (${pct}%)</span></div><div class="uz-track"><div class="uz-fill" style="width:${pct}%"></div></div></div>`;}
   function sortNewest(a,b){return (getTransactionDate(b)||asDate(b.date||b.tarehe)||0)-(getTransactionDate(a)||asDate(a.date||a.tarehe)||0);}
   function activityTable(rows){
-    if(!rows.length)return `<div class="uz-empty">Hakuna shughuli zilizopatikana kwa mwaka huu.</div>`;
+    if(!rows.length)return `<div class="uz-empty">Hakuna shughuli mwaka huu.</div>`;
     return `<table><thead><tr><th>Tarehe</th><th>Maelezo</th><th>Hali</th><th>Mhusika</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${safe(fmtDate(asDate(r.date||r.tarehe||r.createdAt)))}</td><td>${safe(r.description||r.maelezo||r.name||"Shughuli")}</td><td><span class="uz-status">${safe(r.status||r.hali||"Haijawekwa")}</span></td><td>${safe(r.user||r.assignee||r.mhusika||"—")}</td></tr>`).join("")}</tbody></table>`;
   }
   function transactionTable(rows){
-    if(!rows.length)return `<div class="uz-empty">Hakuna miamala katika kipindi hiki.</div>`;
+    if(!rows.length)return `<div class="uz-empty">Hakuna miamala kipindi hiki.</div>`;
     return `<table><thead><tr><th>Tarehe</th><th>Maelezo</th><th>Aina</th><th>Kiasi (TZS)</th><th>Hali</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${safe(fmtDate(getTransactionDate(r)))}</td><td>${safe(r.description||r.maelezo||"Muamala")}</td><td style="color:${getType(r)==="MAPATO"?"#21833a":"#c33"};font-weight:700">${getType(r)}</td><td>${getAmount(r).toLocaleString("en-US")}</td><td>${safe(r.status||r.hali||"Imerekodiwa")}</td></tr>`).join("")}</tbody></table>`;
   }
 
@@ -352,7 +351,3 @@
     render();
   };
 })();
-'''
-path = Path("/mnt/data/usaidizi.js")
-path.write_text(js, encoding="utf-8")
-print(f"Created {path} ({len(js.splitlines())} lines)")
