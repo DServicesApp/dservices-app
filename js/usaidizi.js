@@ -79,18 +79,24 @@
         margin:-8px 0 16px;
       }
 
-      #usaidiziRoot .uz-welcome h2{
-        font-size:clamp(17px,2.5vw,25px);
-        margin:0;
-        font-weight:750;
-        color:#111;
-      }
+     #usaidiziRoot .uz-welcome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:${CONFIG.blue};
+  color:#fff;
+  border-radius:13px;
+  padding:15px 18px;
+  margin:-8px 0 16px;
+}
 
-      #usaidiziRoot .uz-welcome p{
-        margin:5px 0 0;
-        font-size:12px;
-        color:#111;
-      }
+#usaidiziRoot .uz-welcome h2{
+  font-size:clamp(17px,2.5vw,25px);
+  margin:0;
+  font-weight:750;
+  color:#fff;
+}
 
       /* MWAKA */
       #usaidiziRoot .uz-year-wrap{
@@ -755,7 +761,7 @@
 
             <div class="uz-legend">
               <span><i class="uz-dot" style="background:#31933b"></i>Mapato</span>
-              <span><i class="uz-dot" style="background:${CONFIG.blue}"></i>Matumizi</span>
+              <span><i class="uz-dot" style="background:${CONFIG.orange}"></i>Matumizi</span>
             </div>
 
             <div style="display:flex;justify-content:flex-end;margin-top:12px">
