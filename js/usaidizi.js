@@ -197,15 +197,29 @@
       }
 
       #usaidiziRoot .uz-panel-head{
-        background:${CONFIG.blue};
-        color:#fff;
-        padding:12px 15px;
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:10px;
-        flex-wrap:wrap;
-      }
+  background:#0077B6;
+  color:#fff;
+  padding:12px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:nowrap;
+}
+
+#usaidiziRoot .uz-panel-head h3{
+  margin:0;
+  padding:0;
+  font-size:15px;
+  white-space:nowrap;
+}
+
+#usaidiziRoot .uz-panel-head select{
+  width:auto;
+  min-width:115px;
+  margin-left:auto;
+  flex-shrink:0;
+}
 
       #usaidiziRoot .uz-panel-head h3{
         font-size:14px;
@@ -255,7 +269,6 @@
       }
 
       /* KADI ZA FEDHA */
-      /* KADI ZA MUHTASARI WA FEDHA */
 #usaidiziRoot .uz-finance-cards{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
