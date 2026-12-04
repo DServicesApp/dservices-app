@@ -67,18 +67,6 @@
       }
 
       /* WELCOME */
-      #usaidiziRoot .uz-welcome{
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:12px;
-        background:${CONFIG.blue};
-        color:#111;
-        border-radius:13px;
-        padding:15px 18px;
-        margin:-8px 0 16px;
-      }
-
      #usaidiziRoot .uz-welcome{
   display:flex;
   align-items:center;
@@ -220,12 +208,6 @@
   margin-left:auto;
   flex-shrink:0;
 }
-
-      #usaidiziRoot .uz-panel-head h3{
-        font-size:14px;
-        margin:0;
-        font-weight:750;
-      }
 
       #usaidiziRoot .uz-panel-body{
         padding:13px;
@@ -814,13 +796,6 @@
   </div>
 
 </div>
-
-              <div style="font-size:11px;color:#687064;font-weight:700">
-                ${safe(periodLabel)}
-              </div>
-
-              <div class="uz-filters">
-
                 <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">
                   LEO
                 </button>
@@ -837,7 +812,7 @@
 
        ${finCard("JUMLA MAPATO",income)}
       ${finCard("JUMLA MATUMIZI",expenses)}
-              ${finCard("SALIO",balance}
+              ${finCard("SALIO",balance)}
               ${finCard("MADENI",debts)}
               ${finCard("MALIPO YANAYOSUBIRI",pending)}
 
