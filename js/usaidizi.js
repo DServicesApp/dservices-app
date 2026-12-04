@@ -51,12 +51,85 @@
     style.textContent = `
       #usaidiziRoot{font-family:Arial,sans-serif;color:#172018;width:100%;box-sizing:border-box}
       #usaidiziRoot *{box-sizing:border-box}
-      #usaidiziRoot .uz-welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;background:${CONFIG.green};color:#fff;border-radius:13px;padding:15px 18px;margin:-8px 0 16px}
-      #usaidiziRoot .uz-welcome h2{font-size:clamp(17px,2.5vw,25px);margin:0;font-weight:750}
-      #usaidiziRoot .uz-welcome p{margin:5px 0 0;font-size:12px;opacity:.9}
-      #usaidiziRoot .uz-year{background:transparent;color:#fff;border:1.5px solid #fff;border-radius:9px;padding:9px 12px;font-weight:700;min-width:90px}
-      #usaidiziRoot .uz-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
-      #usaidiziRoot .uz-stat{background:#fff;border-radius:11px;padding:14px 12px;box-shadow:0 2px 8px #15200d12;border-left:5px solid ${CONFIG.green};min-width:0}
+      #usaidiziRoot .uz-welcome{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:#000080;
+  color:#111;
+  border-radius:13px;
+  padding:15px 18px;
+  margin:-8px 0 16px;
+}
+
+#usaidiziRoot .uz-welcome h2{
+  font-size:clamp(17px,2.5vw,25px);
+  margin:0;
+  font-weight:750;
+  color:#111;
+}
+
+#usaidiziRoot .uz-welcome p{
+  margin:5px 0 0;
+  font-size:12px;
+  color:#111;
+}
+#usaidiziRoot .uz-year-wrap{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  background:#fff;
+  color:#111;
+  border-radius:9px;
+  padding:3px 8px;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:800;
+}
+#usaidiziRoot .uz-year{
+  background:#fff;
+  color:#111;
+  border:0;
+  border-radius:7px;
+  padding:7px 3px;
+  font-weight:800;
+  min-width:75px;
+  outline:none;
+}
+  #usaidiziRoot .uz-stats{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:14px;
+}
+#usaidiziRoot .uz-stat{
+  border-radius:12px;
+  padding:15px 12px;
+  box-shadow:0 2px 8px #15200d18;
+  border-left:5px solid #000080;
+  min-width:0;
+  background:#e8eaff;
+}
+#usaidiziRoot .uz-stat:nth-child(2){
+  background:#e1f2ff;
+  border-color:#1683db;
+}
+#usaidiziRoot .uz-stat:nth-child(3){
+  background:#fff0dc;
+  border-color:#f28c28;
+}
+#usaidiziRoot .uz-stat:nth-child(4){
+  background:#e3f5e7;
+  border-color:#299447;
+}
+#usaidiziRoot .uz-stat:nth-child(5){
+  background:#f2e8ff;
+  border-color:#8744b5;
+}
+#usaidiziRoot .uz-stat:nth-child(6){
+  background:#fff5cf;
+  border-color:#b49a16;
+}
       #usaidiziRoot .uz-stat:nth-child(2){border-color:#1683db}#usaidiziRoot .uz-stat:nth-child(3){border-color:${CONFIG.orange}}#usaidiziRoot .uz-stat:nth-child(4){border-color:#299447}#usaidiziRoot .uz-stat:nth-child(5){border-color:#8744b5}#usaidiziRoot .uz-stat:nth-child(6){border-color:#6b7027}
       #usaidiziRoot .uz-stat-label{font-size:11px;font-weight:700;color:#5d6259;line-height:1.35}
       #usaidiziRoot .uz-stat-value{font-size:clamp(18px,2vw,25px);font-weight:800;margin-top:7px;overflow-wrap:anywhere}
@@ -101,10 +174,20 @@
       #usaidiziRoot .uz-week{width:100%;text-align:left;border:1px solid #e0e5dc;background:#fff;border-radius:9px;padding:12px;margin:7px 0;cursor:pointer;font-weight:700}
       #usaidiziRoot .uz-week:hover{border-color:${CONFIG.blue};background:#fff8ef}
       @media(max-width:1050px){#usaidiziRoot .uz-stats{grid-template-columns:repeat(3,minmax(0,1fr))}#usaidiziRoot .uz-finance-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-      @media(max-width:700px){#usaidiziRoot .uz-grid{grid-template-columns:1fr}#usaidiziRoot .uz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#usaidiziRoot .uz-finance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#usaidiziRoot .uz-welcome{padding:13px}#usaidiziRoot .uz-stat{padding:12px 10px}}
-    `;
-    document.head.appendChild(style);
+
+ @media(max-width:700px){#usaidiziRoot .uz-grid{grid-template-columns:1fr;} #usaidiziRoot .uz-stats{ grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;} #usaidiziRoot .uz-finance-cards{ grid-template-columns:repeat(2,minmax(0,1fr));}
+  #usaidiziRoot .uz-welcome{
+    padding:12px;
+    gap:6px;}
+  #usaidiziRoot .uz-stat{
+    padding:12px 8px;}
+  #usaidiziRoot .uz-stat-label{
+    font-size:10px;}
+  #usaidiziRoot .uz-stat-value{
+    font-size:16px;
   }
+}
 
   function getRows(name) {
     const rows = currentData[name];
@@ -194,12 +277,19 @@
       state.period === "MONTH" ? MONTHS[state.month] : `MWAKA ${state.year}`;
 
     root.innerHTML = `
-      <div class="uz-welcome">
-        <div><h2>Karibu, ${safe(currentData.userName || currentData.user || "Mtumiaji")}</h2><p>Muhtasari wa shughuli na mwenendo wa USAIDIZI</p></div>
-        <select class="uz-year" id="uzYear" aria-label="Chagua mwaka">
-          ${Array.from({length:8},(_,i)=>state.year-4+i).map(y=>`<option value="${y}" ${y===state.year?"selected":""}>${y}⌄</option>`).join("")}
-        </select>
-      </div>
+     <div class="uz-welcome">
+  <div>
+    <h2>Karibu, ${safe(currentData.userName || currentData.user || "Mtumiaji")}</h2>
+    <p>Muhtasari wa shughuli na mwenendo wa USAIDIZI</p>
+  </div>
+
+  <div class="uz-year-wrap">
+    <span>MWAKA:</span>
+    <select class="uz-year" id="uzYear" aria-label="Chagua mwaka">
+      ${Array.from({length:8},(_,i)=>state.year-4+i).map(y=>`<option value="${y}" ${y===state.year?"selected":""}>${y}⌄</option>`).join("")}
+    </select>
+  </div>
+</div>
 
       <div class="uz-stats">
         ${stat("JUMLA SHUGHULI", activities.length)}
