@@ -708,9 +708,7 @@
           `).join("")}
       </select>
     </div>
-
   </div>
-`;
 
       <div class="uz-stats">
         ${stat("JUMLA SHUGHULI", activities.length)}
@@ -722,20 +720,23 @@
       </div>
 
       <div class="uz-grid">
-        <section class="uz-panel">
-          <div class="uz-panel-head">
-            <h3>MUHTASARI WA FEDHA (${MONTHS[state.month]} ${state.year})</h3>
+      <div class="uz-panel-head">
+  <h3>
+    💰 MUHTASARI WA FEDHA
+    <select class="uz-select" id="uzMonth" aria-label="Chagua mwezi">
+      ${MONTHS.map((m,i)=>`
+        <option value="${i}" ${i===state.month?"selected":""}>
+          ${m} ▼
+        </option>
+      `).join("")}
+    </select>
+  </h3>
 
-            <div class="uz-filters">
-              <select class="uz-select" id="uzMonth" aria-label="Chagua mwezi">
-                ${MONTHS.map((m,i)=>`<option value="${i}" ${i===state.month?"selected":""}>${m}</option>`).join("")}
-              </select>
-
-              <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">LEO</button>
-              <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">WIKI</button>
-            </div>
-          </div>
-
+  <div class="uz-filters">
+    <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">LEO</button>
+    <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">WIKI</button>
+  </div>
+</div>
           <div class="uz-panel-body">
             <div style="font-size:11px;color:#687064;font-weight:700;margin-bottom:10px">
               ${safe(periodLabel)}
