@@ -6,7 +6,7 @@
   "use strict";
 
   const CONFIG = {
-    blue: "#000080",
+    blue: "#0077B6",
     orange: "#f28c28",
     background: "#f4f6f8"
   };
@@ -670,10 +670,17 @@
 
     root.innerHTML = `
       <div class="uz-welcome">
-        <div>
-          <h2>Karibu, ${safe(currentData.userName || currentData.user || "Mtumiaji")}</h2>
-          <p>Muhtasari wa shughuli na mwenendo wa USAIDIZI</p>
-        </div>
+       <div class="uz-welcome">
+  <div>
+    <h2>✨ Hi, ${safe(
+      (currentData.userName || currentData.user || "Mtumiaji")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .filter((name, index, arr) => index === 0 || index === arr.length - 1)
+        .join(" ")
+    )}</h2>
+  </div>
 
         <div class="uz-year-wrap">
           <span>MWAKA:</span>
