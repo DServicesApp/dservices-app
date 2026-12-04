@@ -126,40 +126,51 @@
      MONDAY - SUNDAY
   ============================== */
   function getWeeks(year, month) {
-    const firstDay = new Date(year, month, 1);
-    const lastDay = new Date(year, month + 1, 0);
 
-    const weeks = [];
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
 
-    let start = new Date(firstDay);
+  const weeks = [];
 
-    const day = start.getDay();
+  let start = new Date(firstDay);
 
-    start.setDate(
-      start.getDate() - (day === 0 ? 6 : day - 1)
+  // Anza Jumatatu
+  const day = start.getDay();
+
+  if (day !== 1) {
+    start.setDate(start.getDate() - (day === 0 ? 6 : day - 1));
+  }
+
+  let number = 1;
+
+  while (start <= lastDay) {
+
+    const weekStart = new Date(start);
+    const weekEnd = new Date(start);
+
+    weekEnd.setDate(weekEnd.getDate() + 6);
+
+    // Wiki ya kwanza na ya mwisho zibaki ndani ya mwezi
+    const actualStart = new Date(
+      Math.max(weekStart.getTime(), firstDay.getTime())
     );
 
-    let number = 1;
+    const actualEnd = new Date(
+      Math.min(weekEnd.getTime(), lastDay.getTime())
+    );
 
-    while (start <= lastDay) {
+    weeks.push({
+      number,
+      start: actualStart,
+      end: actualEnd
+    });
 
-      const end = new Date(start);
+    start.setDate(start.getDate() + 7);
 
-      end.setDate(end.getDate() + 6);
-
-      weeks.push({
-        number,
-        start: new Date(start),
-        end: new Date(end)
-      });
-
-      start.setDate(start.getDate() + 7);
-
-      number++;
-    }
-
-    return weeks;
+    number++;
   }
+  return weeks;
+}
 
   /* ================================
      5. DASHBOARD DATA
@@ -374,73 +385,71 @@
 
         <!-- FINANCIAL SUMMARY -->
 
-        <section class="bs-section bs-finance">
+<section class="bs-section bs-finance">
 
-          <div class="bs-section-heading">
+  <div class="bs-section-heading">
 
-            <div>
-              <h3>💰 MUHTASARI WA FEDHA</h3>
-              <p>Fuatilia hali ya fedha za saluni.</p>
-            </div>
+    <h3>
+      💰 MUHTASARI WA FEDHA
+      <span id="bsMonthTitle"></span>
+    </h3>
 
-          </div>
+  </div>
 
-          <div class="bs-finance-controls">
+  <div class="bs-finance-controls">
+    <select id="bsMonth"></select>
+  </div>
 
-            <select id="bsMonth"></select>
+  <div class="bs-period-buttons">
 
-          </div>
+    <button class="active" id="bsTodayBtn">
+      LEO
+    </button>
 
-          <div class="bs-period-buttons">
+    <button id="bsWeekBtn">
+      WIKI
+    </button>
 
-            <button class="active" id="bsTodayBtn">
-              LEO
-            </button>
+  </div>
 
-            <button id="bsWeekBtn">
-              WIKI
-            </button>
+  <div id="bsWeekSelector" class="hidden">
 
-          </div>
+    <select id="bsWeek"></select>
 
-          <div id="bsWeekSelector" class="hidden">
+  </div>
 
-            <select id="bsWeek"></select>
+  <div class="bs-period-label" id="bsPeriodLabel"></div>
 
-          </div>
+  <div class="bs-finance-grid">
 
-          <div class="bs-period-label" id="bsPeriodLabel"></div>
+    <div class="bs-finance-card">
+      <small>MAPATO</small>
+      <strong id="bsFinanceIncome">Tsh 0</strong>
+    </div>
 
-          <div class="bs-finance-grid">
+    <div class="bs-finance-card">
+      <small>MATUMIZI</small>
+      <strong id="bsFinanceExpenses">Tsh 0</strong>
+    </div>
 
-            <div class="bs-finance-card">
-              <small>MAPATO</small>
-              <strong id="bsFinanceIncome">Tsh 0</strong>
-            </div>
+    <div class="bs-finance-card">
+      <small>FAIDA</small>
+      <strong id="bsFinanceProfit">Tsh 0</strong>
+    </div>
 
-            <div class="bs-finance-card">
-              <small>MATUMIZI</small>
-              <strong id="bsFinanceExpenses">Tsh 0</strong>
-            </div>
+    <div class="bs-finance-card">
+      <small>MADENI</small>
+      <strong id="bsFinanceDebts">Tsh 0</strong>
+    </div>
 
-            <div class="bs-finance-card">
-              <small>FAIDA</small>
-              <strong id="bsFinanceProfit">Tsh 0</strong>
-            </div>
+  </div>
 
-            <div class="bs-finance-card">
-              <small>MADENI</small>
-              <strong id="bsFinanceDebts">Tsh 0</strong>
-            </div>
+  <div class="bs-finance-footer">
+    IDADI YA MIAMALA:
+    <strong id="bsFinanceCount">0</strong>
+  </div>
 
-          </div>
-
-          <div class="bs-finance-footer">
-            IDADI YA MIAMALA:
-            <strong id="bsFinanceCount">0</strong>
-          </div>
-
-        </section>
+</section>
 
 
         <!-- ORDERS -->
@@ -670,68 +679,47 @@
 
   function initializeFinance(year, month) {
 
-    const monthSelect = document.getElementById("bsMonth");
+  const monthSelect = document.getElementById("bsMonth");
 
-    if (!monthSelect) return;
+  if (!monthSelect) return;
 
-    monthSelect.innerHTML = "";
+  monthSelect.innerHTML = "";
 
-    for (let m = 0; m < 12; m++) {
+  for (let m = 0; m < 12; m++) {
 
-      monthSelect.innerHTML += `
-        <option value="${m}" ${m === month ? "selected" : ""}>
-          ${getMonthName(m)}
-        </option>
-      `;
+    monthSelect.innerHTML += `
+      <option value="${m}" ${m === month ? "selected" : ""}>
+        ${getMonthName(m)}
+      </option>
+    `;
 
+  }
+
+  monthSelect.onchange = function () {
+
+    const weekSelect = document.getElementById("bsWeek");
+
+    if (weekSelect) {
+      delete weekSelect.dataset.initialized;
     }
 
-    monthSelect.onchange = function () {
-
-      const weekSelect = document.getElementById("bsWeek");
-
-      if (weekSelect) {
-        delete weekSelect.dataset.initialized;
-      }
-
-      updateFinance();
-
-    };
-
-    document.getElementById("bsTodayBtn").onclick = () => {
-      setFinanceMode("today");
-    };
-
-    document.getElementById("bsWeekBtn").onclick = () => {
-      setFinanceMode("week");
-    };
-
-    document.getElementById("bsWeek").onchange = updateFinance;
-
     updateFinance();
 
-  }
+  };
 
+  document.getElementById("bsTodayBtn").onclick = () => {
+    setFinanceMode("today");
+  };
 
-  let financeMode = "today";
+  document.getElementById("bsWeekBtn").onclick = () => {
+    setFinanceMode("week");
+  };
 
+  document.getElementById("bsWeek").onchange = updateFinance;
 
-  function setFinanceMode(mode) {
+  updateFinance();
 
-    financeMode = mode;
-
-    document.getElementById("bsTodayBtn")
-      .classList.toggle("active", mode === "today");
-
-    document.getElementById("bsWeekBtn")
-      .classList.toggle("active", mode === "week");
-
-    document.getElementById("bsWeekSelector")
-      .classList.toggle("hidden", mode !== "week");
-
-    updateFinance();
-
-  }
+}
 
 
   /* ===============================
@@ -740,118 +728,123 @@
 
   function updateFinance() {
 
-    const monthSelect = document.getElementById("bsMonth");
+  const monthSelect = document.getElementById("bsMonth");
 
-    if (!monthSelect) return;
+  if (!monthSelect) return;
 
-    const year = getDashboardYear();
+  const year = getDashboardYear();
+  const month = Number(monthSelect.value);
 
-    const month = Number(monthSelect.value);
+  const today = getToday();
 
-    const today = getToday();
+  const monthTitle = document.getElementById("bsMonthTitle");
 
-    let start;
-    let end;
+  if (monthTitle) {
+    monthTitle.textContent = `(${getMonthName(month)} ▼)`;
+  }
 
-    const weeks = getWeeks(year, month);
+  let start;
+  let end;
 
-    const weekSelect = document.getElementById("bsWeek");
+  const weeks = getWeeks(year, month);
 
-    if (financeMode === "today") {
+  const weekSelect = document.getElementById("bsWeek");
 
-      const selectedDate =
-        year === today.getFullYear() &&
-        month === today.getMonth()
-          ? today
-          : new Date(year, month + 1, 0);
+  if (financeMode === "today") {
 
-      start = new Date(selectedDate);
+    const selectedDate =
+      year === today.getFullYear() &&
+      month === today.getMonth()
+        ? today
+        : new Date(year, month + 1, 0);
 
-      end = new Date(selectedDate);
+    start = new Date(selectedDate);
+    end = new Date(selectedDate);
 
-      document.getElementById("bsPeriodLabel").textContent =
-        "Mwaka: " + year +
-        " | Kipindi: " + formatDate(start);
+    document.getElementById("bsPeriodLabel").textContent =
+      "Tarehe: " + formatDate(start);
+
+  } else {
+
+    const oldValue = weekSelect.value;
+
+    weekSelect.innerHTML = weeks.map((week, index) => {
+
+      return `
+        <option value="${index}">
+          WIKI YA ${week.number}:
+          ${formatDate(week.start)} - ${formatDate(week.end)}
+        </option>
+      `;
+
+    }).join("");
+
+    if (
+      weekSelect.dataset.initialized &&
+      Number(oldValue) < weeks.length
+    ) {
+
+      weekSelect.value = oldValue;
 
     } else {
 
-      const oldValue = weekSelect.value;
-
-      weekSelect.innerHTML = weeks.map((week, index) => {
-
-        return `
-          <option value="${index}">
-            WIKI ${week.number}:
-            ${formatDate(week.start)} - ${formatDate(week.end)}
-          </option>
-        `;
-
-      }).join("");
+      let selectedIndex = 0;
 
       if (
-        weekSelect.dataset.initialized &&
-        Number(oldValue) < weeks.length
+        year === today.getFullYear() &&
+        month === today.getMonth()
       ) {
 
-        weekSelect.value = oldValue;
-
-      } else {
-
-        const selectedIndex = Math.min(
-          Math.floor((today.getDate() - 1) / 7),
-          weeks.length - 1
+        selectedIndex = weeks.findIndex(week =>
+          today >= week.start && today <= week.end
         );
 
-        weekSelect.value = String(
-          year === today.getFullYear() &&
-          month === today.getMonth()
-            ? selectedIndex
-            : 0
-        );
-
-        weekSelect.dataset.initialized = "true";
+        if (selectedIndex < 0) selectedIndex = 0;
 
       }
 
-      const week = weeks[Number(weekSelect.value)] || weeks[0];
-
-      start = week.start;
-
-      end = week.end;
-
-      document.getElementById("bsPeriodLabel").textContent =
-        "Mwaka: " + year +
-        " | Kipindi: " + formatDate(start) +
-        " - " + formatDate(end);
+      weekSelect.value = String(selectedIndex);
+      weekSelect.dataset.initialized = "true";
 
     }
 
-    const summary = getFinancialSummary(start, end);
+    const week = weeks[Number(weekSelect.value)] || weeks[0];
 
-    document.getElementById("bsFinanceIncome").textContent =
-      money(summary.income);
+    start = week.start;
+    end = week.end;
 
-    document.getElementById("bsFinanceExpenses").textContent =
-      money(summary.expenses);
-
-    document.getElementById("bsFinanceProfit").textContent =
-      money(summary.profit);
-
-    document.getElementById("bsFinanceDebts").textContent =
-      money(summary.debts);
-
-    document.getElementById("bsFinanceCount").textContent =
-      summary.count;
+    document.getElementById("bsPeriodLabel").textContent =
+      "Tarehe: " +
+      formatDate(start) +
+      " - " +
+      formatDate(end);
 
   }
+
+  const summary = getFinancialSummary(start, end);
+
+  document.getElementById("bsFinanceIncome").textContent =
+    money(summary.income);
+
+  document.getElementById("bsFinanceExpenses").textContent =
+    money(summary.expenses);
+
+  document.getElementById("bsFinanceProfit").textContent =
+    money(summary.profit);
+
+  document.getElementById("bsFinanceDebts").textContent =
+    money(summary.debts);
+
+  document.getElementById("bsFinanceCount").textContent =
+    summary.count;
+
+}
 
 
   /* =================================
      12. STATISTICS
   ================================= */
-
   function updateStatistics() {
-
     const today = dateKey(getToday());
 
     const orders = BEAUTY_DATA.orders;
@@ -1084,9 +1077,7 @@
   /* ===============================
      17. CSS
   ================================== */
-
   function addBeautyStyles() {
-
     if (document.getElementById("beautySalonStyles")) return;
 
     const style = document.createElement("style");
@@ -1103,7 +1094,6 @@
       }
 
       /* WELCOME */
-
       .bs-welcome {
         display: flex;
         align-items: center;
@@ -1129,7 +1119,6 @@
       }
 
       /* YEAR SELECTOR */
-
       .bs-year-control {
         display: flex;
         align-items: center;
@@ -1156,7 +1145,6 @@
       }
 
       /* STATISTICS */
-
       .bs-stats-grid {
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1445,8 +1433,41 @@
         display: none !important;
       }
 
-      /* TABLET */
+.bs-finance .bs-section-heading {
+  margin-bottom: 8px;
+}
 
+.bs-finance .bs-section-heading h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#bsMonthTitle {
+  color: #4b5320;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.bs-finance-controls {
+  margin-bottom: 10px;
+}
+
+#bsWeekSelector {
+  margin-bottom: 12px;
+}
+
+#bsWeek {
+  width: 100%;
+  padding: 11px;
+  background: #fff;
+  color: #4b5320;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+}
+
+      /* TABLET */
       @media(max-width: 850px) {
 
         .bs-stats-grid {
