@@ -99,7 +99,7 @@
       #usaidiziRoot .uz-modal-head h3{margin:0;font-size:16px}
       #usaidiziRoot .uz-close{border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}
       #usaidiziRoot .uz-week{width:100%;text-align:left;border:1px solid #e0e5dc;background:#fff;border-radius:9px;padding:12px;margin:7px 0;cursor:pointer;font-weight:700}
-      #usaidiziRoot .uz-week:hover{border-color:${CONFIG.orange};background:#fff8ef}
+      #usaidiziRoot .uz-week:hover{border-color:${CONFIG.blue};background:#fff8ef}
       @media(max-width:1050px){#usaidiziRoot .uz-stats{grid-template-columns:repeat(3,minmax(0,1fr))}#usaidiziRoot .uz-finance-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
       @media(max-width:700px){#usaidiziRoot .uz-grid{grid-template-columns:1fr}#usaidiziRoot .uz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#usaidiziRoot .uz-finance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#usaidiziRoot .uz-welcome{padding:13px}#usaidiziRoot .uz-stat{padding:12px 10px}}
     `;
@@ -233,7 +233,7 @@
             <div class="uz-chart">
               <div class="uz-bar-group"><div class="uz-bar in" style="height:${barHeight(income,income,expenses)}%"></div><div class="uz-bar out" style="height:${barHeight(expenses,income,expenses)}%"></div><span class="uz-bar-label">Kipindi</span></div>
             </div>
-            <div class="uz-legend"><span><i class="uz-dot" style="background:#31933b"></i>Mapato</span><span><i class="uz-dot" style="background:${CONFIG.orange}"></i>Matumizi</span></div>
+            <div class="uz-legend"><span><i class="uz-dot" style="background:#31933b"></i>Mapato</span><span><i class="uz-dot" style="background:${CONFIG.blue}"></i>Matumizi</span></div>
             <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="uz-link" id="uzAllTransactions">Tazama yote →</button></div>
           </div>
         </section>
