@@ -255,38 +255,72 @@
       }
 
       /* KADI ZA FEDHA */
-      #usaidiziRoot .uz-finance-cards{
-        display:grid;
-        grid-template-columns:repeat(5,minmax(0,1fr));
-        gap:8px;
-      }
+      /* KADI ZA MUHTASARI WA FEDHA */
+#usaidiziRoot .uz-finance-cards{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:9px;
+}
 
-      #usaidiziRoot .uz-fin-card{
-        border-radius:10px;
-        padding:13px 9px;
-        text-align:center;
-        background:#e5f2e1;
-        min-width:0;
-      }
+#usaidiziRoot .uz-fin-card{
+  position:relative;
+  border-radius:12px;
+  padding:15px 9px;
+  text-align:center;
+  min-width:0;
+  background:linear-gradient(145deg,#ffffff,#e5f2e1);
+  border:1px solid #dce9df;
+  border-bottom:4px solid #31933b;
+  box-shadow:0 3px 9px rgba(0,0,0,.08);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
 
-      #usaidiziRoot .uz-fin-card:nth-child(2){background:#ffead6}
-      #usaidiziRoot .uz-fin-card:nth-child(3){background:#e6f5dc}
-      #usaidiziRoot .uz-fin-card:nth-child(4){background:#f0e5fa}
-      #usaidiziRoot .uz-fin-card:nth-child(5){background:#e1efff}
+#usaidiziRoot .uz-fin-card:nth-child(2){
+  background:linear-gradient(145deg,#ffffff,#ffead6);
+  border-color:#f5dfc9;
+  border-bottom-color:#f28c28;
+}
 
-      #usaidiziRoot .uz-fin-card span{
-        display:block;
-        font-size:10px;
-        font-weight:800;
-        min-height:28px;
-      }
+#usaidiziRoot .uz-fin-card:nth-child(3){
+  background:linear-gradient(145deg,#ffffff,#e1efff);
+  border-color:#d6e8f7;
+  border-bottom-color:#1683db;
+}
 
-      #usaidiziRoot .uz-fin-card strong{
-        display:block;
-        font-size:clamp(13px,1.6vw,18px);
-        margin-top:6px;
-        overflow-wrap:anywhere;
-      }
+#usaidiziRoot .uz-fin-card:nth-child(4){
+  background:linear-gradient(145deg,#ffffff,#f0e5fa);
+  border-color:#e8dcf5;
+  border-bottom-color:#8744b5;
+}
+
+#usaidiziRoot .uz-fin-card:nth-child(5){
+  background:linear-gradient(145deg,#ffffff,#fff5d9);
+  border-color:#f0e6c5;
+  border-bottom-color:#c69a13;
+}
+
+#usaidiziRoot .uz-fin-card span{
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  color:#59645b;
+  line-height:1.4;
+  min-height:28px;
+}
+
+#usaidiziRoot .uz-fin-card strong{
+  display:block;
+  font-size:clamp(13px,1.6vw,18px);
+  font-weight:850;
+  color:#172018;
+  margin-top:8px;
+  overflow-wrap:anywhere;
+}
+
+#usaidiziRoot .uz-fin-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+}
 
       /* CHART */
       #usaidiziRoot .uz-chart{
@@ -725,7 +759,7 @@
         ${stat("ZINAZOENDELEA", progressing)}
         ${stat("ZILIZOKAMILIKA", completed)}
         ${stat("ODA ZOTE", orders.length)}
-        ${stat("MAPATO YA MWAKA", money(allYearTransactions.filter(r=>getType(r)==="MAPATO").reduce((s,r)=>s+getAmount(r),0)))}
+        ${stat("MAPATO MWAKA", money(allYearTransactions.filter(r=>getType(r)==="MAPATO").reduce((s,r)=>s+getAmount(r),0)))}
       </div>
 
           <!-- MUHTASARI WA FEDHA -->
@@ -751,7 +785,22 @@
 
           <div class="uz-panel-body">
 
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+         <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:15px">
+
+  <div style="font-size:11px;color:#687064;font-weight:700">
+    ${safe(periodLabel)}
+  </div>
+
+  <div class="uz-filters" style="justify-content:center;width:100%">
+    <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">
+      LEO
+    </button>
+    <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">
+      WIKI
+    </button>
+  </div>
+
+</div>
 
               <div style="font-size:11px;color:#687064;font-weight:700">
                 ${safe(periodLabel)}
@@ -773,9 +822,9 @@
 
             <div class="uz-finance-cards">
 
-              ${finCard("JUMLA MAPATO",income)}
-              ${finCard("JUMLA MATUMIZI",expenses)}
-              ${finCard("SALIO",balance)}
+       ${finCard("JUMLA MAPATO",income)}
+      ${finCard("JUMLA MATUMIZI",expenses)}
+              ${finCard("SALIO",balance}
               ${finCard("MADENI",debts)}
               ${finCard("MALIPO YANAYOSUBIRI",pending)}
 
@@ -896,7 +945,7 @@
 
           <div class="uz-panel-head">
 
-            <h3>MIAMALA YA FEDHA</h3>
+            <h3>MIAMALA FEDHA</h3>
 
             <button class="uz-link" id="uzRecentTransactions">
               Tazama yote →
