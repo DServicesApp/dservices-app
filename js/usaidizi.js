@@ -720,10 +720,12 @@
       </div>
 
       <div class="uz-grid">
-      <div class="uz-panel-head">
-  <h3>
+     <div class="uz-panel-head">
+  <h3 style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
     💰 MUHTASARI WA FEDHA
-    <select class="uz-select" id="uzMonth" aria-label="Chagua mwezi">
+    <select class="uz-select" id="uzMonth"
+      aria-label="Chagua mwezi"
+      style="width:auto;min-width:115px;padding:5px 8px;font-size:14px;font-weight:800;">
       ${MONTHS.map((m,i)=>`
         <option value="${i}" ${i===state.month?"selected":""}>
           ${m} ▼
@@ -731,14 +733,14 @@
       `).join("")}
     </select>
   </h3>
-
   <div class="uz-filters">
     <button class="uz-toggle ${state.period==="TODAY"?"active":""}" id="uzToday">LEO</button>
     <button class="uz-toggle ${state.period==="WEEK"?"active":""}" id="uzWeek">WIKI</button>
   </div>
 </div>
-          <div class="uz-panel-body">
-            <div style="font-size:11px;color:#687064;font-weight:700;margin-bottom:10px">
+       <div class="uz-grid">
+  <section class="uz-panel">
+    <div class="uz-panel-head"> style="font-size:11px;color:#687064;font-weight:700;margin-bottom:10px">
               ${safe(periodLabel)}
             </div>
 
