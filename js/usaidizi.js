@@ -563,6 +563,53 @@
     const rows = currentData[name];
     return Array.isArray(rows) ? rows : [];
   }
+/* ============================
+   JINA LA MTUMIAJI
+============================ */
+function getWelcomeName() {
+
+  const user =
+    currentData.currentUser ||
+    currentData.user ||
+    currentData.userData ||
+    {};
+
+  let fullName = "";
+
+  if (typeof user === "object" && user !== null) {
+
+    fullName =
+      user.fullName ||
+      user.full_name ||
+      user.name ||
+      user.jina ||
+      [
+        user.firstName || user.first_name || user.jinaLaKwanza,
+        user.lastName || user.last_name || user.jinaLaMwisho
+      ].filter(Boolean).join(" ");
+
+  } else {
+    fullName = user;
+  }
+
+  fullName =
+    fullName ||
+    currentData.userName ||
+    currentData.fullName ||
+    currentData.name ||
+    "";
+
+  const names = String(fullName)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (names.length === 0) return "Mtumiaji";
+
+  if (names.length === 1) return names[0];
+
+  return `${names[0]} ${names[names.length - 1]}`;
+}
 
   function getTransactionDate(row) {
     return asDate(row.date || row.tarehe || row.createdAt || row.timestamp);
@@ -717,21 +764,7 @@
   <div class="uz-welcome">
 
     <div class="uz-welcome-user">
-      <h2>✨ Hi, ${safe(
-        String(
-          currentData.userName ||
-          currentData.fullName ||
-          currentData.user ||
-          "Mtumiaji"
-        )
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean)
-        .filter((name, index, arr) =>
-          index === 0 || index === arr.length - 1
-        )
-        .join(" ")
-      )}</h2>
+      <h2>✨ Hi, ${safe(getWelcomeName())}</h2>
     </div>
 
     <div class="uz-year-wrap">
