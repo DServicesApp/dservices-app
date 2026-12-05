@@ -31,37 +31,82 @@
       "'": "&#039;"
     })[char]);
 
-  const getUserName = () => {
-    const user =
-      window.currentUser ||
-      window.currentUserData ||
-      window.user ||
-      {};
+  const getUserName = (data = {}) => {
 
-    const fullName =
-      user.FULL_NAME ||
-      user.fullName ||
-      user.NAME ||
-      user.name ||
-      user.JINA ||
-      user.jina ||
-      "";
+  const sources = [
+    data.currentUser,
+    data.currentUserData,
+    data.user,
+    data.userData,
+    window.currentUser,
+    window.currentUserData,
+    window.user
+  ];
 
-    const names = String(fullName)
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean);
+  const fields = [
+    "FULL_NAME",
+    "fullName",
+    "FULLNAME",
+    "NAME",
+    "name",
+    "JINA",
+    "jina",
+    "USERNAME",
+    "userName"
+  ];
 
-    if (!names.length) return "MTUMIAJI";
+  let fullName = "";
 
-    if (names.length === 1) {
-      return names[0].toUpperCase();
+  for (const user of sources) {
+
+    if (!user) continue;
+
+    if (typeof user === "string") {
+      fullName = user;
+    } else {
+
+      for (const field of fields) {
+        if (user[field]) {
+          fullName = user[field];
+          break;
+        }
+      }
+
+      if (!fullName) {
+        const first =
+          user.FIRST_NAME ||
+          user.firstName ||
+          user.first_name ||
+          user.jinaLaKwanza ||
+          "";
+
+        const last =
+          user.LAST_NAME ||
+          user.lastName ||
+          user.last_name ||
+          user.jinaLaMwisho ||
+          "";
+
+        fullName = `${first} ${last}`.trim();
+      }
     }
 
-    return (
-      names[0] + " " + names[names.length - 1]
-    ).toUpperCase();
-  };
+    if (fullName) break;
+  }
+
+  const names = String(fullName)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (!names.length) return "MTUMIAJI";
+
+  if (names.length === 1) {
+    return names[0].toUpperCase();
+  }
+
+  return `${names[0]} ${names[names.length - 1]}`.toUpperCase();
+};
 
   /* ================================
      3. DATE HELPERS
@@ -313,9 +358,7 @@ let financeMode = "today";
 <div class="bs-welcome">
 
   <div class="bs-welcome-user">
-    <h2>
-      ✨ Hi, ${escapeHTML(getUserName())}
-    </h2>
+   <h2>✨ Hi, ${escapeHTML(getUserName(data))}</h2>
   </div>
 
   <div class="bs-year-control">
