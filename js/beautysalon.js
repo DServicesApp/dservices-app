@@ -309,7 +309,7 @@ let financeMode = "today";
 
       <div id="beautySalonDashboard">
 
-        <<!-- WELCOME -->
+       <!-- WELCOME -->
 <div class="bs-welcome">
 
   <div class="bs-welcome-user">
