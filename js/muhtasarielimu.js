@@ -508,7 +508,7 @@
 
       .mel-welcome {
         width:100%;
-        min-height:76px;
+        min-height:65px;
         display:flex;
         justify-content:space-between;
         align-items:center;
@@ -527,7 +527,7 @@
 
       .mel-welcome h2 {
         margin:0;
-        color:#4b5320;
+        color:#000000;
         font-size:18px;
         font-weight:900;
         line-height:1.4;
@@ -1019,10 +1019,9 @@
     document.head.appendChild(style);
   }
 
-  /* =====================================
+  /* ==============================
      YEAR CHANGE HANDLER
-  ===================================== */
-
+  ============================== */
   function handleYearChange(workspace, data, elimuType, year) {
 
     const selectedYear = Number(year);
@@ -1072,10 +1071,9 @@
     );
   }
 
-  /* =====================================
+  /* =============================
      MAIN DASHBOARD
-  ===================================== */
-
+  =============================== */
   window.renderMuhtasariElimuPage = function (
     workspace,
     data = {},
@@ -1379,14 +1377,19 @@
 
               <header class="mel-panel-heading">
 
-                <span>💰 Muhtasari wa Fedha</span>
+  <span>💰 Muhtasari wa Fedha</span>
 
-                <small>
-                  ${ELIMU_MONTHS[elimuFinanceMonth - 1]}
-                  ${elimuDashboardYear}
-                </small>
+  <small>
+    <select
+      class="mel-filter-select"
+      id="melFinanceMonth">
 
-              </header>
+      ${elimuMonthOptions(elimuFinanceMonth)}
+
+    </select>
+  </small>
+
+</header>
 
               <table class="mel-finance-table">
 
@@ -1578,10 +1581,9 @@
 
     addStyles();
 
-    /* =====================================
+    /* ============================
        YEAR SELECTOR
-    ===================================== */
-
+    ============================ */
     const yearSelect = workspace.querySelector(
       "#melDashboardYear"
     );
@@ -1601,65 +1603,95 @@
 
     }
 
-    /* =====================================
-       MONTH FILTERS
-    ===================================== */
+    /* ============================
+   MONTH FILTERS
+============================ */
 
-    const attendanceSelect = workspace.querySelector(
-      "#melAttendanceMonth, #melAttendanceMonthNursery"
-    );
+const attendanceSelect = workspace.querySelector(
+  "#melAttendanceMonth, #melAttendanceMonthNursery"
+);
 
-    if (attendanceSelect) {
+if (attendanceSelect) {
+  attendanceSelect.addEventListener("change", function () {
 
-      attendanceSelect.addEventListener("change", function () {
+    elimuAttendanceMonth = Number(this.value);
 
-        elimuAttendanceMonth = Number(this.value);
+    if (typeof window.loadElimuDashboardData === "function") {
+      handleYearChange(
+        workspace,
+        data,
+        elimuType,
+        elimuDashboardYear
+      );
+    }
 
-        if (typeof window.loadElimuDashboardData === "function") {
+  });
+}
 
-          handleYearChange(
-            workspace,
-            data,
-            elimuType,
-            elimuDashboardYear
-          );
 
+/* TREND PERIOD FILTER */
+const trendSelect = workspace.querySelector(
+  "#melTrendPeriod"
+);
+
+if (trendSelect) {
+  trendSelect.addEventListener("change", function () {
+
+    elimuTrendPeriod = this.value;
+
+    if (typeof window.loadElimuDashboardData === "function") {
+      handleYearChange(
+        workspace,
+        data,
+        elimuType,
+        elimuDashboardYear
+      );
+    }
+
+  });
+}
+
+
+/* ===============================
+FINANCE MONTH FILTER 
+==================================*/
+const financeSelect = workspace.querySelector(
+  "#melFinanceMonth"
+);
+
+if (financeSelect) {
+  financeSelect.addEventListener("change", function () {
+
+    elimuFinanceMonth = Number(this.value);
+
+    if (typeof window.loadElimuDashboardData === "function") {
+
+      window.loadElimuDashboardData(
+        elimuDashboardYear,
+        elimuType,
+        {
+          financeMonth: elimuFinanceMonth
         }
+      ).then(newData => {
 
+        window.renderMuhtasariElimuPage(
+          workspace,
+          newData || {},
+          elimuType
+        );
+
+      }).catch(error => {
+        console.error("Finance loading error:", error);
       });
 
     }
 
-    const trendSelect = workspace.querySelector(
-      "#melTrendPeriod"
-    );
+  });
+}
 
-    if (trendSelect) {
-
-      trendSelect.addEventListener("change", function () {
-
-        elimuTrendPeriod = this.value;
-
-        if (typeof window.loadElimuDashboardData === "function") {
-
-          handleYearChange(
-            workspace,
-            data,
-            elimuType,
-            elimuDashboardYear
-          );
-
-        }
-
-      });
-
-    }
-
-    /* =====================================
+    /* ===========================
        QUICK NAVIGATION
-    ===================================== */
-
-    workspace.querySelectorAll(".mel-quick-link").forEach(button => {
+    ============================= */ workspace.querySelectorAll(".mel-quick-link").forEach(button => {
 
       button.addEventListener("click", () => {
 
