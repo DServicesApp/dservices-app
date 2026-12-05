@@ -326,7 +326,6 @@
 
 
   function dkDate() {
-
     return new Date().toLocaleDateString("sw-TZ", {
 
       day: "2-digit",
@@ -343,9 +342,7 @@
 
       hour: "2-digit",
       minute: "2-digit"
-
     });
-
   }
 
 
@@ -354,6 +351,61 @@
     return document.getElementById(id);
 
   }
+
+/* ===============================
+   JINA LA MTUMIAJI ALIYEINGIA
+================================ */
+function dkGetLoggedInUserName() {
+
+  const user =
+    window.currentUser ||
+    window.currentUserData ||
+    window.loggedInUser ||
+    window.userData ||
+    window.user ||
+    {};
+
+  const firstName =
+    user.FIRST_NAME ||
+    user.FIRSTNAME ||
+    user.firstName ||
+    user.first_name ||
+    user.jinaLaKwanza ||
+    "";
+
+  const lastName =
+    user.LAST_NAME ||
+    user.LASTNAME ||
+    user.lastName ||
+    user.last_name ||
+    user.jinaLaMwisho ||
+    "";
+
+  let fullName = `${firstName} ${lastName}`.trim();
+
+  if (!fullName) {
+    fullName =
+      user.FULL_NAME ||
+      user.fullName ||
+      user.full_name ||
+      user.NAME ||
+      user.name ||
+      "";
+  }
+
+  const names = String(fullName)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (!names.length) return "MTUMIAJI";
+
+  if (names.length === 1) {
+    return names[0].toUpperCase();
+  }
+
+  return `${names[0]} ${names[names.length - 1]}`.toUpperCase();
+}
 
 
   /* ==================================
@@ -370,7 +422,7 @@
 
           <div>
 
-            <h2>⌂ Karibu, Mmiliki wa Mfumo</h2>
+     <h2>⌂ Karibu, ${dkGetLoggedInUserName()}</h2>
 
             <p>
               Muhtasari wa hali ya mfumo wa DServices.
