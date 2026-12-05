@@ -34,6 +34,7 @@
   const getUserName = (data = {}) => {
 
   const sources = [
+    data,
     data.currentUser,
     data.currentUserData,
     data.user,
@@ -43,10 +44,11 @@
     window.user
   ];
 
-  const fields = [
+  const nameFields = [
     "FULL_NAME",
     "fullName",
     "FULLNAME",
+    "full_name",
     "NAME",
     "name",
     "JINA",
@@ -62,19 +64,23 @@
     if (!user) continue;
 
     if (typeof user === "string") {
-      fullName = user;
-    } else {
+      fullName = user.trim();
+    }
 
-      for (const field of fields) {
+    else if (typeof user === "object") {
+
+      for (const field of nameFields) {
         if (user[field]) {
-          fullName = user[field];
+          fullName = String(user[field]).trim();
           break;
         }
       }
 
       if (!fullName) {
+
         const first =
           user.FIRST_NAME ||
+          user.FIRSTNAME ||
           user.firstName ||
           user.first_name ||
           user.jinaLaKwanza ||
@@ -82,6 +88,7 @@
 
         const last =
           user.LAST_NAME ||
+          user.LASTNAME ||
           user.lastName ||
           user.last_name ||
           user.jinaLaMwisho ||
@@ -94,7 +101,7 @@
     if (fullName) break;
   }
 
-  const names = String(fullName)
+  const names = fullName
     .trim()
     .split(/\s+/)
     .filter(Boolean);
@@ -107,6 +114,8 @@
 
   return `${names[0]} ${names[names.length - 1]}`.toUpperCase();
 };
+
+const safe = escapeHTML;
 
   /* ================================
      3. DATE HELPERS
@@ -345,6 +354,7 @@ let financeMode = "today";
     const year = getDashboardYear();
 
     const month = today.getMonth();
+const getWelcomeName = () => getUserName(data);
 
     /* =================================
        DASHBOARD HTML
