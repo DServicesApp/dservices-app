@@ -309,29 +309,22 @@ let financeMode = "today";
 
       <div id="beautySalonDashboard">
 
-        <!-- WELCOME -->
+        <<!-- WELCOME -->
+<div class="bs-welcome">
 
-        <div class="bs-welcome">
+  <div class="bs-welcome-user">
+    <h2>
+      ✨ Hi, ${escapeHTML(getUserName())}
+    </h2>
+  </div>
 
-          <div class="bs-welcome-user">
+  <div class="bs-year-control">
+    <select id="bsDashboardYear"
+      aria-label="Chagua mwaka">
+    </select>
+  </div>
 
-            <h2>
-              ✨ Hi, ${escapeHTML(getUserName())}
-            </h2>
-
-          </div>
-
-          <div class="bs-year-control">
-
-            <label for="bsDashboardYear">
-              Mwaka:
-            </label>
-
-            <select id="bsDashboardYear"></select>
-
-          </div>
-
-        </div>
+</div>
 
 
         <!-- STATISTICS -->
@@ -390,7 +383,6 @@ let financeMode = "today";
 
     <div class="bs-month-title">
       <select id="bsMonth" aria-label="Chagua mwezi"></select>
-      <span>▼</span>
     </div>
   </div>
 
@@ -1088,55 +1080,73 @@ function updateFinance() {
       }
 
       /* WELCOME */
-      .bs-welcome {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        background: #fff;
-        padding: 12px 15px;
-        border-radius: 12px;
-        border-left: 4px solid #f28c28;
-        margin-bottom: 12px;
-        flex-wrap: wrap;
-      }
 
-      .bs-welcome-user {
-        min-width: 0;
-      }
+.bs-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 
-      .bs-welcome h2 {
-        margin: 0;
-        font-size: 19px;
-        color: #4b5320;
-        font-weight: 800;
-      }
+  background: #e9ecef;
+  padding: 13px 15px;
 
-      /* YEAR SELECTOR */
-      .bs-year-control {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        white-space: nowrap;
-      }
+  border-radius: 12px;
+  border-left: 4px solid #f28c28;
 
-      .bs-year-control label {
-        color: #222;
-        font-size: 12px;
-        font-weight: 700;
-      }
+  margin-bottom: 20px;
+  flex-wrap: nowrap;
+}
 
-      #bsDashboardYear {
-        padding: 9px 12px;
-        border: 1px solid #e1e5e9;
-        border-radius: 8px;
-        background: #fff;
-        color: #222;
-        font-size: 13px;
-        font-weight: 700;
-        min-width: 90px;
-        cursor: pointer;
-      }
+.bs-welcome-user {
+  min-width: 0;
+  flex: 1;
+}
+
+.bs-welcome h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #4b5320;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* YEAR SELECTOR */
+
+.bs-year-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  background: #d8dde2;
+  padding: 6px 10px;
+
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#bsDashboardYear {
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #4b5320;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+  padding: 2px;
+  min-width: 48px;
+}
+
+.bs-year-arrow {
+  color: #4b5320;
+  font-size: 10px;
+}
 
       /* STATISTICS */
       .bs-stats-grid {
@@ -1502,23 +1512,23 @@ function updateFinance() {
       @media(max-width: 500px) {
 
         .bs-welcome {
-          padding: 12px;
-          gap: 10px;
-        }
+  padding: 12px;
+  gap: 8px;
+  margin-bottom: 20px;
+}
 
-        .bs-welcome h2 {
-          font-size: 16px;
-        }
+.bs-welcome h2 {
+  font-size: 14px;
+}
 
-        .bs-year-control label {
-          font-size: 11px;
-        }
+.bs-year-control {
+  padding: 6px 8px;
+}
 
-        #bsDashboardYear {
-          padding: 8px;
-          min-width: 80px;
-          font-size: 12px;
-        }
+#bsDashboardYear {
+  font-size: 12px;
+  min-width: 42px;
+}
 
         .bs-order-summary {
           grid-template-columns: repeat(2, 1fr);
