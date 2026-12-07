@@ -409,7 +409,6 @@ window.renderBeautySalonDashboard = function(workspace, data = {}) {
 
 
     <!-- IMPORTANT INFORMATION -->
-
     <section class="bs-section">
 
       <h3>📌 MAELEZO MUHIMU</h3>
@@ -646,7 +645,6 @@ window.renderBeautySalonDashboard = function(workspace, data = {}) {
 =============================== */
 function initializeDashboardYear() {
   const select = $("bsDashboardYear");
-
   if (!select) return;
 
   const currentYear = getToday().getFullYear();
