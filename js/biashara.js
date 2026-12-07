@@ -1,8 +1,8 @@
-/* =====================================================
+/* =================================
  DSERVICES - UNIVERSAL BUSINESS MANAGEMENT
  FILE: biashara.js
  VERSION: 1.0.0
-===================================================== */
+================================== */
 
 (function () {
 "use strict";
@@ -59,10 +59,9 @@ const number = value => {
 const $ = id => document.getElementById(id);
 
 
-/* =====================================================
+/* ================================
  4. USER NAME
-===================================================== */
-
+================================== */
 function getBusinessUserName() {
 
   const user =
@@ -80,7 +79,7 @@ function getBusinessUserName() {
     user.jina ||
     "";
 
-  if (!fullName) return "MTUMIAJI";
+  if (!fullName) return "Mtumiaji";
 
   const names = String(fullName)
     .trim()
@@ -88,12 +87,19 @@ function getBusinessUserName() {
     .filter(Boolean);
 
   if (names.length === 1) {
-    return names[0].toUpperCase();
+    return names[0].charAt(0).toUpperCase() +
+           names[0].slice(1).toLowerCase();
   }
 
-  return (
-    names[0] + " " + names[names.length - 1]
-  ).toUpperCase();
+  const firstName = names[0];
+  const lastName = names[names.length - 1];
+
+  const formatName = name =>
+    name.charAt(0).toUpperCase() +
+    name.slice(1).toLowerCase();
+
+  return formatName(firstName) + " " +
+         formatName(lastName);
 }
 
 
@@ -473,7 +479,7 @@ function renderStats(data) {
 
     {
       icon:"💰",
-      label:"MTaji wa biashara",
+      label:"Mtaji wa biashara",
       value:money(data.capital),
       color:"green",
       menu:"FEDHA"
@@ -539,10 +545,9 @@ function renderStats(data) {
 }
 
 
-/* =====================================================
+/* ===================================
  7. FINANCIAL SUMMARY
-===================================================== */
-
+===================================== */
 function renderFinance(data) {
 
   return `
@@ -609,12 +614,10 @@ function renderFinance(data) {
 }
 
 
-/* =====================================================
+/* ===================================
  8. BUSINESS CHART
-===================================================== */
-
+===================================== */
 function renderChart() {
-
   const bars = [
     {label:"JAN",height:35},
     {label:"FEB",height:50},
@@ -671,12 +674,10 @@ function renderChart() {
 }
 
 
-/* =====================================================
+/* =================================
  9. TOP PRODUCTS
-===================================================== */
-
+================================= */
 function renderTopProducts(data) {
-
   const products = data.topProducts || [];
 
   return `
@@ -739,10 +740,9 @@ function renderTopProducts(data) {
 }
 
 
-/* =====================================================
+/* ===================================
  10. LOW STOCK
-===================================================== */
-
+================================= */
 function renderLowStock(data) {
 
   const products = data.lowStockProducts || [];
@@ -794,12 +794,10 @@ function renderLowStock(data) {
 }
 
 
-/* =====================================================
+/* =====================================
  11. RECENT ACTIVITIES
-===================================================== */
-
+==================================== */
 function renderActivities(data) {
-
   const activities = data.recentActivities || [];
 
   return `
