@@ -1972,13 +1972,22 @@ const moduleMenu = {
   /* =========================
      MATUKIO
   ========================= */
-  "SHEREHE": [
+  "HARUSI": [
     "MUHTASARI",
     "USIMAMIZI SHEREHE",
     "USIMAMIZI FEDHA",
     "TAARIFA",
     "MPANGILIO"
   ],
+
+"MWAGO": [
+    "MUHTASARI",
+    "USIMAMIZI SHEREHE",
+    "USIMAMIZI FEDHA",
+    "TAARIFA",
+    "MPANGILIO"
+  ],
+
 
   "VIKAO": [
     "MUHTASARI",
@@ -2685,20 +2694,17 @@ function renderModulePage() {
       }
 
       // DASHBOARD YA BIASHARA
-      if (
-        selectedService === "BIASHARA" &&
-        selectedModule === "BIASHARA"
-      ) {
-
-        if (typeof renderBiasharaPage === "function") {
-          renderBiasharaPage (workspace);
-        } else {
-          workspace.textContent =
-            "biashara.js haijapakiwa vizuri.";
-        }
-
-        return;
-      }
+if (
+  selectedService === "BIASHARA" &&
+  selectedModule === "BIASHARA"
+) {
+  if (typeof window.renderBiasharaDashboard === "function") {window.renderBiasharaDashboard(workspace);
+  } else {
+    workspace.textContent =
+      "biashara.js haijapakiwa vizuri.";
+  }
+  return;
+}
 
 // DASHBOARD YA BEAUTY SALON
 if (
