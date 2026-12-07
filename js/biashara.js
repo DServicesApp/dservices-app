@@ -361,9 +361,4 @@
     renderDashboard(workspace, data || {});
   };
 
-  console.log("DSERVICES BIASHARA DASHBOARD LOADED");
-})(); 
-'''
-path = Path('/mnt/data/biashara.js')
-path.write_text(js, encoding='utf-8')
-print(path, len(js), "bytes")
+ 
