@@ -263,7 +263,7 @@
       const s=summary();
       const cards=[
         ["🛒","Jumla ya Mauzo",money(s.revenue)],
-        ["🧺","Manunuzi (Gharama)",money(s.purchaseCost)],
+        ["🧺","Manunuzi",money(s.purchaseCost)],
         ["▣","Matumizi Mengine",money(s.otherExpenses)],
         ["📈","Faida Ghafi",money(s.gross)],
         ["🏆","Faida Halisi",money(s.net)],
