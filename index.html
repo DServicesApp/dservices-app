@@ -1972,22 +1972,13 @@ const moduleMenu = {
   /* =========================
      MATUKIO
   ========================= */
-  "HARUSI": [
+  "SHEREHE": [
     "MUHTASARI",
     "USIMAMIZI SHEREHE",
     "USIMAMIZI FEDHA",
     "TAARIFA",
     "MPANGILIO"
   ],
-
-"MWAGO": [
-    "MUHTASARI",
-    "USIMAMIZI SHEREHE",
-    "USIMAMIZI FEDHA",
-    "TAARIFA",
-    "MPANGILIO"
-  ],
-
 
   "VIKAO": [
     "MUHTASARI",
@@ -2732,6 +2723,20 @@ if (selectedService === "USAIDIZI") {
     return;
 }
 
+if (
+    selectedService === "SHEREHE" &&
+    selectedModule === "SHEREHE"
+) {
+    if (typeof window.renderShereheDashboard === "function") {window.renderShereheDashboard(workspace);
+    } else {
+        workspace.innerHTML = `
+            <div class="empty-state">
+         sherehe.js haijapakiwa vizuri.
+            </div>
+        `;
+    }
+    return;
+}
       // DASHBOARD ZA HUDUMA NYINGINE
       if (typeof renderMuhtasariPage === "function") {
         renderMuhtasariPage(workspace);
@@ -3389,6 +3394,7 @@ if ("serviceWorker" in navigator) {
 <script src="./js/dokases.js"></script>
 <script src="./js/beautysalon.js"></script>
 <script src="./js/usaidizi.js"></script>
+<script src="./js/sherehe.js"></script
 
 </body>
 </html>
