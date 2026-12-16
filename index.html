@@ -2539,16 +2539,14 @@ if (selectedService === "USAIDIZI") {
 }
 
 if (
-    selectedService === "SHEREHE" &&
+    selectedService === "MATUKIO" &&
     selectedModule === "SHEREHE"
 ) {
-    if (typeof window.renderShereheDashboard === "function") {window.renderShereheDashboard(workspace);
+    if (typeof window.renderShereheDashboard === "function") {
+        window.renderShereheDashboard(workspace);
     } else {
-        workspace.innerHTML = `
-            <div class="empty-state">
-         sherehe.js haijapakiwa vizuri.
-            </div>
-        `;
+        workspace.textContent =
+            "sherehe.js haijapakiwa vizuri.";
     }
     return;
 }
@@ -3144,8 +3142,7 @@ selectedMenu = "MUHTASARI";
       $("welcomePanel").classList.remove("hidden");
       $("adminDashboard").classList.add("hidden");
       $("serviceDashboard").classList.add("hidden");
-      $("adminDashboard").querySelector(".stats-grid")
-        .classList.remove("hidden");
+      
       showMessage(
         $("loginMessage"),
         "Umetoka kwenye mfumo.",
