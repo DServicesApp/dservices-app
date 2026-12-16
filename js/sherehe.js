@@ -212,12 +212,12 @@
     const changes = Array.isArray(d.changes) ? d.changes : [];
     const actions = d.actions || {};
 
-    const eventType = String(event.type || "SHEREHE MAALUMU").toUpperCase();
+    const eventType = String(event.type || "SHEREHE").toUpperCase();
     const person = event.personName || event.title || "Jina la mwenye tukio";
     const eventTitle = event.displayTitle ||
       (eventType === "NDOA" ? "NDOA YA " + person :
        eventType === "SEND OFF" ? "SEND OFF YA " + person :
-       "SHEREHE MAALUMU YA " + person);
+       "SHEREHE YA " + person);
     const eventDate = dateText(event.date);
     const today = new Date();
     today.setHours(0,0,0,0);
