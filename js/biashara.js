@@ -188,10 +188,9 @@
     return "Kalist kalist";
   }
 
-  /* =====================================================
+  /* ====================================
      CSS
-     ===================================================== */
-
+     ================================= */
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
 
@@ -301,69 +300,76 @@
         color:#303740;
       }
 
-      /* CARDS */
+     /* CARDS */
+.bd-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
 
-      .bd-grid{
-        display:grid;
-        grid-template-columns:repeat(4,minmax(0,1fr));
-        gap:10px;
-      }
+.bd-card{
+  position:relative;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid ${COLORS.border};
+  border-radius:10px;
+  padding:8px 6px 9px;
+  min-height:70px;
+  box-shadow:0 2px 7px rgba(20,30,40,.035);
 
-      .bd-card{
-        position:relative;
-        overflow:hidden;
-        background:#fff;
-        border:1px solid ${COLORS.border};
-        border-radius:12px;
-        padding:13px 12px 12px 15px;
-        min-height:91px;
-        box-shadow:0 2px 9px rgba(20,30,40,.035);
-      }
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
 
-      .bd-card:before{
-        content:"";
-        position:absolute;
-        left:0;
-        top:0;
-        bottom:0;
-        width:4px;
-        background:var(--accent);
-      }
+.bd-card:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:3px;
+  background:var(--accent);
+}
 
-      .bd-card:after{
-        content:"";
-        position:absolute;
-        left:0;
-        right:0;
-        bottom:0;
-        height:4px;
-        background:var(--accent);
-      }
+.bd-card:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:3px;
+  background:var(--accent);
+}
 
-      .bd-card-label{
-        font-size:11px;
-        font-weight:800;
-        color:${COLORS.muted};
-        letter-spacing:.25px;
-        margin-bottom:9px;
-      }
+.bd-card-label{
+  font-size:10px;
+  font-weight:800;
+  color:${COLORS.muted};
+  letter-spacing:.2px;
+  margin-bottom:5px;
+  text-align:center;
+}
 
-      .bd-card-value{
-        font-size:clamp(15px,2vw,20px);
-        font-weight:800;
-        color:#20252b;
-        line-height:1.2;
-        overflow-wrap:anywhere;
-      }
+.bd-card-value{
+  font-size:clamp(13px,1.7vw,17px);
+  font-weight:800;
+  color:#20252b;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
 
-      .bd-card-note{
-        font-size:10px;
-        color:${COLORS.muted};
-        margin-top:5px;
-      }
+.bd-card-note{
+  font-size:9px;
+  color:${COLORS.muted};
+  margin-top:3px;
+  text-align:center;
+}
 
       /* PANELS */
-
       .bd-panels{
         display:grid;
         grid-template-columns:1.35fr 1fr;
@@ -386,7 +392,6 @@
       }
 
       /* CHART */
-
       .bd-legend{
         display:flex;
         gap:13px;
@@ -445,7 +450,6 @@
       }
 
       /* BEST SELLERS */
-
       .bd-best-row{
         margin:12px 0;
       }
@@ -484,7 +488,6 @@
       }
 
       /* PROFIT */
-
       .bd-profit{
         background:${COLORS.green};
         color:#fff;
@@ -508,7 +511,6 @@
       }
 
       /* TABLE */
-
       .bd-table-wrap{
         overflow-x:auto;
         border:1px solid ${COLORS.border};
@@ -543,7 +545,6 @@
       }
 
       /* BOTTOM */
-
       .bd-bottom-panels{
         display:grid;
         grid-template-columns:1fr 1fr;
@@ -609,48 +610,26 @@
       }
 
       /* MOBILE */
+@media (max-width: 600px) {
+  .bd-stats-grid,
+  .bd-stock-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
 
-      @media(max-width:650px){
+  .bd-card {
+    min-height: 75px;
+    padding: 8px 5px;
+  }
 
-        .bd-welcome{
-          padding:13px;
-        }
+  .bd-card .bd-label {
+    font-size: 10px;
+  }
 
-        .bd-welcome-title{
-          font-size:18px;
-        }
-
-        .bd-controls{
-          display:grid;
-          grid-template-columns:repeat(3,minmax(0,1fr));
-        }
-
-        .bd-select{
-          width:100%;
-          min-width:0;
-          padding-left:8px;
-          padding-right:20px;
-        }
-
-        .bd-action{
-          width:100%;
-          padding:0 5px;
-          font-size:10px;
-        }
-
-        .bd-grid{
-          grid-template-columns:repeat(2,minmax(0,1fr));
-          gap:8px;
-        }
-
-        .bd-card{
-          min-height:82px;
-          padding:11px 9px 10px 13px;
-        }
-
-        .bd-card-value{
-          font-size:16px;
-        }
+  .bd-card .bd-value {
+    font-size: 15px;
+  }
+}
 
         .bd-panels,
         .bd-bottom-panels{
@@ -702,12 +681,10 @@
     document.head.appendChild(style);
   }
 
-  /* =====================================================
+  /* ==========================
      DATA
-     ===================================================== */
-
+     ============================== */
   function normalizeData(input) {
-
     const source = input || window.BIASHARA_DATA || {};
 
     return {
