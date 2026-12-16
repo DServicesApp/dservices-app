@@ -481,124 +481,6 @@
 
 
     /* =========================
-       DASHBOARD
-    ========================= */
-    #appScreen {
-      min-height: 100vh;
-    }
-    .main-content {
-      padding: 28px;
-      max-width: 1500px;
-      margin: 0 auto;
-    }
-
-
-    .welcome-panel {
-      min-height: 260px;
-      padding: 35px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #00000006;
-    }
-    .welcome-icon {
-      width: 64px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #eef1e5;
-      color: var(--green);
-      font-size: 29px;
-      margin-bottom: 17px;
-    }
-    .welcome-panel h2 {
-      color: var(--green);
-      margin: 0 0 9px;
-      font-size: 23px;
-    }
-    .welcome-panel p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-      margin: 0;
-    }
-
-
-    .page-heading {
-      margin-bottom: 22px;
-    }
-
-
-    .page-heading h2 {
-      color: var(--green);
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
-
-
-    .page-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-
-    .stat-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--orange);
-      border-radius: 10px;
-      padding: 22px;
-      box-shadow: 0 3px 12px #00000006;
-    }
-
-
-    .stat-card h3 {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 14px;
-    }
-
-
-    .stat-number {
-      font-size: 30px;
-      font-weight: bold;
-      color: var(--green);
-    }
-    .section-panel {
-      margin-top: 20px;
-      background: white;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    .section-panel h3 {
-      margin-top: 0;
-      color: var(--green);
-    }
-    .section-panel p {
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-
-    /* =========================
        PAZIA LA MENYU
     ========================= */
     .drawer-backdrop {
@@ -858,25 +740,6 @@
   .main-content {
     padding: 15px;
   }
-
-  .welcome-panel {
-    min-height: 230px;
-    padding: 25px 15px;
-  }
-
-  .welcome-panel h2 {
-    font-size: 20px;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .stat-card {
-    padding: 15px;
-  }
-
   .stat-number {
     font-size: 25px;
   }
@@ -1465,57 +1328,9 @@
         </p>
       </section>
 
-
-      <!--MANAGEMENT DASHBOARD -->
-<section id="adminDashboard" class="hidden">
-
-  <div class="page-heading">
-    <h2>DOKASES MANAGEMENT</h2>
-  </div>
-
-  <!-- TAKWIMU ZA MFUMO -->
-  <div class="stats-grid">
-
-    <article class="stat-card">
-      <h3>TAASISI / ACCOUNTS</h3>
-      <div class="stat-number" id="statAccounts">—</div>
-    </article>
-
-    <article class="stat-card">
-      <h3>WATUMIAJI</h3>
-      <div class="stat-number" id="statUsers">—</div>
-    </article>
-
-    <article class="stat-card">
-      <h3>HUDUMA ZA MFUMO</h3>
-      <div class="stat-number" id="statServices">—</div>
-    </article>
-
-    <article class="stat-card">
-      <h3>TIMU ZA USIMAMIZI</h3>
-      <div class="stat-number" id="statTeams">—</div>
-    </article>
-
-  </div>
-
-  <!-- MAELEZO YA DASHBOARD -->
-  <div class="section-panel">
-
-    <h3>KARIBU DOKASES MANAGEMENT</h3>
-
-    <p>
-      Hapa ndipo kitovu cha usimamizi wa mfumo mzima
-      wa DServices. Tumia menyu kusimamia taasisi,
-      watumiaji, timu, huduma, usajili, malipo,
-      mipangilio na ukaguzi wa mfumo.
-    </p>
-
-    <div id="adminMessage"
-         class="message"
-         role="status">
-    </div>
-  </div>
-</section>
+<!-- DOKASES MANAGEMENT DASHBOARD -->
+<section id="adminDashboard" class="hidden"></section>
+      
 
 <!-- DASHBOARD YA HUDUMA YA KAWAIDA -->
 <section id="serviceDashboard" class="hidden">
@@ -3394,7 +3209,7 @@ if ("serviceWorker" in navigator) {
 <script src="./js/dokases.js"></script>
 <script src="./js/beautysalon.js"></script>
 <script src="./js/usaidizi.js"></script>
-<script src="./js/sherehe.js"></script
+<script src="./js/sherehe.js"></script>
 
 </body>
 </html>
