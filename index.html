@@ -2068,6 +2068,7 @@ $("clearButton").addEventListener("click", () => {
 
 /* HUDUMA ZINAPOBADILISHWA */
 $("serviceSelect").addEventListener("change", async () => {
+
   selectedService = $("serviceSelect").value;
   selectedModule = "";
   selectedMenu = "MUHTASARI";
@@ -2080,7 +2081,7 @@ $("serviceSelect").addEventListener("change", async () => {
 
   const placeholder = document.createElement("option");
   placeholder.value = "";
-  placeholder.textContent = "CHAGUA KIPELELE";
+  placeholder.textContent = "CHAGUA KIPENGELE";
 
   moduleSelect.appendChild(placeholder);
 
@@ -2091,40 +2092,26 @@ $("serviceSelect").addEventListener("change", async () => {
     return;
   }
 
-  if (selectedService === "MANAGEMENT") {
-
-    moduleSelect.disabled = true;
-
-    await showAdminDashboard();
-
-    buildDrawerMenu();
-
-    return;
-  }
-
-  populateModules();
-
-  showServiceDashboard();
-  buildDrawerMenu();
-});
-
-  }
-
   /* USIMAMIZI MKUU */
   if (selectedService === "MANAGEMENT") {
+
     moduleSelect.disabled = true;
+
     await showAdminDashboard();
+
     buildDrawerMenu();
+
     return;
   }
 
   /* HUDUMA ZA KAWAIDA */
   populateModules();
+
   showServiceDashboard();
+
   buildDrawerMenu();
 
 });
-
 
 /* KUJAZA VIPENGELE VYA HUDUMA */
 function populateModules() {
