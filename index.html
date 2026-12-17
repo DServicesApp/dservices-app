@@ -347,366 +347,139 @@
        MSTARI WA JUU WA DSERVICES
     ========================= */
     .topbar {
-  min-height: 64px;
+  min-height: 48px;
   width: 100%;
-  box-sizing: border-box;
   background: #E5E7EB;
-  color: #333333;
-  border-bottom: 4px solid var(--orange);
-  box-shadow: 0 2px 0 #4B5320;
-  padding: 8px 14px;
-
+  color: #333;
+  border-bottom: 3px solid var(--orange);
+  box-shadow: 0 2px 0 var(--green);
+  padding: 5px 12px;
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: nowrap;
 }
-    .brand-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-      background: transparent;
-      color: white;
-      border: 0;
-      font-weight: bold;
-      font-size: 20px;
-      padding: 7px 0;
-      white-space: nowrap;
-    }
 
-    .brand-button:hover {
-      color: #ffd6ad;
-    }
-
-    .menu-icon {
-      font-size: 22px;
-      line-height: 1;
-    }
-    .top-control {
-      display: flex;
-      align-items: center;
-      flex-shrink: 1;
-      min-width: 0;
-    }
-
-    .top-select {
-      width: auto;
-      max-width: 190px;
-      min-width: 100px;
-      padding: 9px 25px 9px 9px;
-      border-radius: 5px;
-      border: 1px solid #ffffff66;
-      background: white;
-      color: var(--green);
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .top-divider {
-      color: white;
-      opacity: 0.7;
-    }
-
-    .top-spacer {
-      flex: 1;
-      min-width: 4px;
-    }
-
-    .connection {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      white-space: nowrap;
-      font-size: 12px;
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      display: inline-block;
-      border-radius: 50%;
-      background: #66df7a;
-    }
-
-    .status-dot.offline {
-      background: #ff8c82;
-    }
-
-    .date-time {
-      text-align: right;
-      line-height: 1.5;
-      white-space: nowrap;
-      flex-shrink: 0;
-      font-size: 11px;
-    }
-    .icon-button {
-      position: relative;
-      width: 35px;
-      height: 35px;
-      flex-shrink: 0;
-      border: 1px solid #ffffff45;
-      border-radius: 50%;
-      background: transparent;
-      color: white;
-      font-size: 17px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .icon-button:hover {
-      background: #ffffff18;
-    }
-
-    .avatar {
-      background: var(--orange);
-      border: 2px solid white;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-
-    .notification-dot {
-      position: absolute;
-      top: 2px;
-      right: 1px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ff7468;
-    }
-
-
-    /* =========================
-       PAZIA LA MENYU
-    ========================= */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: #00000060;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-    .drawer-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
-    .drawer {
-      position: fixed;
-      z-index: 1001;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: min(300px, 85vw);
-      background: white;
-      box-shadow: 5px 0 22px #00000020;
-      transform: translateX(-105%);
-      transition: transform 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer.open {
-      transform: translateX(0);
-    }
-    .drawer-header {
-      padding: 19px;
-      background: var(--green);
-      color: white;
-      border-bottom: 4px solid var(--orange);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .drawer-header h2 {
-      margin: 0;
-      font-size: 21px;
-    }
-    .drawer-close {
-      background: transparent;
-      color: white;
-      border: 0;
-      font-size: 27px;
-      padding: 0 5px;
-    }
-    .drawer-caption {
-      padding: 16px 17px 8px;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: bold;
-    }
-
-
-    .drawer-menu {
-      overflow-y: auto;
-      padding: 5px 10px 15px;
-      flex: 1;
-    }
-
-
-    .drawer-item {
-      width: 100%;
-      display: block;
-      text-align: left;
-      border: 0;
-      border-radius: 7px;
-      padding: 13px 12px;
-      margin: 3px 0;
-      background: white;
-      color: #333;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-
-    .drawer-item:hover,
-    .drawer-item.active {
-      background: #edf0e5;
-      color: var(--green);
-      border-left: 4px solid var(--orange);
-    }
-
-
-    .drawer-bottom {
-      padding: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-
-    .drawer-bottom button {
-      width: 100%;
-    }
-
-
-    /* =========================
-       PANELI ZA TARIFA NA WASIFU
-    ========================= */
-    .floating-panel {
-      position: fixed;
-      z-index: 1100;
-      top: 82px;
-      right: 14px;
-      width: min(340px, calc(100vw - 28px));
-      padding: 20px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 8px 28px #00000020;
-    }
-
-
-    .floating-panel h3 {
-      margin: 0 0 15px;
-      color: var(--green);
-    }
-    .panel-close {
-      float: right;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 21px;
-    }
-    .profile-row {
-      margin: 12px 0;
-      font-size: 13px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-
-    .profile-row strong {
-      color: var(--green);
-    }
-
-    .panel-note {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-
-    .panel-button {
-      width: 100%;
-      margin-top: 8px;
-    }
-
-
-    .app-footer {
-      padding: 20px 12px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-
-   /* =========================
-     TOPBAR - KOMPYUTA NA LAPTOP
-      ========================= */
- @media (min-width: 651px) {
-  .date-time {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .brand-button {
-    color: var(--green);
-  }
-  .top-divider {
-    color: var(--green);
-  }
-  .icon-button {
-    color: var(--green);
-    border-color: var(--green);
-  }
+.brand-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--green);
+  border: 0;
+  font-weight: bold;
+  font-size: 17px;
+  padding: 5px 0;
+  white-space: nowrap;
 }
 
- /* =========================
-       SIMU
-    ========================= */
+.brand-button:hover {
+  color: var(--orange);
+}
+
+.menu-icon {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.top-spacer {
+  flex: 1;
+  min-width: 4px;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--green);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #23833d;
+}
+
+.status-dot.offline {
+  background: #b42318;
+}
+
+.date-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: right;
+  line-height: 1.3;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--green);
+}
+
+.icon-button {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--green);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-button:hover {
+  background: #ffffff80;
+}
+
+.avatar {
+  background: var(--orange);
+  border: 2px solid white;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff7468;
+}
+
+/* SIMU */
 @media (max-width: 650px) {
   .topbar {
     display: grid;
-    grid-template-columns:
-      auto minmax(0, 1fr) minmax(0, 1fr) 32px 32px;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     grid-template-areas:
-      "brand service module bell profile"
-      "connection connection datetime datetime datetime";
-    align-items: center;
-    gap: 7px;
-    padding: 9px 8px;
+      "brand connection bell profile"
+      "datetime datetime datetime datetime";
+    gap: 5px 8px;
+    padding: 6px 9px;
   }
 
   .brand-button {
     grid-area: brand;
-    font-size: 17px;
-    gap: 5px;
+    font-size: 16px;
   }
 
-  .top-service {
-    grid-area: service;
-    min-width: 0;
-  }
-
-  .top-module {
-    grid-area: module;
-    min-width: 0;
-  }
-
-  .top-select {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-    padding: 8px 3px;
+  .connection {
+    grid-area: connection;
+    justify-content: flex-end;
     font-size: 10px;
-  }
-
-  .top-divider,
-  .top-spacer {
-    display: none;
   }
 
   #notificationButton {
@@ -717,37 +490,28 @@
     grid-area: profile;
   }
 
-  .connection {
-    grid-area: connection;
-    justify-content: flex-start;
-    font-size: 11px;
-  }
-
   .date-time {
     grid-area: datetime;
-    display: flex;
-    justify-content: flex-end;
-    gap: 7px;
+    justify-content: center;
     font-size: 10px;
-    text-align: right;
+    gap: 8px;
   }
 
   .icon-button {
-    width: 32px;
-    height: 32px;
+    width: 29px;
+    height: 29px;
   }
 
   .main-content {
     padding: 15px;
-  }
-  .stat-number {
-    font-size: 25px;
   }
 
   .floating-panel {
     top: 12px;
   }
 }
+
+   
 
     /* =========================
        SIMU NDOGO SANA
@@ -1135,6 +899,46 @@
     }
 }
 
+.drawer-backdrop {
+  background: rgba(148, 163, 184, 0.28);
+  backdrop-filter: blur(2px);
+}
+
+.drawer-selectors {
+  padding: 14px 14px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-selectors label {
+  display: block;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: bold;
+  margin: 8px 0 6px;
+}
+
+.drawer-select {
+  width: 100%;
+  padding: 11px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.drawer-select:disabled {
+  background: #f1f2ef;
+  color: #999;
+}
+
+.drawer-caption {
+  padding: 13px 14px 6px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: bold;
+}
 /* =================================
    SIMU NDOGO SANA
 ================================= */
@@ -1249,50 +1053,29 @@
   <section id="appScreen" class="hidden">
     <header class="topbar">
 
-  <!-- DSERVICES -->
   <button
     type="button"
     class="brand-button"
     id="brandButton"
-    aria-label="Fungua menyu"
-    title="Fungua menyu"
+    aria-label="Fungua au funga menyu"
+    title="Fungua au funga menyu"
   >
     <span class="menu-icon">☰</span>
     <span>DServices</span>
   </button>
 
-  <!-- HUDUMA -->
-  <div class="top-control top-service">
-    <select id="serviceSelect" class="top-select"
-            aria-label="Huduma">
-      <option value="">HUDUMA</option>
-    </select>
-  </div>
-
-  <span class="top-divider">|</span>
-
-  <!-- KIPELELE -->
-  <div class="top-control top-module">
-    <select id="moduleSelect" class="top-select"
-            aria-label="Kipengele" disabled>
-      <option value="">KIPENGELE</option>
-    </select>
-  </div>
   <div class="top-spacer"></div>
 
-  <!-- ONLINE / OFFLINE -->
   <div class="connection">
     <span id="statusDot" class="status-dot"></span>
     <span id="networkLabel">Online</span>
   </div>
 
-  <!-- MUDA NA TAREHE -->
   <div class="date-time">
     <div id="clock">00:00</div>
     <div id="dateLabel">Siku, tarehe</div>
   </div>
 
-  <!-- NOTIFICATION -->
   <button
     type="button"
     class="icon-button"
@@ -1304,7 +1087,6 @@
     <span class="notification-dot"></span>
   </button>
 
-  <!-- PROFILE -->
   <button
     type="button"
     class="icon-button avatar"
@@ -1314,6 +1096,7 @@
   >
     ?
   </button>
+
 </header>
 
 
@@ -1379,10 +1162,40 @@
         ×
       </button>
     </div>
-    <div class="drawer-caption" id="drawerCaption">
-      MENYU
-    </div>
-    <nav id="drawerMenu" class="drawer-menu"></nav>
+    <div class="drawer-selectors">
+
+  <label for="serviceSelect">
+    CHAGUA HUDUMA
+  </label>
+
+  <select
+    id="serviceSelect"
+    class="drawer-select"
+    aria-label="Chagua huduma"
+  >
+    <option value="">CHAGUA HUDUMA</option>
+  </select>
+
+  <label for="moduleSelect">
+    KIPENGELE
+  </label>
+
+  <select
+    id="moduleSelect"
+    class="drawer-select"
+    aria-label="Chagua kipengele"
+    disabled
+  >
+    <option value="">KIPELELE</option>
+  </select>
+
+</div>
+
+<div class="drawer-caption" id="drawerCaption">
+  MENYU
+</div>
+
+<nav id="drawerMenu" class="drawer-menu"></nav>
     <div class="drawer-bottom">
       <button type="button" class="btn btn-orange" id="logoutButton">
         TOKA
@@ -2228,22 +2041,30 @@ $("clearButton").addEventListener("click", () => {
 
     /* HUDUMA */
     function populateServiceOptions() {
-      const select = $("serviceSelect");
-      select.replaceChildren();
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.textContent = "Chagua huduma";
-      select.appendChild(placeholder);
-      getAuthorizedServices().forEach(service => {
-        const option = document.createElement("option");
-        option.value = service;
-        option.textContent =
-          service === "MANAGEMENT"
-            ? "MANAGEMENT"
-            : service;
-        select.appendChild(option);
-      });
-    }
+
+  const select = $("serviceSelect");
+
+  select.replaceChildren();
+
+  const placeholder = document.createElement("option");
+
+  placeholder.value = "";
+  placeholder.textContent = "CHAGUA HUDUMA";
+
+  select.appendChild(placeholder);
+
+  getAuthorizedServices().forEach(service => {
+
+    const option = document.createElement("option");
+
+    option.value = service;
+    option.textContent = service;
+
+    select.appendChild(option);
+
+  });
+
+}
 
 /* HUDUMA ZINAPOBADILISHWA */
 $("serviceSelect").addEventListener("change", async () => {
@@ -2251,7 +2072,6 @@ $("serviceSelect").addEventListener("change", async () => {
   selectedModule = "";
   selectedMenu = "MUHTASARI";
 
-  closeDrawer();
   closeFloatingPanels();
 
   const moduleSelect = $("moduleSelect");
@@ -2260,7 +2080,7 @@ $("serviceSelect").addEventListener("change", async () => {
 
   const placeholder = document.createElement("option");
   placeholder.value = "";
-  placeholder.textContent = "Chagua kipengele";
+  placeholder.textContent = "CHAGUA KIPELELE";
 
   moduleSelect.appendChild(placeholder);
 
@@ -2269,6 +2089,25 @@ $("serviceSelect").addEventListener("change", async () => {
     showWelcome();
     buildDrawerMenu();
     return;
+  }
+
+  if (selectedService === "MANAGEMENT") {
+
+    moduleSelect.disabled = true;
+
+    await showAdminDashboard();
+
+    buildDrawerMenu();
+
+    return;
+  }
+
+  populateModules();
+
+  showServiceDashboard();
+  buildDrawerMenu();
+});
+
   }
 
   /* USIMAMIZI MKUU */
@@ -2317,22 +2156,21 @@ function populateModules() {
 
 /* KIPENGELE KINAPOCHAGULIWA */
 $("moduleSelect").addEventListener("change", () => {
+
   selectedModule = $("moduleSelect").value;
 
   selectedMenu = "MUHTASARI";
 
-  closeDrawer();
   closeFloatingPanels();
 
   if (!selectedModule) {
-
     showServiceDashboard();
     buildDrawerMenu();
-
     return;
   }
 
   showServiceDashboard();
+
   buildDrawerMenu();
 
 });
@@ -2727,7 +2565,15 @@ if (
       document.body.style.overflow = "";
     }
 
-    $("brandButton").addEventListener("click", openDrawer);
+    $("brandButton").addEventListener("click", () => {
+
+  if ($("menuDrawer").classList.contains("open")) {
+    closeDrawer();
+  } else {
+    openDrawer();
+  }
+
+});
     $("closeDrawer").addEventListener("click", closeDrawer);
     $("drawerBackdrop").addEventListener("click", closeDrawer);
 
