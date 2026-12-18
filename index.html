@@ -1274,7 +1274,7 @@
         </p>
       </section>
 
-<!-- DOKASES MANAGEMENT DASHBOARD -->
+<!-- DOKASESl MANAGEMENT DASHBOARD -->
 <section id="adminDashboard" class="hidden"></section>
       
 
@@ -2282,11 +2282,9 @@ $("serviceSelect").addEventListener("change", async () => {
 
   /* HUDUMA ZA KAWAIDA */
   populateModules();
-
-  showServiceDashboard();
-
-  buildDrawerMenu();
-
+$("modulePicker").open = true;
+showServiceDashboard();
+buildDrawerMenu();
 });
 
 /* KUJAZA VIPENGELE VYA HUDUMA */
@@ -2305,9 +2303,7 @@ function populateModules() {
 
     option.value = module;
     option.textContent = module;
-
     select.appendChild(option);
-
   });
 
   select.disabled = modules.length === 0;
@@ -2321,7 +2317,7 @@ function populateModules() {
 $("moduleSelect").addEventListener("change", () => {
 
   selectedModule = $("moduleSelect").value;
-
+$("modulePicker").open = false;
   selectedMenu = "MUHTASARI";
 
   closeFloatingPanels();
@@ -2379,7 +2375,6 @@ $("moduleSelect").addEventListener("change", () => {
    DASHBOARD YA HUDUMA NA MENYU
 ================================= */
 function showServiceDashboard() {
-
   $("welcomePanel").classList.add("hidden");
   $("adminDashboard").classList.add("hidden");
   $("serviceDashboard").classList.remove("hidden");
@@ -2436,9 +2431,15 @@ function showServiceDashboard() {
   }
 
   // KICHWA CHA MENYU
-  $("moduleHeading").textContent = selectedModule
-    ? selectedModule + " - " + selectedMenu
-    : selectedService;
+ const visibleMenu =
+  selectedMenu === "MUHTASARI"
+    ? "DASHBOARD"
+    : selectedMenu;
+
+$("moduleHeading").textContent = selectedModule
+  ? selectedModule + " - " + visibleMenu
+  : selectedService;
+
   if (selectedModule) {
     renderModulePage();
 }
@@ -2688,11 +2689,10 @@ if (
         <section class="section-panel">
           <h3>${selectedMenu}</h3>
           <p>
-            Eneo la ${selectedMenu} la EXAM RMS.
+    Eneo la ${selectedMenu} la EXAM RMS.
           </p>
         </section>
       `;
-
       return;
 
 
@@ -2700,12 +2700,11 @@ if (
        MENYU NYINGINE
     ========================= */
     default:
-
       workspace.innerHTML = `
         <section class="section-panel">
           <h3>${selectedMenu}</h3>
           <p>
-            Ukurasa huu bado haujaunganishwa.
+   Ukurasa huu bado haujaunganishwa.
           </p>
         </section>
       `;
