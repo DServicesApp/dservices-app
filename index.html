@@ -917,9 +917,54 @@
   margin: 8px 0 6px;
 }
 
+/* HUDUMA NA VIPENGELE */
+.drawer-selectors {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-picker {
+  margin-bottom: 10px;
+}
+
+.drawer-picker:last-child {
+  margin-bottom: 0;
+}
+
+.drawer-picker summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  width: fit-content;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  padding: 7px 0;
+}
+
+.drawer-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+.drawer-arrow {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+
+.drawer-picker[open] .drawer-arrow {
+  transform: rotate(90deg);
+}
+
 .drawer-select {
+  display: block;
   width: 100%;
-  padding: 11px 9px;
+  margin-top: 5px;
+  padding: 10px;
   border: 1px solid var(--border);
   border-radius: 7px;
   background: #fff;
@@ -931,6 +976,10 @@
 .drawer-select:disabled {
   background: #f1f2ef;
   color: #999;
+}
+
+.drawer-picker:has(.drawer-select:disabled) summary {
+  opacity: .5;
 }
 
 .drawer-caption {
@@ -997,7 +1046,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: min(320px, 88vw);
+  width: min(270px, 84vw);
   height: 100vh;
   height: 100dvh;
   background: white;
@@ -1219,8 +1268,7 @@
     <main class="main-content">
 
       <section id="welcomePanel" class="welcome-panel">
-        <div class="welcome-icon">☰</div>
-        <h2>Chagua huduma ili kuendelea</h2>
+   <h2>Chagua huduma ili kuendelea</h2>
         <p id="welcomeUserName">
        Ndugu, Mtumiaji.
         </p>
@@ -1277,31 +1325,45 @@
         ×
       </button>
     </div>
-    <div class="drawer-selectors">
+   <div class="drawer-selectors">
 
-  <label for="serviceSelect">
-    CHAGUA HUDUMA
-  </label>
+  <!-- HUDUMA -->
+  <details class="drawer-picker" id="servicePicker">
 
-  <select
-    id="serviceSelect"
-    class="drawer-select"
-    aria-label="Chagua huduma"
-  >
-    <option value="">CHAGUA HUDUMA</option>
-  </select>
+    <summary>
+      HUDUMA
+      <span class="drawer-arrow">&gt;</span>
+    </summary>
 
-  <label for="moduleSelect">KIPENGELE
-  </label>
+    <select
+      id="serviceSelect"
+      class="drawer-select"
+      aria-label="Chagua huduma"
+    >
+      <option value="">CHAGUA HUDUMA</option>
+    </select>
 
-  <select
-    id="moduleSelect"
-    class="drawer-select"
-    aria-label="Chagua kipengele"
-    disabled
-  >
-    <option value="">CHAGUA KIPENGELE</option>
-  </select>
+  </details>
+
+
+  <!-- KIPENGELE -->
+  <details class="drawer-picker" id="modulePicker">
+
+    <summary>
+      KIPENGELE
+      <span class="drawer-arrow">&gt;</span>
+    </summary>
+
+    <select
+      id="moduleSelect"
+      class="drawer-select"
+      aria-label="Chagua kipengele"
+      disabled
+    >
+      <option value="">CHAGUA KIPENGELE</option>
+    </select>
+
+  </details>
 
 </div>
 
@@ -2687,7 +2749,7 @@ function buildDrawerMenu() {
 
   /* MENYU ZA MSIMAMIZI MKUU */
   if (selectedService === "MANAGEMENT" && isOwner()) {
-    $("drawerCaption").textContent = "MENYU ZA USIMAMIZI";
+   $("drawerCaption").textContent = "MENYU";
     items = adminMenu;
 
   }
@@ -2695,24 +2757,24 @@ function buildDrawerMenu() {
   /* MENYU ZA KIPENGELE */
   else if (selectedService && selectedModule) {
 
-    $("drawerCaption").textContent =
-      selectedModule + " - MENYU";
+ $("drawerCaption").textContent = "MENYU";
 
     const permittedItems =
       moduleMenu[selectedModule] || [];
 
     items = permittedItems.map(label => ({
-      label: label,
-      page: label
-    }));
+  label: label === "MUHTASARI"
+    ? "DASHBOARD"
+    : label,
+
+  page: label
+}));
 
   }
 
-  /* HUDUMA IMECHAGULIWA LAKINI KIPENGELE HAKIJACHAGULIWA */
+/* HUDUMA ILIYOCHAGULIWA BILA KIPENGELE*/
   else if (selectedService) {
-
-    $("drawerCaption").textContent =
-      "CHAGUA KIPENGELE";
+    $("drawerCaption").textContent = "MENYU";
     const note = document.createElement("p");
 
     note.textContent =
@@ -2729,9 +2791,7 @@ function buildDrawerMenu() {
 
   /* HAKUNA HUDUMA ILIYOCHAGULIWA */
   else {
-
-    $("drawerCaption").textContent =
-      "CHAGUA HUDUMA KWANZA";
+ $("drawerCaption").textContent = "MENYU";
 
     const note = document.createElement("p");
 
@@ -2740,9 +2800,7 @@ function buildDrawerMenu() {
 
     note.style.cssText =
       "padding:10px 8px;color:#687078;font-size:13px;line-height:1.6";
-
     menu.appendChild(note);
-
     return;
 
   }
@@ -2829,7 +2887,7 @@ function openMenuPage(item) {
 if (!selectedService || !selectedModule) {
   return;
 }
-selectedMenu = item.label;
+selectedMenu = item.page || item.label;
 closeDrawer();
 buildDrawerMenu();
 showServiceDashboard();}
