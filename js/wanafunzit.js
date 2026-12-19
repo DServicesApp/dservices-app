@@ -1,20 +1,17 @@
-/* =====================================================
-   DSERVICES - WANAFUNZI
+/* =============================
+   WANAFUNZI
    TOLEO LILILOBORESHWA
-===================================================== */
-
+=============================== */
 let wanafunziData = [];
-
 let wanafunziYearFilter = "ALL";
 let wanafunziClassFilter = "ALL";
 let wanafunziStatusFilter = "ACTIVE";
 let wanafunziCurrentView = "HISTORY";
 
 
-/* =====================================================
+/* ================================
    HELPER FUNCTIONS
-===================================================== */
-
+====================================== */
 function studentEscape(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -79,20 +76,15 @@ function studentFormatDate(value) {
 }
 
 
-/* =====================================================
+/* ==================================
    UKURASA MKUU WA WANAFUNZI
-===================================================== */
-
+================================== */
 function renderWanafunziPage(workspace) {
-
   workspace.innerHTML = `
-
     <section class="section-panel wanafunzi-page">
 
       <!-- TOOLBAR -->
-
       <div class="wanafunzi-toolbar">
-
         <div class="wanafunzi-search">
 
           <input
@@ -159,51 +151,10 @@ function renderWanafunziPage(workspace) {
           <option value="ALL">All Status</option>
 
         </select>
-
       </div>
-
-
-      <!-- STATISTICS -->
-
-      <div class="wanafunzi-stats">
-
-        <div class="student-stat-card">
-          <small>Jumla ya Wanafunzi</small>
-          <strong id="studentTotal">0</strong>
-        </div>
-
-        <div class="student-stat-card">
-          <small>Active</small>
-          <strong id="studentActive">0</strong>
-        </div>
-
-        <div class="student-stat-card">
-          <small>Inactive</small>
-          <strong id="studentInactive">0</strong>
-        </div>
-
-        <div class="student-stat-card">
-          <small>Wavulana</small>
-          <strong id="studentMale">0</strong>
-        </div>
-
-        <div class="student-stat-card">
-          <small>Wasichana</small>
-          <strong id="studentFemale">0</strong>
-        </div>
-
-        <div class="student-stat-card">
-          <small>Usajili Mwaka Huu</small>
-          <strong id="studentThisYear">0</strong>
-        </div>
-
-      </div>
-
 
       <!-- CONTENT -->
-
       <div id="wanafunziContent"></div>
-
     </section>
 
 
@@ -216,7 +167,6 @@ function renderWanafunziPage(workspace) {
 
 
     /* TOOLBAR */
-
     .wanafunzi-toolbar {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -271,7 +221,6 @@ function renderWanafunziPage(workspace) {
 
 
     /* FILTERS */
-
     .wanafunzi-filters {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -291,42 +240,7 @@ function renderWanafunziPage(workspace) {
     }
 
 
-    /* SIX STATISTICS CARDS */
-
-    .wanafunzi-stats {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 9px;
-      margin-bottom: 18px;
-    }
-
-    .student-stat-card {
-      min-width: 0;
-      padding: 12px 7px;
-      border: 1px solid #e1e4dc;
-      border-left: 3px solid #4b5320;
-      border-radius: 8px;
-      background: #fff;
-      box-shadow: 0 2px 5px rgba(0,0,0,.04);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .student-stat-card small {
-      font-size: 11px;
-      color: #666;
-      line-height: 1.3;
-    }
-
-    .student-stat-card strong {
-      font-size: 21px;
-      color: #4b5320;
-    }
-
-
     /* HISTORY */
-
     .student-history-heading {
       display: flex;
       justify-content: space-between;
@@ -375,7 +289,6 @@ function renderWanafunziPage(workspace) {
 
 
     /* FORM */
-
     .student-form {
       width: 100%;
       max-width: 750px;
@@ -407,7 +320,7 @@ function renderWanafunziPage(workspace) {
 
     .student-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 13px;
     }
 
@@ -504,86 +417,57 @@ function renderWanafunziPage(workspace) {
 
 
     /* MOBILE */
+@media(max-width:650px) {
+  .wanafunzi-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
 
-    @media(max-width:650px) {
+  .wanafunzi-actions {
+    gap: 5px;
+  }
 
-      .wanafunzi-toolbar {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 6px;
-      }
+  .wanafunzi-actions button {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
 
-      .wanafunzi-actions {
-        gap: 5px;
-      }
+  .wanafunzi-search input {
+    padding: 10px 7px;
+    font-size: 12px;
+  }
 
-      .wanafunzi-actions button {
-        padding: 10px 8px;
-        font-size: 11px;
-      }
+  .wanafunzi-filters {
+    gap: 6px;
+  }
 
-      .wanafunzi-search input {
-        padding: 10px 7px;
-        font-size: 12px;
-      }
+  .wanafunzi-filters select {
+    padding: 9px 4px;
+    font-size: 11px;
+  }
 
-      .wanafunzi-filters {
-        gap: 6px;
-      }
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
 
-      .wanafunzi-filters select {
-        padding: 9px 4px;
-        font-size: 11px;
-      }
-
-      .wanafunzi-stats {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
-      }
-
-      .student-stat-card {
-        padding: 10px 6px;
-      }
-
-      .student-stat-card small {
-        font-size: 10px;
-      }
-
-      .student-stat-card strong {
-        font-size: 19px;
-      }
-
-      .student-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .student-full {
-        grid-column: auto;
-      }
-
+  .student-full {
+    grid-column: auto;
+  }
     }
 
     </style>
-
   `;
 
-
   wanafunziCurrentView = "HISTORY";
-
   updateWanafunziFilters();
-
-  updateWanafunziStats();
-
   showWanafunziHistory();
-
 }
 
 
-/* =====================================================
+/* =====================================
    KUJENGA FILTERS
-===================================================== */
-
+================================= */
 function updateWanafunziFilters() {
-
   const yearSelect = document.getElementById(
     "wanafunziYearFilter"
   );
@@ -646,62 +530,11 @@ function updateWanafunziFilters() {
 }
 
 
-/* =====================================================
-   STATISTICS CARDS
-===================================================== */
 
-function updateWanafunziStats() {
-
-  const total = wanafunziData.length;
-
-  const active = wanafunziData.filter(
-    studentIsActive
-  ).length;
-
-  const inactive = total - active;
-
-  const male = wanafunziData.filter(
-    m => String(m.JINSI || "").toUpperCase() === "ME"
-  ).length;
-
-  const female = wanafunziData.filter(
-    m => String(m.JINSI || "").toUpperCase() === "KE"
-  ).length;
-
-  const thisYear = new Date().getFullYear();
-
-  const registered = wanafunziData.filter(
-    m => studentYear(m["TAR USAJILI"]) === String(thisYear)
-  ).length;
-
-
-  const values = {
-    studentTotal: total,
-    studentActive: active,
-    studentInactive: inactive,
-    studentMale: male,
-    studentFemale: female,
-    studentThisYear: registered
-  };
-
-
-  Object.entries(values).forEach(([id, value]) => {
-
-    const element = document.getElementById(id);
-
-    if (element) element.textContent = value;
-
-  });
-
-}
-
-
-/* =====================================================
+/* ==================================
    KUCHUJA WANAFUNZI
-===================================================== */
-
+=================================== */
 function filterWanafunzi() {
-
   const year = document.getElementById(
     "wanafunziYearFilter"
   );
@@ -729,21 +562,17 @@ function filterWanafunzi() {
 }
 
 
-/* =====================================================
+/* =================================
    HISTORY YA WANAFUNZI
-===================================================== */
-
+============================= */
 function showWanafunziHistory() {
-
   const content = document.getElementById(
     "wanafunziContent"
   );
 
   if (!content) return;
 
-
   wanafunziCurrentView = "HISTORY";
-
 
   const searchInput = document.getElementById(
     "tafutaMwanafunzi"
@@ -751,69 +580,47 @@ function showWanafunziHistory() {
 
   if (searchInput) searchInput.value = "";
 
-
-  updateWanafunziFilters();
-
-
   const year = wanafunziYearFilter;
-
   const cls = wanafunziClassFilter;
-
   const status = wanafunziStatusFilter;
-
 
   let list = [...wanafunziData];
 
-
-  // YEAR
-
+  // CHUJA KWA MWAKA
   if (year !== "ALL") {
-
-    list = list.filter(
-      m => studentYear(m["TAR USAJILI"]) === year
+    list = list.filter(m =>
+      studentYear(m["TAR USAJILI"]) === year
     );
-
   }
 
-
-  // CLASS
-
+  // CHUJA KWA DARASA
   if (cls !== "ALL") {
-
-    list = list.filter(
-      m => m.DARASA === cls
+    list = list.filter(m =>
+      String(m.DARASA || "") === cls
     );
-
   }
 
-
-  // STATUS
-
+  // CHUJA KWA HALI
   if (status === "ACTIVE") {
-
     list = list.filter(studentIsActive);
-
   }
 
   else if (status === "INACTIVE") {
-
     list = list.filter(m => !studentIsActive(m));
-
   }
 
-
-  // MPANGILIO WA TAREHE: MPYA KWANZA
-
+  // MPANGILIO: MPYA KWANZA
   list.sort((a, b) => {
 
-    const dateA = studentDate(a["TAR USAJILI"]) || new Date(0);
+    const dateA =
+      studentDate(a["TAR USAJILI"]) || new Date(0);
 
-    const dateB = studentDate(b["TAR USAJILI"]) || new Date(0);
+    const dateB =
+      studentDate(b["TAR USAJILI"]) || new Date(0);
 
     return dateB - dateA;
 
   });
-
 
   content.innerHTML = `
 
@@ -831,36 +638,27 @@ function showWanafunziHistory() {
 
   `;
 
-
   const container = document.getElementById(
     "wanafunziList"
   );
-
 
   if (list.length === 0) {
 
     container.innerHTML = `
       <div class="student-empty">
-        Hakuna mwanafunzi aliyepatikana.
+        Hakuna mwanafunzi aliyepatikana
+        kwa uchaguzi huu.
       </div>
     `;
 
     return;
-
   }
-
 
   list.forEach(m => {
 
     const item = document.createElement("div");
 
     item.className = "student-history-item";
-
-
-    const statusText = studentIsActive(m)
-      ? "Active"
-      : "Inactive";
-
 
     item.innerHTML = `
 
@@ -875,17 +673,15 @@ function showWanafunziHistory() {
       <br>
 
       <small>
-
         ${studentEscape(m.DARASA || "-")}
-
         |
-
-        ${studentEscape(statusText)}
-
+        ${studentEscape(
+          studentIsActive(m) ? "Active" : "Inactive"
+        )}
         |
-
-        ${studentEscape(studentFormatDate(m["TAR USAJILI"]))}
-
+        ${studentEscape(
+          studentFormatDate(m["TAR USAJILI"])
+        )}
       </small>
 
       <br>
@@ -896,7 +692,6 @@ function showWanafunziHistory() {
 
     `;
 
-
     container.appendChild(item);
 
   });
@@ -904,16 +699,13 @@ function showWanafunziHistory() {
 }
 
 
-/* =====================================================
+/* =====================================
    SEARCH
-===================================================== */
-
+===================================== */
 function tafutaMwanafunzi() {
-
   const input = document.getElementById(
     "tafutaMwanafunzi"
   );
-
   const content = document.getElementById(
     "wanafunziContent"
   );
@@ -1034,21 +826,16 @@ function tafutaMwanafunzi() {
 }
 
 
-/* =====================================================
+/* ========================
    USAJILI WA MWANAFUNZI
-===================================================== */
-
+===================================== */
 function showWanafunziForm() {
-
   const content = document.getElementById(
     "wanafunziContent"
   );
-
   if (!content) return;
 
-
   wanafunziCurrentView = "FORM";
-
 
   const leo = new Date();
 
@@ -1538,24 +1325,19 @@ function showWanafunziForm() {
 }
 
 
-/* =====================================================
+/* ===================================
    DARASA NA MASOMO
-===================================================== */
-
+=================================== */
 function onDarasaMwanafunziChange() {
-
   const select = document.getElementById(
     "darasaMwanafunzi"
   );
-
   const box = document.getElementById(
     "darasaMpyaBox"
   );
-
   const input = document.getElementById(
     "darasaMpya"
   );
-
   const masomoBox = document.getElementById(
     "masomoMwanafunziBox"
   );
