@@ -190,20 +190,21 @@
   flex: 1;
   width: 100%;
   max-width: 440px;
-  margin: auto;
-  padding: 10px 18px;
+  margin: 0 auto;
+  padding: 8px 18px 20px;
   display: flex;
   align-items: flex-start;
+  justify-content: center;
 }
 
-    .login-card {
-      width: 100%;
-      background: white;
-      padding: 20px 22px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 4px 16px #00000008;
-    }
+  .login-card {
+  width: 100%;
+  background: white;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #00000008;
+}
 
 .language-selection {
   margin-bottom: 25px;
@@ -1125,6 +1126,144 @@
   padding: 12px;
   color: var(--muted);
 }
+/* =================================
+   NOTIFICATION NA PROFILE POPUP
+================================= */
+
+.floating-panel {
+  position: fixed;
+  top: 58px;
+  right: 15px;
+
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100dvh - 75px);
+
+  overflow-y: auto;
+
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--orange);
+  border-radius: 12px;
+
+  padding: 18px;
+
+  box-shadow: 0 8px 30px #00000025;
+
+  z-index: 1500;
+
+  animation: popupOpen .2s ease;
+}
+
+.floating-panel h3 {
+  margin: 5px 0 15px;
+  color: var(--green);
+  font-size: 16px;
+}
+
+.panel-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+
+  width: 28px;
+  height: 28px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #f1f2ef;
+  color: var(--green);
+
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.panel-close:hover {
+  background: #e5e7eb;
+}
+
+.panel-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 9px 0;
+
+  border-bottom: 1px solid #eeeeee;
+  font-size: 12px;
+}
+
+.profile-row strong {
+  color: var(--green);
+}
+
+.profile-row span {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.floating-panel hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 15px 0;
+}
+
+.floating-panel label {
+  display: block;
+  margin: 12px 0 6px;
+
+  color: var(--green);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.floating-panel input {
+  width: 100%;
+  padding: 11px;
+
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  font-size: 13px;
+}
+
+.panel-button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+@keyframes popupOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SIMU */
+@media (max-width: 650px) {
+
+  .floating-panel {
+    top: 82px;
+    right: 10px;
+
+    width: min(340px, calc(100vw - 20px));
+    max-height: calc(100dvh - 95px);
+    padding: 16px;
+  }
+
+}
+
 
   </style>
 </head>
