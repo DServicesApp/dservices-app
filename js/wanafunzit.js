@@ -626,7 +626,7 @@ function showWanafunziHistory() {
 
     <div class="student-history-heading">
 
-      <h3>HISTORY YA WANAFUNZI</h3>
+      <h3>HISTORIA YA WANAFUNZI</h3>
 
       <span class="student-history-count">
         ${list.length} Wanafunzi
