@@ -186,12 +186,12 @@
       background: var(--orange);
     }
 
-    .login-area {
-  flex: 1;
+   .login-area {
+  flex: 0 0 auto;
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: 8px 18px 20px;
+  padding: 8px 18px 15px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -269,6 +269,10 @@
   color: var(--green);
 }
 
+.login-footer {
+  margin-top: auto;
+  padding: 12px;
+}
     .btn {
       border: 0;
       border-radius: 7px;
@@ -588,7 +592,6 @@
 /* =================================
    DSERVICES SETTINGS
 ================================= */
-
 .ds-settings {
     display: grid;
     grid-template-columns: 210px minmax(0, 1fr);
@@ -599,7 +602,6 @@
 }
 
 /* SIDEBAR */
-
 .ds-settings-sidebar {
     background: #fff;
     border: 1px solid #e5e7eb;
@@ -728,7 +730,6 @@
 }
 
 /* PLACEHOLDER */
-
 .ds-settings-placeholder {
     width: 65%;
     height: 7px;
@@ -740,7 +741,6 @@
 }
 
 /* CARD TITLE */
-
 .ds-settings-card-title {
     font-size: 12px;
     font-weight: bold;
@@ -750,21 +750,18 @@
 }
 
 /* CARD BOTTOM LINE */
-
 .ds-settings-card-line {
     width: 35%;
     height: 3px;
 
     background: #eeeeee;
     border-radius: 5px;
-
     margin-top: 9px;
 }
 
 /* =================================
    ACCOUNT
 ================================= */
-
 .ds-account-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -795,7 +792,6 @@
 /* =================================
    TABLET
 ================================= */
-
 @media (min-width: 651px) and (max-width: 1000px) {
 
     .ds-settings {
@@ -858,9 +854,7 @@
     }
 
     /* KADI MBILI, UPANA UNAJITANUA */
-
-    .ds-settings-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .ds-settings-cards { grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
         width: 100%;
         margin-top: 14px;
@@ -1012,35 +1006,7 @@
         font-size: 8px;
     }
 }
-/* LOGIN IPANGIKE VIZURI */
-#loginScreen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
 
-.login-area {
-  flex: 1;
-  width: 100%;
-  max-width: 440px;
-  margin: 0 auto;
-  padding: 25px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.login-card {
-  width: 100%;
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-}
-
-.login-footer {
-  margin-top: 0;
-  padding: 12px;
-}
 
 /* DRAWER ISIONEKANE KWENYE LOGIN */
 .drawer {
