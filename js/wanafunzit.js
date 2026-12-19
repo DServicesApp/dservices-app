@@ -646,8 +646,7 @@ function showWanafunziHistory() {
 
     container.innerHTML = `
       <div class="student-empty">
-        Hakuna mwanafunzi aliyepatikana
-        kwa uchaguzi huu.
+        Hakuna mwanafunzi
       </div>
     `;
 
