@@ -1222,7 +1222,72 @@
   }
 
 }
+/* ==============================
+   DSERVICES - DRAWER MENU FIX
+============================== */
 
+.drawer-menu {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+
+  width: 100%;
+  padding: 12px 14px 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* VITufe VYA MENYU */
+.drawer-menu .drawer-item {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100% !important;
+  min-height: 46px;
+
+  margin: 0 !important;
+  padding: 11px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: #f4f6f8;
+  color: var(--green);
+
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* MENYU ILIYOCHAGULIWA */
+.drawer-menu .drawer-item.active {
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green);
+}
+
+/* MENYU MTUMIAJI ANAPOBONYEZA */
+.drawer-menu .drawer-item:active {
+  background: var(--orange);
+  color: #ffffff;
+}
+
+/* DRAWER ISIBANANE */
+.drawer {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-menu {
+  flex: 1 1 auto;
+  min-height: 0;
+}
 
   </style>
 </head>
