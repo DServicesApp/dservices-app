@@ -2356,7 +2356,6 @@ $("serviceSelect").addEventListener("change", async () => {
   const placeholder = document.createElement("option");
   placeholder.value = "";
   placeholder.textContent = "CHAGUA KIPENGELE";
-
   moduleSelect.appendChild(placeholder);
 
   if (!selectedService) {
@@ -2366,23 +2365,19 @@ $("serviceSelect").addEventListener("change", async () => {
     return;
   }
 
-  /* USIMAMIZI MKUU */
+  // USIMAMIZI MKUU
   if (selectedService === "MANAGEMENT") {
-
     moduleSelect.disabled = true;
-
     await showAdminDashboard();
-
     buildDrawerMenu();
-
     return;
   }
 
-  /* HUDUMA ZA KAWAIDA */
+  // HUDUMA ZA KAWAIDA
   populateModules();
-$("modulePicker").open = true;
-showServiceDashboard();
-buildDrawerMenu();
+  showServiceDashboard();
+  buildDrawerMenu();
+
 });
 
 /* KUJAZA VIPENGELE VYA HUDUMA */
@@ -2415,7 +2410,7 @@ function populateModules() {
 $("moduleSelect").addEventListener("change", () => {
 
   selectedModule = $("moduleSelect").value;
-$("modulePicker").open = false;
+
   selectedMenu = "MUHTASARI";
 
   closeFloatingPanels();
@@ -2842,69 +2837,52 @@ function buildDrawerMenu() {
 
   menu.replaceChildren();
 
+  $("drawerCaption").textContent = "MENYU";
+
   let items = [];
 
-  /* MENYU ZA MSIMAMIZI MKUU */
+  // MENYU ZA OWNER
   if (selectedService === "MANAGEMENT" && isOwner()) {
-   $("drawerCaption").textContent = "MENYU";
+
     items = adminMenu;
 
   }
 
-  /* MENYU ZA KIPENGELE */
+  // MENYU ZA HUDUMA NA KIPENGELE
   else if (selectedService && selectedModule) {
-
- $("drawerCaption").textContent = "MENYU";
 
     const permittedItems =
       moduleMenu[selectedModule] || [];
 
     items = permittedItems.map(label => ({
-  label: label === "MUHTASARI"
-    ? "DASHBOARD"
-    : label,
-
-  page: label
-}));
-
-  }
-
-/* HUDUMA ILIYOCHAGULIWA BILA KIPENGELE*/
-  else if (selectedService) {
-    $("drawerCaption").textContent = "MENYU";
-    const note = document.createElement("p");
-
-    note.textContent =
-      "Chagua kipengele kuendelea.";
-
-    note.style.cssText =
-      "padding:10px 8px;color:#687078;font-size:13px;line-height:1.6";
-
-    menu.appendChild(note);
-
-    return;
+      label: label === "MUHTASARI"
+        ? "DASHBOARD"
+        : label,
+      page: label
+    }));
 
   }
 
-  /* HAKUNA HUDUMA ILIYOCHAGULIWA */
+  // HAKUNA KIPENGELE
   else {
- $("drawerCaption").textContent = "MENYU";
 
     const note = document.createElement("p");
 
-    note.textContent =
-      "Chagua huduma ili kuendelea.";
+    note.textContent = selectedService
+      ? "Chagua kipengele kuendelea."
+      : "Chagua huduma ili kuendelea.";
 
     note.style.cssText =
-      "padding:10px 8px;color:#687078;font-size:13px;line-height:1.6";
-    menu.appendChild(note);
-    return;
+      "padding:10px 8px;color:#687078;font-size:13px;";
 
+    menu.appendChild(note);
+
+    return;
   }
 
-
-  /* KUJENGA VITufe VYA MENYU */
+  // KUJENGA MENYU
   items.forEach(item => {
+
     const button = document.createElement("button");
 
     button.type = "button";
@@ -2912,37 +2890,39 @@ function buildDrawerMenu() {
     button.textContent = item.label;
 
     if (
-      item.label === selectedMenu ||
-      (item.label === "DASHBOARD" &&
-       selectedMenu === "MUHTASARI")
+      item.page === selectedMenu ||
+      (
+        item.label === "DASHBOARD" &&
+        selectedMenu === "MUHTASARI"
+      )
     ) {
       button.classList.add("active");
     }
 
-  button.addEventListener("click", () => {
-
-      closeDrawer();
-
+    button.addEventListener("click", () => {
       openMenuPage(item);
-
     });
 
     menu.appendChild(button);
 
   });
-
 }
 
    /* KUFUNGUA MENYU ILIYOCHAGULIWA */
 function openMenuPage(item) {
+
   closeFloatingPanels();
 
-  // DASHBOARD YA MSIMAMIZI
+  // MENYU ZA MSIMAMIZI MKUU
   if (selectedService === "MANAGEMENT" && isOwner()) {
+
     if (item.page === "adminDashboard") {
       showAdminDashboard();
+      buildDrawerMenu();
+      closeDrawer();
       return;
     }
+
     $("welcomePanel").classList.add("hidden");
     $("adminDashboard").classList.remove("hidden");
     $("serviceDashboard").classList.add("hidden");
@@ -2965,7 +2945,8 @@ function openMenuPage(item) {
 
     $("adminDashboard")
       .querySelector(".page-heading p")
-      .textContent = "Sehemu ya usimamizi wa mfumo mzima.";
+      .textContent =
+        "Sehemu ya usimamizi wa mfumo mzima.";
 
     $("adminDashboard")
       .querySelector(".stats-grid")
@@ -2977,17 +2958,24 @@ function openMenuPage(item) {
       ". Data na vitendo vya sehemu hii vinahitaji kuunganishwa na API yake.",
       "info"
     );
+
+    closeDrawer();
     return;
   }
 
   // MENYU ZA HUDUMA ZA KAWAIDA
-if (!selectedService || !selectedModule) {
-  return;
+  if (!selectedService || !selectedModule) {
+    return;
+  }
+
+  selectedMenu = item.page || item.label;
+
+  showServiceDashboard();
+
+  buildDrawerMenu();
+
+  closeDrawer();
 }
-selectedMenu = item.page || item.label;
-closeDrawer();
-buildDrawerMenu();
-showServiceDashboard();}
 
     /* NOTIFICATIONS */
  $("notificationButton").addEventListener("click", () => {
