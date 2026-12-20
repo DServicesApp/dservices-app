@@ -97,11 +97,11 @@
       }
 
       .dk-stats {
-        display:grid;
-        grid-template-columns:repeat(4,minmax(0,1fr));
-        gap:12px;
-        margin-bottom:20px;
-      }
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:20px;
+}
 
       .dk-stat {
         min-height:112px;
@@ -272,15 +272,16 @@
 
       @media(max-width:900px) {
 
-        .dk-stats {
-          grid-template-columns:repeat(2,minmax(0,1fr));
-        }
+  .dk-stats {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px;
+  }
 
-        .dk-panels {
-          grid-template-columns:1fr;
-        }
+  .dk-panels {
+    grid-template-columns:1fr;
+  }
 
-      }
+}
 
       @media(max-width:480px) {
 
