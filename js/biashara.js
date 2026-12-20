@@ -229,7 +229,6 @@
       }
 
       /* CONTROLS */
-
       .bd-controls{
         display:flex;
         flex-wrap:wrap;
@@ -286,7 +285,6 @@
       }
 
       /* SECTIONS */
-
       .bd-section{
         margin:15px 0;
       }
@@ -640,13 +638,13 @@
     padding:8px 5px;
   }
 
-  .bd-card .bd-label{
-    font-size:10px;
-  }
+  .bd-card .bd-card-label{
+  font-size:10px;
+}
 
-  .bd-card .bd-value{
-    font-size:15px;
-  }
+.bd-card .bd-card-value{
+  font-size:15px;
+}
 
   .bd-quick{
     grid-template-columns:repeat(5,minmax(0,1fr));
@@ -675,7 +673,6 @@
 }
 
       @media print{
-
   @page{
     size:A4;
     margin:12mm;
@@ -720,12 +717,14 @@
     width:100%;
     font-size:9px;
   }
-
-  .bd-chart{
+    .bd-chart{
     break-inside:avoid;
   }
-
 }
+`;
+document.head.appendChild(style);
+}
+
   /* ==========================
      DATA
      ============================== */
@@ -831,12 +830,10 @@
       ], 0));
   }
 
-  /* =====================================================
+  /* ================================
      DASHBOARD
-     ===================================================== */
-
+     =========================== */
   function buildDashboard(root, input) {
-
     const data = normalizeData(input);
 
     const now = new Date();
@@ -1172,10 +1169,9 @@
       );
     }
 
-    /* =====================================================
+    /* ==================================
        MONTH TOTALS
-       ===================================================== */
-
+       ===================================== */
     function monthTotals(year, month) {
 
       function dateMatch(record) {
