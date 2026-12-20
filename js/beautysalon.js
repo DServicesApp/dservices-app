@@ -1298,13 +1298,6 @@ function addBeautyStyles() {
 
   /* STATISTICS */
 
-  .bs-stats-grid {
-    display:grid;
-    grid-template-columns:repeat(6,minmax(0,1fr));
-    gap:9px;
-    margin-bottom:14px;
-  }
-
   .bs-stat-card {
   background:#fff;
   border-radius:9px;
@@ -1313,17 +1306,26 @@ function addBeautyStyles() {
   box-shadow:0 2px 7px rgba(0,0,0,.045);
   border-bottom:2px solid #f28c28;
   transition:transform .2s, box-shadow .2s;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
 
 .bs-stat-icon {
   font-size:17px;
   margin-bottom:4px;
+  text-align:center;
 }
 
 .bs-stat-label {
   color:#718096;
   font-size:9px;
   font-weight:800;
+  text-align:center;
+  width:100%;
 }
 
 .bs-stat-value {
@@ -1332,11 +1334,15 @@ function addBeautyStyles() {
   color:#4b5320;
   margin:4px 0;
   overflow-wrap:anywhere;
+  text-align:center;
+  width:100%;
 }
 
 .bs-stat-card small {
   font-size:8px;
   color:#87919b;
+  text-align:center;
+  width:100%;
 }
 
   .staff-card {border-bottom-color:#4b5320;}
@@ -1667,24 +1673,30 @@ function addBeautyStyles() {
 .bs-stat-card {
   padding:7px 5px;
   border-radius:8px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
 
 .bs-stat-icon {
   font-size:16px;
+  text-align:center;
 }
 
 .bs-stat-label {
   font-size:8px;
+  text-align:center;
 }
 
 .bs-stat-value {
   font-size:12px;
+  text-align:center;
 }
 
 .bs-stat-card small {
   font-size:7px;
+  text-align:center;
 }
-
     .bs-section {
       padding:12px;
     }
@@ -1706,7 +1718,6 @@ function addBeautyStyles() {
     .bs-quick-actions button span {
       font-size:19px;
     }
-
     .bs-performance-item {
       font-size:10px;
     }
@@ -1716,7 +1727,6 @@ function addBeautyStyles() {
   `;
 
   document.head.appendChild(style);
-
 }
 
 })();
