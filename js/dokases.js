@@ -13,7 +13,6 @@
      1. DASHBOARD CONFIGURATION
   ================================= */
   const DOKASES = {
-
     version: "1.0.0",
 
     loading: false,
@@ -104,37 +103,38 @@
 }
 
       .dk-stat {
-        min-height:112px;
-        padding:16px;
-        border-radius:12px;
-        color:white;
-        display:flex;
-        align-items:center;
-        gap:13px;
-        box-shadow:0 3px 8px rgba(0,0,0,.10);
-      }
+  min-height:112px;
+  padding:10px 6px;
+  border-radius:12px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:5px;
+box-shadow:0 3px 8px rgba(0,0,0,.10);
+}
 
       .dk-stat-icon {
-        font-size:32px;
-        min-width:38px;
-      }
+  font-size:27px;
+  min-width:0;
+  line-height:1.2;
+}
 
       .dk-stat h3 {
-        font-size:12px;
-        margin:0 0 8px;
-        line-height:1.5;
-      }
+  font-size:10px;
+  margin:3px 0;
+  line-height:1.3;
+  font-weight:bold;
+}
 
       .dk-stat strong {
-        font-size:25px;
-        display:block;
-      }
+  font-size:22px;
+  display:block;
+  line-height:1.2;
+}
 
-      .dk-stat small {
-        display:block;
-        margin-top:5px;
-        font-size:11px;
-      }
 
       .dk-blue { background:#0866d8; }
       .dk-green { background:#079d80; }
@@ -423,10 +423,10 @@ function dkGetLoggedInUserName() {
 
           <div>
 
-     <h2>⌂ Karibu, ${dkGetLoggedInUserName()}</h2>
+     <h2>⌂ Hello, ${dkGetLoggedInUserName()}</h2>
 
             <p>
-              Muhtasari wa hali ya mfumo wa DServices.
+        Muhtasari wa hali ya mfumo
             </p>
 
           </div>
@@ -459,14 +459,12 @@ function dkGetLoggedInUserName() {
 
             <div>
 
-              <h3>JUMLA YA ACCOUNTS</h3>
+              <h3>ACCOUNTS JUMLA</h3>
 
-              <strong id="dkAccounts">—</strong>
+      <strong id="dkAccounts">—</strong>
 
-              <small>Taasisi zote</small>
-
+ 
             </div>
-
           </article>
 
 
@@ -477,10 +475,7 @@ function dkGetLoggedInUserName() {
             <div>
 
               <h3>JUMLA WATUMIAJI</h3>
-
-              <strong id="dkUsers">—</strong>
-
-              <small>Watumiaji wote</small>
+     <strong id="dkUsers">—</strong>
 
             </div>
 
@@ -497,8 +492,6 @@ function dkGetLoggedInUserName() {
 
               <strong id="dkActiveAccounts">—</strong>
 
-              <small>Akaunti hai</small>
-
             </div>
 
           </article>
@@ -511,10 +504,8 @@ function dkGetLoggedInUserName() {
             <div>
 
               <h3>AKAUNTI ZISIZOHAI</h3>
+ <strong id="dkSuspendedAccounts">—</strong>
 
-              <strong id="dkSuspendedAccounts">—</strong>
-
-              <small>Akaunti zilizosimamishwa</small>
 
             </div>
 
@@ -527,16 +518,13 @@ function dkGetLoggedInUserName() {
 
             <div>
 
-              <h3>JUMLA YA HUDUMA</h3>
+              <h3>HUDUMA JUMLA</h3>
+      <strong id="dkServices">—</strong>
 
-              <strong id="dkServices">—</strong>
-
-              <small>Huduma za DServices</small>
 
             </div>
 
           </article>
-
 
           <article class="dk-stat dk-orange">
 
@@ -545,27 +533,20 @@ function dkGetLoggedInUserName() {
             <div>
 
               <h3>WASIMAMIZI</h3>
-
-              <strong id="dkManagers">—</strong>
-
-              <small>Timu ya usimamizi</small>
+    <strong id="dkManagers">—</strong>
 
             </div>
 
           </article>
 
-
-          <article class="dk-stat dk-green">
+  <article class="dk-stat dk-green">
 
             <div class="dk-stat-icon">💰</div>
 
             <div>
 
-              <h3>MAPATO YA MFUMO</h3>
-
-              <strong id="dkRevenue">—</strong>
-
-              <small>Mapato jumla</small>
+              <h3>MAPATO</h3>
+      <strong id="dkRevenue">—</strong>
 
             </div>
 
@@ -578,11 +559,8 @@ function dkGetLoggedInUserName() {
 
             <div>
 
-              <h3>USAJILI UNAOKARIBIA KUISHA</h3>
-
-              <strong id="dkExpiring">—</strong>
-
-              <small>Inahitaji uangalizi</small>
+     <h3>USAJILI UNAOKARIBIA KUISHA</h3>
+      <strong id="dkExpiring">—</strong>
 
             </div>
 
@@ -594,7 +572,6 @@ function dkGetLoggedInUserName() {
         <!-- UCHAMBUZI NA MATUKIO -->
         <div class="dk-panels">
 
-
           <section class="dk-panel">
 
             <div class="dk-panel-title">
@@ -605,7 +582,7 @@ function dkGetLoggedInUserName() {
 
               <div id="dkGrowthChart" class="dk-empty">
 
-                Taarifa za ukuaji zitaonekana hapa
+  Taarifa za ukuaji zitaonekana hapa
                 baada ya kuunganishwa na API.
 
               </div>
@@ -625,7 +602,7 @@ function dkGetLoggedInUserName() {
 
               <div id="dkEvents" class="dk-empty">
 
-                Hakuna taarifa za matukio zilizopatikana.
+Hakuna taarifa za matukio zilizopatikana.
 
               </div>
 
