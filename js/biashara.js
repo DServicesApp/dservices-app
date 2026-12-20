@@ -212,7 +212,6 @@
       }
 
       /* WELCOME */
-
       .bd-welcome{
         background:#fff;
         border:1px solid ${COLORS.border};
@@ -628,87 +627,105 @@
       }
 
       /* MOBILE */
-@media (max-width: 600px) {
+@media (max-width:600px){
+
   .bd-stats-grid,
-  .bd-stock-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+  .bd-stock-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
   }
 
-  .bd-card {
-    min-height: 75px;
-    padding: 8px 5px;
+  .bd-card{
+    min-height:75px;
+    padding:8px 5px;
   }
 
-  .bd-card .bd-label {
-    font-size: 10px;
+  .bd-card .bd-label{
+    font-size:10px;
   }
 
-  .bd-card .bd-value {
-    font-size: 15px;
+  .bd-card .bd-value{
+    font-size:15px;
   }
-.bd-quick{
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:5px;
+
+  .bd-quick{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:5px;
+  }
+
+  .bd-quick button{
+    min-height:45px;
+    padding:4px 2px;
+    font-size:8px;
+  }
+
+  .bd-panels,
+  .bd-bottom-panels{
+    grid-template-columns:1fr;
+  }
+
+  .bd-chart{
+    height:160px;
+  }
+
+  .bd-bars{
+    height:125px;
+  }
+
 }
-
-.bd-quick button{
-  min-height:65px;
-  padding:7px 3px;
-  font-size:9px;
-}
-}
-
-        .bd-panels,
-        .bd-bottom-panels{
-          grid-template-columns:1fr;
-        }
-
-        .bd-chart{
-          height:160px;
-        }
-
-        .bd-bars{
-          height:125px;
-        }
-      }
 
       @media print{
 
-        body *{
-          visibility:hidden!important;
-        }
-
-        .bd-wrap,
-        .bd-wrap *{
-          visibility:visible!important;
-        }
-
-        .bd-wrap{
-          position:absolute;
-          left:0;
-          top:0;
-          width:100%;
-          margin:0;
-          padding:0;
-        }
-
-        .bd-controls{
-          display:none!important;
-        }
-
-        .bd-panel,
-        .bd-card,
-        .bd-profit{
-          break-inside:avoid;
-        }
-      }
-
-    `;
-
-    document.head.appendChild(style);
+  @page{
+    size:A4;
+    margin:12mm;
   }
 
+  body *{
+    visibility:hidden!important;
+  }
+
+  .bd-wrap,
+  .bd-wrap *{
+    visibility:visible!important;
+  }
+
+  .bd-wrap{
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    margin:0;
+    padding:0;
+    background:white;
+  }
+
+  .bd-controls{
+    display:none!important;
+  }
+
+  .bd-panel,
+  .bd-card,
+  .bd-profit,
+  .bd-section{
+    break-inside:avoid;
+  }
+
+  .bd-table-wrap{
+    overflow:visible!important;
+  }
+
+  .bd-table{
+    min-width:0!important;
+    width:100%;
+    font-size:9px;
+  }
+
+  .bd-chart{
+    break-inside:avoid;
+  }
+
+}
   /* ==========================
      DATA
      ============================== */
@@ -1980,10 +1997,9 @@ Bado hakuna taarifa za mauzo ya bidhaa.
 
     }
 
-    /* =====================================================
+    /* ===============================
        EXCEL EXPORT
-       ===================================================== */
-
+       ============================== */
     function downloadExcel() {
 
       const rows = exportRows();
@@ -2047,12 +2063,10 @@ Bado hakuna taarifa za mauzo ya bidhaa.
 
     }
 
-    /* =====================================================
+    /* ================================
        EVENTS
-       ===================================================== */
-
+       =================================== */
     function bindEvents() {
-
       $("#bdYear", root).addEventListener(
         "change",
         e => {
@@ -2138,10 +2152,9 @@ Bado hakuna taarifa za mauzo ya bidhaa.
 
   }
 
-  /* =====================================================
+  /* ================================
      GLOBAL FUNCTION
-     ===================================================== */
-
+     =============================== */
   window.renderBiasharaDashboard = function (
     workspace,
     data
