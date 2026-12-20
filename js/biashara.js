@@ -1,9 +1,8 @@
-/* =====================================================
+/* ===============================
    DSERVICES - BIASHARA DASHBOARD
    File: biashara.js
    VERSION: 2.0
-   ===================================================== */
-
+   ======================= */
 (function () {
   "use strict";
 
@@ -581,16 +580,35 @@
         flex:none;
       }
 
-      .bd-quick button{
-        border:0;
-        background:#f4f6f8;
-        border-radius:7px;
-        padding:8px 11px;
-        color:#333;
-        font-size:11px;
-        font-weight:700;
-        cursor:pointer;
-      }
+      .bd-quick{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+}
+
+.bd-quick li{
+  border:0;
+  padding:0;
+  min-width:0;
+}
+
+.bd-quick button{
+  width:100%;
+  min-height:65px;
+  border:1px solid #e8ebef;
+  background:#f4f6f8;
+  border-radius:9px;
+  padding:9px 5px;
+  color:#333;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
 
       .bd-quick button:hover{
         background:${COLORS.greenSoft};
@@ -629,6 +647,16 @@
   .bd-card .bd-value {
     font-size: 15px;
   }
+.bd-quick{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:5px;
+}
+
+.bd-quick button{
+  min-height:65px;
+  padding:7px 3px;
+  font-size:9px;
+}
 }
 
         .bd-panels,
