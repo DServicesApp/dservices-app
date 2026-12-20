@@ -104,7 +104,7 @@
 
       .dk-stat {
   min-height:112px;
-  padding:10px 6px;
+  padding:10px 5px;
   border-radius:12px;
   color:white;
   display:flex;
@@ -113,26 +113,34 @@
   justify-content:center;
   text-align:center;
   gap:5px;
-box-shadow:0 3px 8px rgba(0,0,0,.10);
+  box-shadow:0 3px 8px rgba(0,0,0,.10);
 }
 
-      .dk-stat-icon {
+.dk-stat-icon {
   font-size:27px;
-  min-width:0;
   line-height:1.2;
 }
 
-      .dk-stat h3 {
+.dk-stat > div:not(.dk-stat-icon) {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+
+.dk-stat strong {
+  order:1;
+  font-size:22px;
+  line-height:1.2;
+}
+
+.dk-stat h3 {
+  order:2;
   font-size:10px;
-  margin:3px 0;
+  margin:0;
   line-height:1.3;
   font-weight:bold;
-}
-
-      .dk-stat strong {
-  font-size:22px;
-  display:block;
-  line-height:1.2;
 }
 
 
