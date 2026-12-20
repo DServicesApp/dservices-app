@@ -237,7 +237,6 @@ let currentEnd;
  7. FINANCIAL CALCULATIONS
 ================================== */
 function getFinancialSummary(start, end) {
-
   const transactions = BEAUTY_DATA.transactions.filter(item => {
 
     const date = String(getField(item, [
@@ -360,7 +359,6 @@ window.renderBeautySalonDashboard = function(workspace, data = {}) {
 
 
     <!-- SIX STATISTICS -->
-
     <div class="bs-stats-grid">
 
       <div class="bs-stat-card staff-card">
@@ -1297,7 +1295,6 @@ function addBeautyStyles() {
 
 
   /* STATISTICS */
-
   .bs-stat-card {
   background:#fff;
   border-radius:9px;
@@ -1345,6 +1342,10 @@ function addBeautyStyles() {
   width:100%;
 }
 
+.bs-stats-grid {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:10px;
+}
   .staff-card {border-bottom-color:#4b5320;}
   .customer-card {border-bottom-color:#007f95;}
   .service-card {border-bottom-color:#f28c28;}
@@ -1631,20 +1632,15 @@ function addBeautyStyles() {
 
 
   /* LAPTOP AND TABLET */
-
   @media(max-width:1000px) {
-
-    .bs-stats-grid {
-      grid-template-columns:repeat(3,minmax(0,1fr));
+    .bs-stats-grid {grid-template-columns:repeat(3,minmax(0,1fr));
     }
-
   }
 
 
+
   /* SMALL MOBILE */
-
   @media(max-width:500px) {
-
     .bs-welcome {
       padding:11px;
     }
