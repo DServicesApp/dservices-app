@@ -1607,13 +1607,13 @@
 
                 <li>
                   <button data-module="MANUNUZI">
-                    ＋ Sajili manunuzi
+                    ＋ Manunuzi Mapya
                   </button>
                 </li>
 
                 <li>
                   <button data-module="BIDHAA">
-                    ＋ Sajili bidhaa
+                    ＋ Bidhaa Mpya
                   </button>
                 </li>
 
@@ -1636,8 +1636,7 @@
           </section>
 
           <div class="bd-footnote">
-            Taarifa zinaonyesha kipindi na bidhaa ulizochagua.
-            Thamani hutegemea taarifa zilizopokelewa kutoka kwenye mfumo.
+Bidii na Nidhamu huchochea ustawi
           </div>
 
         </div>
@@ -1656,12 +1655,10 @@
 
     }
 
-    /* =====================================================
+    /* =============================
        CHART
-       ===================================================== */
-
+   ================================ */
     function renderChart() {
-
       const chart = $("#bdChart", root);
 
       const year = selectedYear === "ALL"
@@ -1729,12 +1726,10 @@
 
     }
 
-    /* =====================================================
+    /* ===============================
        BEST SELLERS
-       ===================================================== */
-
+       ============================= */
     function renderBestSellers(metrics) {
-
       const target = $("#bdBestSellers", root);
 
       const sorted = [...metrics]
@@ -1753,7 +1748,7 @@
 
         target.innerHTML = `
           <div class="bd-empty">
-            Bado hakuna taarifa za mauzo ya bidhaa.
+Bado hakuna taarifa za mauzo ya bidhaa.
           </div>
         `;
 
