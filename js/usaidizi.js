@@ -254,43 +254,38 @@
 #usaidiziRoot .uz-finance-cards{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:9px;
+  gap:8px;
+  width:100%;
 }
 
 #usaidiziRoot .uz-fin-card{
-  position:relative;
-  border-radius:12px;
-  padding:15px 9px;
-  text-align:center;
   min-width:0;
-  background:linear-gradient(145deg,#ffffff,#e5f2e1);
+  padding:13px 7px;
+  text-align:center;
+  border-radius:10px;
+  background:#e8f3ec;
   border:1px solid #dce9df;
-  border-bottom:4px solid #31933b;
-  box-shadow:0 3px 9px rgba(0,0,0,.08);
-  transition:transform .2s ease,box-shadow .2s ease;
+  border-bottom:3px solid #31933b;
+  box-shadow:0 2px 6px rgba(0,0,0,.07);
 }
 
 #usaidiziRoot .uz-fin-card:nth-child(2){
-  background:linear-gradient(145deg,#ffffff,#ffead6);
-  border-color:#f5dfc9;
+  background:#fff0df;
   border-bottom-color:#f28c28;
 }
 
 #usaidiziRoot .uz-fin-card:nth-child(3){
-  background:linear-gradient(145deg,#ffffff,#e1efff);
-  border-color:#d6e8f7;
+  background:#e1efff;
   border-bottom-color:#1683db;
 }
 
 #usaidiziRoot .uz-fin-card:nth-child(4){
-  background:linear-gradient(145deg,#ffffff,#f0e5fa);
-  border-color:#e8dcf5;
+  background:#f0e5fa;
   border-bottom-color:#8744b5;
 }
 
 #usaidiziRoot .uz-fin-card:nth-child(5){
-  background:linear-gradient(145deg,#ffffff,#fff5d9);
-  border-color:#f0e6c5;
+  background:#fff5d9;
   border-bottom-color:#c69a13;
 }
 
@@ -298,23 +293,18 @@
   display:block;
   font-size:10px;
   font-weight:800;
-  color:#59645b;
   line-height:1.4;
   min-height:28px;
+  color:#59645b;
 }
 
 #usaidiziRoot .uz-fin-card strong{
   display:block;
-  font-size:clamp(13px,1.6vw,18px);
+  font-size:clamp(11px,1.3vw,17px);
   font-weight:850;
-  color:#172018;
-  margin-top:8px;
+  margin-top:7px;
   overflow-wrap:anywhere;
-}
-
-#usaidiziRoot .uz-fin-card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 6px 14px rgba(0,0,0,.12);
+  color:#172018;
 }
 
       /* CHART */
@@ -534,8 +524,22 @@
         }
 
         #usaidiziRoot .uz-finance-cards{
-          grid-template-columns:repeat(2,minmax(0,1fr));
-        }
+ grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:4px;
+}
+#usaidiziRoot .uz-fin-card{
+  padding:10px 3px;
+  border-radius:7px;
+}
+#usaidiziRoot .uz-fin-card span{
+  font-size:9px;
+  min-height:38px;
+}
+
+#usaidiziRoot .uz-fin-card strong{
+  font-size:10px;
+  margin-top:5px;
+}
 
         #usaidiziRoot .uz-welcome{
           padding:12px;
