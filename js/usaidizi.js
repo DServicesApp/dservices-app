@@ -787,10 +787,10 @@ function getWelcomeName() {
 
       <div class="uz-stats">
         ${stat("JUMLA SHUGHULI", activities.length)}
-        ${stat("SHUGHULI MPYA", activities.filter(r=>/NEW|MPYA|PENDING/i.test(String(r.status||r.hali||""))).length)}
-        ${stat("ZINAZOENDELEA", progressing)}
+ ${stat("ZINAZOENDELEA", progressing)}
         ${stat("ZILIZOKAMILIKA", completed)}
         ${stat("ODA ZOTE", orders.length)}
+ ${stat("MATUMIZI MWAKA", cost)}
         ${stat("MAPATO MWAKA", money(allYearTransactions.filter(r=>getType(r)==="MAPATO").reduce((s,r)=>s+getAmount(r),0)))}
       </div>
 
