@@ -281,7 +281,7 @@
   }
 
   function render() {
-    const root = document.getElementById("usUtekelezajiRoot");
+    const root = document.getElementById("usutekelezajiRoot");
     if (!root) return;
     root.innerHTML = currentView === "history" ? renderHistory() : renderHome();
     bindRootEvents(root);
@@ -296,7 +296,7 @@
       status: "ODA MPYA", staff: ""
     };
 
-    const host = document.getElementById("usUtekelezajiModalHost");
+    const host = document.getElementById("usutekelezajiModalHost");
     if (!host) return;
 
     host.innerHTML = `
@@ -381,7 +381,7 @@
   }
 
   function openDetails(record) {
-    const host = document.getElementById("usUtekelezajiModalHost");
+    const host = document.getElementById("usutekelezajiModalHost");
     if (!host || !record) return;
     const fields = [
       ["ID", record.id], ["Tarehe", record.date], ["Jina la Mteja", record.customer],
@@ -436,7 +436,7 @@
     });
   }
 
-  window.renderUsUtekelezaji = function (workspace, data = {}) {
+  window.renderusutekelezaji = function (workspace, data = {}) {
     if (!workspace) {
       console.error("USAIDIZI UTEKELEZAJI: workspace haijapatikana.");
       return;
@@ -457,13 +457,13 @@
     publishData();
   };
 
-  window.updateUsUtekelezajiData = function () {
+  window.updateusutekelezaji = function () {
     loadRecords();
     render();
     publishData();
   };
 
-  window.getUsUtekelezajiData = function () {
+  window.getusutekelezaji = function () {
     return {
       records: records.slice(),
       orders: records.filter(r => r.status === "ODA MPYA").map(r => ({ ...r })),
