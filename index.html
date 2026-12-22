@@ -2681,26 +2681,23 @@ if (
   return;
 }
 
-// DASHBOARD YA USAIDIZI
-if (selectedService === "USAIDIZI") {
-    if (typeof window.renderUsaidiziDashboard === "function") { window.renderUsaidiziDashboard(workspace);
+// ==================================
+// USAIDIZI - DASHBOARD
+// ==================================
+if (
+    selectedService === "USAIDIZI" &&
+    selectedModule === "DASHBOARD"
+) {
+    if (typeof window.renderUsaidiziDashboard === "function") {
+        window.renderUsaidiziDashboard(workspace);
     } else {
-        workspace.innerHTML = `
-            <p style="color:red;">
-        usaidizi.js haijapakiwa vizuri.
-            </p>
-        `;
+        workspace.textContent =
+            "usaidizi.js haijapakiwa vizuri.";
     }
     return;
 }
 
-if (
-  selectedService === "USAIDIZI" &&
-  selectedModule === "UTEKELEZAJI"
-) {
-  window.renderUsUtekelezaji(workspace, data);
-  return;
-}
+
 
 if (
     selectedService === "MATUKIO" &&
@@ -2838,6 +2835,23 @@ if (
 
       return;
 
+
+// ==================================
+// USAIDIZI - UTEKELEZAJI
+// ==================================
+case "UTEKELEZAJI":
+    if (
+        selectedService === "USAIDIZI" &&
+        typeof window.renderUsUtekelezaji === "function"
+    ) { window.renderUsUtekelezaji(workspace, data);
+    } else {
+        workspace.innerHTML = `
+            <section class="section-panel">
+                <h3>UTEKELEZAJI</h3>    <p>usutekelezaji.js haijapakiwa vizuri.</p>
+            </section>
+        `;
+    }
+    return;
 
     /* =========================
        MENYU ZA EXAM RMS
