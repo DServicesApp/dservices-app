@@ -2695,6 +2695,14 @@ if (selectedService === "USAIDIZI") {
 }
 
 if (
+  selectedService === "USAIDIZI" &&
+  selectedModule === "UTEKELEZAJI"
+) {
+  window.renderUsUtekelezaji(workspace, data);
+  return;
+}
+
+if (
     selectedService === "MATUKIO" &&
     selectedModule === "SHEREHE"
 ) {
@@ -3358,6 +3366,7 @@ if ("serviceWorker" in navigator) {
 <script src="./js/beautysalon.js"></script>
 <script src="./js/usaidizi.js"></script>
 <script src="./js/sherehe.js"></script>
+<script src="./js/usutekelezaji.js"></script>
 
 </body>
 </html>
