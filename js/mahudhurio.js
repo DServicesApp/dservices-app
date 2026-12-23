@@ -111,7 +111,6 @@
   }
 
   function getGroup(person) {
-
     const value = normalize(
       person.group ||
       person.kundi ||
@@ -143,7 +142,6 @@
   }
 
   function getStatus(record) {
-
     const value = normalize(
       record.status ||
       record.hali ||
@@ -179,7 +177,6 @@
   }
 
   function getGender(person) {
-
     const value = normalize(
       person.gender ||
       person.jinsia
@@ -201,7 +198,6 @@
      2. STYLES
   ============================== */
   function addStyles() {
-
     if (document.getElementById(STYLE_ID)) return;
 
     const style = document.createElement("style");
@@ -327,7 +323,6 @@
 
 
       /* REGISTRATION CARDS */
-
       .mah-registration-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -369,7 +364,6 @@
 
 
       /* ATTENDANCE */
-
       .mah-attendance-header {
         display: flex;
         justify-content: space-between;
@@ -443,7 +437,6 @@
 
 
       /* CHART */
-
       .mah-chart-layout {
         display: flex;
         align-items: center;
@@ -520,7 +513,6 @@
 
 
       /* QUICK ACTIONS */
-
       .mah-section-title {
         font-size: 15px;
         font-weight: bold;
@@ -591,7 +583,6 @@
 
 
       /* EMPTY */
-
       .mah-empty {
         color: ${CONFIG.muted};
         font-size: 12px;
@@ -601,7 +592,6 @@
 
 
       /* MOBILE */
-
       @media(max-width: 600px) {
 
         .mah-card {
@@ -657,22 +647,19 @@
   }
 
 
-  /* ==========================================
+  /* ===================================
      3. DASHBOARD RENDER
-  ========================================== */
-
-  window.renderMahudhurioDashboard = function (
-    workspace,
-    data = {}
-  ) {
-
+  ================================= */
+ window.renderMahudhurioPage = function (
+  workspace,
+  data
+) {
+  data = data || window.mahudhurioData || {};
     if (!workspace) {
       console.error("Mahudhurio: workspace haijapatikana.");
       return;
     }
-
     addStyles();
-
     const today = new Date();
 
     let selectedYear = today.getFullYear();
@@ -714,10 +701,9 @@
     const fullName = `${firstName} ${thirdName}`.trim();
 
 
-    /* ==========================================
+    /* ============================
        4. DETERMINE INITIAL GROUP
-    ========================================== */
-
+    ============================= */
     if (!canViewStudents && canViewStaff) {
       selectedGroup = "WATUMISHI";
     }
@@ -734,16 +720,14 @@
     }
 
 
-    /* ==========================================
+    /* ==============================
        5. DASHBOARD HTML
-    ========================================== */
-
+    ================================ */
     workspace.innerHTML = `
 
       <div class="mah-dashboard">
 
         <!-- WELCOME -->
-
         <section class="mah-card mah-welcome">
 
           <div>
@@ -778,7 +762,6 @@
 
 
         <!-- WANAFUNZI / WATUMISHI -->
-
         <section class="mah-group-card">
 
           ${
@@ -811,7 +794,6 @@
 
 
         <!-- USAJILI -->
-
         <section class="mah-registration-grid">
 
           <div class="mah-stat-card">
@@ -1128,10 +1110,9 @@
     });
 
 
-    /* ==========================================
+    /* =============================
        8. REGISTRATION STATISTICS
-    ========================================== */
-
+    =========================== */
     function updateRegistration() {
 
       const yearPeople = people.filter(person => {
@@ -1170,12 +1151,10 @@
     }
 
 
-    /* ==========================================
+    /* ===========================
        9. PERIOD RANGE
-    ========================================== */
-
+    ============================== */
     function getPeriodRange() {
-
       let start;
       let end;
 
@@ -1511,10 +1490,16 @@
     /* ===========================
        18. INITIAL DISPLAY
     =============================== */
-    updateGroupButtons();
+        updateGroupButtons();
     updateActionLabels();
 
     updateRegistration();
     updateAttendance();
+
   };
+
+  // UTANGAMANO NA MATUMIZI YA ZAMANI
+  window.renderMahudhurioDashboard =
+    window.renderMahudhurioPage;
+
 })();
