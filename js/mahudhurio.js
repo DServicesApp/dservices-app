@@ -820,7 +820,7 @@ const fullName = `${firstName} ${lastName}`.trim();
           <div class="mah-stat-card">
 
             <div class="mah-stat-title">
-              USAJILI
+              USAJILI: 
             </div>
 
             <div class="mah-stat-number mah-registered">
@@ -832,7 +832,7 @@ const fullName = `${firstName} ${lastName}`.trim();
           <div class="mah-stat-card">
 
             <div class="mah-stat-title">
-              KE
+              KE: 
             </div>
 
             <div class="mah-stat-number mah-female">
@@ -844,7 +844,7 @@ const fullName = `${firstName} ${lastName}`.trim();
           <div class="mah-stat-card">
 
             <div class="mah-stat-title">
-              ME
+              ME: 
             </div>
 
             <div class="mah-stat-number mah-male">
@@ -857,7 +857,6 @@ const fullName = `${firstName} ${lastName}`.trim();
 
 
         <!-- MAHUDHURIO -->
-
         <section class="mah-card">
 
           <div class="mah-attendance-header">
@@ -1044,10 +1043,9 @@ const fullName = `${firstName} ${lastName}`.trim();
     `;
 
 
-    /* ==========================================
+    /* ===========================
        6. DOM HELPERS
-    ========================================== */
-
+    ============================= */
     const dashboard = workspace.querySelector(".mah-dashboard");
 
     function getElement(selector) {
@@ -1055,13 +1053,10 @@ const fullName = `${firstName} ${lastName}`.trim();
     }
 
 
-    /* ==========================================
+    /* =========================
        7. GROUP SELECTION
-    ========================================== */
-
-    function updateGroupButtons() {
-
-      dashboard.querySelectorAll("[data-group]").forEach(button => {
+    ============================ */
+    function updateGroupButtons() { dashboard.querySelectorAll("[data-group]").forEach(button => {
 
         button.classList.toggle(
           "active",
@@ -1074,7 +1069,6 @@ const fullName = `${firstName} ${lastName}`.trim();
 
 
     function updateActionLabels() {
-
       const searchLabel = getElement(".mah-search-label");
       const registerLabel = getElement(".mah-register-label");
 
@@ -1135,7 +1129,6 @@ const fullName = `${firstName} ${lastName}`.trim();
        8. REGISTRATION STATISTICS
     =========================== */
     function updateRegistration() {
-
       const yearPeople = people.filter(person => {
 
         const date = parseDate(
@@ -1213,12 +1206,10 @@ const fullName = `${firstName} ${lastName}`.trim();
     }
 
 
-    /* ==========================================
+    /* =======================
        10. PERIOD LABEL
-    ========================================== */
-
+    ============================= */
     function updatePeriodLabel() {
-
       const range = getPeriodRange();
 
       let label = "";
