@@ -281,7 +281,6 @@
 
 
       /* GROUP SELECTOR */
-
       .mah-group-card {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -322,7 +321,6 @@
       }
 
 
-      /* REGISTRATION CARDS */
       /* REGISTRATION CARDS */
 .mah-registration-grid {
   display: flex;
@@ -694,22 +692,25 @@
     const user = data.user || {};
     const permissions = data.permissions || {};
 
-    const canViewStudents =
-      permissions.viewStudents === true ||
-      (
-        !Object.prototype.hasOwnProperty.call(
-          permissions,
-          "viewStudents"
-        )
-        && !Object.prototype.hasOwnProperty.call(
-          permissions,
-          "viewStaff"
-        )
-      );
+   const hasStudentPermission =
+  Object.prototype.hasOwnProperty.call(
+    permissions,
+    "viewStudents"
+  );
 
-    const canViewStaff =
-      permissions.viewStaff === true;
+const hasStaffPermission =
+  Object.prototype.hasOwnProperty.call(
+    permissions,
+    "viewStaff"
+  );
 
+const canViewStudents = hasStudentPermission
+  ? permissions.viewStudents === true
+  : true;
+
+const canViewStaff = hasStaffPermission
+  ? permissions.viewStaff === true
+  : true;
     const firstName =
   user.firstName ||
   user.jinaLaKwanza ||
