@@ -1,6 +1,6 @@
 /* ================================
    USAIDIZI - UTEKELEZAJI SMART MODULE
-   FILE: usutekelezaji.js
+   FILE: usaidiziFomu.js
    VERSION: 1.0.0
    ================================ */
 (function () {
@@ -10,7 +10,7 @@
     blue: "#0077B6",
     orange: "#f28c28",
     background: "#f4f6f8",
-    storageKey: "usaidizi_utekelezaji_records_v1"
+    storageKey: "usaidiziFomu_records_v1"
   };
 
   const STATUSES = [
@@ -54,7 +54,7 @@
       const saved = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]");
       records = Array.isArray(saved) ? saved : [];
     } catch (error) {
-      console.warn("USAIDIZI UTEKELEZAJI: Imeshindwa kusoma kumbukumbu.", error);
+      console.warn("UsaidiziFomu: Imeshindwa kusoma kumbukumbu.", error);
       records = [];
     }
   }
@@ -98,22 +98,22 @@
       }))
     };
 
-    document.dispatchEvent(new CustomEvent("usaidizi:utekelezaji-updated", {
-      detail: window.usUtekelezajiData
+    document.dispatchEvent(new CustomEvent("usaidiziFomu-updated", {
+      detail: window.usaidiziFomuData
     }));
 
-    if (typeof window.onUsUtekelezajiChange === "function") {
-      window.onUsUtekelezajiChange(window.usUtekelezajiData);
+    if (typeof window.usaidiziFomuChange === "function") {
+      window.usaidiziFomuChange(window.ussaidiziFomuData);
     }
   }
 
   function addStyles() {
-    if (document.getElementById("usUtekelezajiStyles")) return;
+    if (document.getElementById("usaidiziFomuStyles")) return;
 
     const style = document.createElement("style");
-    style.id = "usUtekelezajiStyles";
+    style.id = "usaidiziFomuStyles";
     style.textContent = `
-      #usUtekelezajiRoot{font-family:Arial,sans-serif;color:#172018;width:100%;box-sizing:border-box}
+      #usaidiziFomuRoot{font-family:Arial,sans-serif;color:#172018;width:100%;box-sizing:border-box}
       #usUtekelezajiRoot *{box-sizing:border-box}
       #usUtekelezajiRoot .us-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:${CONFIG.blue};color:#fff;padding:15px 17px;border-radius:12px;margin-bottom:14px}
       #usUtekelezajiRoot .us-head h2{margin:0;font-size:clamp(17px,2.4vw,23px)}
