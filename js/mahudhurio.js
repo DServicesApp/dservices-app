@@ -323,44 +323,58 @@
 
 
       /* REGISTRATION CARDS */
-      .mah-registration-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-bottom: 15px;
-      }
+      /* REGISTRATION CARDS */
+.mah-registration-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 
-      .mah-stat-card {
-        background: white;
-        border-radius: 12px;
-        padding: 15px 12px;
+  max-width: 450px;
+  margin: 10px auto 15px;
+}
 
-        border-bottom: 3px solid ${CONFIG.blue};
+.mah-registration-grid .mah-stat-card {
+  flex: 1;
+  min-width: 0;
+  max-width: 140px;
 
-        box-shadow: 0 2px 8px rgba(0,0,0,.05);
-        min-width: 0;
-      }
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
 
-      .mah-stat-card:nth-child(2) {
-        border-color: ${CONFIG.orange};
-      }
+  background: white;
+  border-radius: 9px;
 
-      .mah-stat-card:nth-child(3) {
-        border-color: ${CONFIG.green};
-      }
+  padding: 10px 8px;
 
-      .mah-stat-title {
-        font-size: 11px;
-        color: ${CONFIG.muted};
-        font-weight: bold;
-      }
+  border-bottom: 2px solid ${CONFIG.blue};
 
-      .mah-stat-number {
-        font-size: 24px;
-        font-weight: bold;
-        margin-top: 8px;
-        overflow-wrap: anywhere;
-      }
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.mah-registration-grid .mah-stat-card:nth-child(2) {
+  border-color: ${CONFIG.orange};
+}
+
+.mah-registration-grid .mah-stat-card:nth-child(3) {
+  border-color: ${CONFIG.green};
+}
+
+.mah-registration-grid .mah-stat-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: ${CONFIG.muted};
+  white-space: nowrap;
+}
+
+.mah-registration-grid .mah-stat-number {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+  color: ${CONFIG.text};
+}
 
 
       /* ATTENDANCE */
@@ -593,22 +607,23 @@
 
       /* MOBILE */
       @media(max-width: 600px) {
+   .mah-registration-grid {
+  gap: 7px;
+  max-width: 100%;
+}
 
-        .mah-card {
-          padding: 13px;
-        }
+.mah-registration-grid .mah-stat-card {
+  padding: 9px 5px;
+  gap: 4px;
+}
 
-        .mah-registration-grid {
-          gap: 7px;
-        }
+.mah-registration-grid .mah-stat-title {
+  font-size: 10px;
+}
 
-        .mah-stat-card {
-          padding: 12px 7px;
-        }
-
-        .mah-stat-number {
-          font-size: 20px;
-        }
+.mah-registration-grid .mah-stat-number {
+  font-size: 15px;
+}
 
         .mah-attendance-grid {
           gap: 5px;
@@ -695,10 +710,19 @@
     const canViewStaff =
       permissions.viewStaff === true;
 
-    const firstName = user.firstName || "";
-    const thirdName = user.thirdName || "";
+    const firstName =
+  user.firstName ||
+  user.jinaLaKwanza ||
+  "";
 
-    const fullName = `${firstName} ${thirdName}`.trim();
+const lastName =
+  user.lastName ||
+  user.thirdName ||
+  user.surname ||
+  user.jinaLaMwisho ||
+  "";
+
+const fullName = `${firstName} ${lastName}`.trim();
 
 
     /* ============================
@@ -732,12 +756,8 @@
 
           <div>
 
-            <div class="mah-welcome-label">
-              WELCOME
-            </div>
-
             <h2>
-              Karibu, ${escapeHTML(fullName || "Mtumiaji")}
+  Karibu${fullName ? ", " + escapeHTML(fullName) : ""}
             </h2>
 
           </div>
