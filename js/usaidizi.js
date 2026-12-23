@@ -735,9 +735,19 @@ function getWelcomeName() {
       .reduce((s,r) => s + getAmount(r), 0);
 
     const allYearTransactions = getRows("transactions").filter(r => {
-      const d = getTransactionDate(r);
-      return d && d.getFullYear() === state.year;
-    });
+  const d = getTransactionDate(r);
+  return d && d.getFullYear() === state.year;
+});
+
+// JUMLA YA MATUMIZI MWAKA
+const yearExpenses = allYearTransactions
+  .filter(r => getType(r) === "MATUMIZI")
+  .reduce((s, r) => s + getAmount(r), 0);
+
+// JUMLA YA MAPATO MWAKA
+const yearIncome = allYearTransactions
+  .filter(r => getType(r) === "MAPATO")
+  .reduce((s, r) => s + getAmount(r), 0);
 
     const orders = getRows("orders").filter(r => {
       const d = asDate(r.date || r.tarehe || r.createdAt);
@@ -785,14 +795,14 @@ function getWelcomeName() {
     </div>
   </div>
 
-      <div class="uz-stats">
-        ${stat("JUMLA SHUGHULI", activities.length)}
- ${stat("ZINAZOENDELEA", progressing)}
-        ${stat("ZILIZOKAMILIKA", completed)}
-        ${stat("ODA ZOTE", orders.length)}
- ${stat("MATUMIZI MWAKA", money(yearExpenses))}
-        ${stat("MAPATO MWAKA", money(allYearTransactions.filter(r=>getType(r)==="MAPATO").reduce((s,r)=>s+getAmount(r),0)))}
-      </div>
+      <<div class="uz-stats">
+  ${stat("JUMLA SHUGHULI", activities.length)}
+  ${stat("ZINAZOENDELEA", progressing)}
+  ${stat("ZILIZOKAMILIKA", completed)}
+  ${stat("ODA ZOTE", orders.length)}
+  ${stat("MATUMIZI MWAKA", money(yearExpenses))}
+  ${stat("MAPATO MWAKA", money(yearIncome))}
+</div>
 
          <!-- MUHTASARI WA FEDHA -->
 <section class="uz-panel">
