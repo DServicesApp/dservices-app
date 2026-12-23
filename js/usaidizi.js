@@ -361,7 +361,7 @@
         margin-right:5px;
       }
 
-      /* UTEKELEZAJI */
+      /* FOMU */
       #usaidiziRoot .uz-progress-list{
         display:grid;
         gap:16px;
@@ -790,7 +790,7 @@ function getWelcomeName() {
  ${stat("ZINAZOENDELEA", progressing)}
         ${stat("ZILIZOKAMILIKA", completed)}
         ${stat("ODA ZOTE", orders.length)}
- ${stat("MATUMIZI MWAKA", cost)}
+ ${stat("MATUMIZI MWAKA", money(yearExpenses))}
         ${stat("MAPATO MWAKA", money(allYearTransactions.filter(r=>getType(r)==="MAPATO").reduce((s,r)=>s+getAmount(r),0)))}
       </div>
 
@@ -798,7 +798,7 @@ function getWelcomeName() {
 <section class="uz-panel">
 
   <div class="uz-panel-head">
-    <h3>💰 MUHTASARI WA FEDHA</h3>
+    <h3>💰 FEDHA MUHTASARI</h3>
 
     <select class="uz-select" id="uzMonth"
       aria-label="Chagua mwezi"
