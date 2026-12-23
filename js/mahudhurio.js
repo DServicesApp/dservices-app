@@ -80,7 +80,6 @@
   }
 
   function startOfWeek(date) {
-
     const result = new Date(date);
     const day = result.getDay();
 
@@ -91,7 +90,6 @@
   }
 
   function endOfWeek(date) {
-
     const result = startOfWeek(date);
 
     result.setDate(result.getDate() + 6);
@@ -1287,10 +1285,9 @@
     }
 
 
-    /* ==========================================
+    /* ===========================
        12. ATTENDANCE STATISTICS
-    ========================================== */
-
+    =============================== */
     function updateAttendance() {
 
       const range = getPeriodRange();
@@ -1376,10 +1373,9 @@
     }
 
 
-    /* ==========================================
+    /* ===========================
        13. DONUT CHART
-    ========================================== */
-
+    =========================== */
     function updateChart(present, absent, permission) {
 
       const total = present + absent + permission;
@@ -1392,7 +1388,6 @@
         return;
 
       }
-
       const presentDeg =
         (present / total) * 360;
 
@@ -1422,11 +1417,9 @@
     }
 
 
-    /* ==========================================
+    /* ==========================
        14. YEAR NAVIGATION
-    ========================================== */
-
-    dashboard.querySelectorAll("[data-year]").forEach(button => {
+    =============================== */ dashboard.querySelectorAll("[data-year]").forEach(button => {
 
       button.addEventListener("click", function () {
 
@@ -1460,11 +1453,9 @@
     });
 
 
-    /* ==========================================
+    /* ==========================
        15. PERIOD SELECTOR
-    ========================================== */
-
-    getElement(".mah-period").addEventListener(
+    ============================== */ getElement(".mah-period").addEventListener(
       "change",
       function () {
 
@@ -1476,11 +1467,9 @@
     );
 
 
-    /* ==========================================
+    /* ============================
        16. PERIOD ARROWS
-    ========================================== */
-
-    dashboard.querySelectorAll("[data-nav]").forEach(button => {
+    ============================= */ dashboard.querySelectorAll("[data-nav]").forEach(button => {
 
       button.addEventListener("click", function () {
 
@@ -1493,12 +1482,9 @@
     });
 
 
-    /* ==========================================
+    /* ========================
        17. QUICK ACTIONS
-    ========================================== */
-
-    dashboard.querySelectorAll("[data-action]").forEach(button => {
-
+    ============================== */ dashboard.querySelectorAll("[data-action]").forEach(button => {
       button.addEventListener("click", function () {
 
         const action = this.dataset.action;
