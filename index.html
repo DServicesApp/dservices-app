@@ -1924,7 +1924,6 @@ const moduleMenu = {
   "USAIDIZI": [
     "MUHTASARI",
     "FOMU",
-    "ODA",
     "FEDHA",
     "TAARIFA",
     "MPANGILIO"
@@ -2845,6 +2844,22 @@ case "FOMU":
   }
   return;
 
+/* =========================
+   USAIDIZI FEDHA
+========================= */
+case "FEDHA":
+  if (typeof window.renderUsaidiziFedha === "function") { window.renderUsaidiziFedha(workspace);
+
+  } else {
+    workspace.innerHTML = `
+      <section class="section-panel">
+        <h3>USIMAMIZI FEDHA</h3>
+ <p>usaidiziFedha.js haijapakiwa vizuri.</p>
+      </section>
+    `;
+  }
+  return;
+
     /* =========================
        MENYU ZA EXAM RMS
     ========================= */
@@ -3371,8 +3386,9 @@ if ("serviceWorker" in navigator) {
 <script src="./js/dokases.js"></script>
 <script src="./js/beautysalon.js"></script>
 <script src="./js/usaidizi.js"></script>
-<script src="./js/sherehe.js"></script>
 <script src="./js/usaidiziFomu.js"></script>
+<script src="./js/usaidiziFedha.js"></script>
+<script src="./js/sherehe.js"></script>
 
 </body>
 </html>
