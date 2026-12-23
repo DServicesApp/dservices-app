@@ -1433,7 +1433,7 @@
         </p>
       </section>
 
-<!-- DOKASESl MANAGEMENT DASHBOARD -->
+<!-- DOKASES MANAGEMENT DASHBOARD -->
 <section id="adminDashboard" class="hidden"></section>
       
 
@@ -1767,8 +1767,7 @@ const serviceModules = {
   "MATUKIO": [
     "SHEREHE",
     "VIKAO",
-    "MIKUTANO",
-    "MISIBA"
+    "MIKUTANO"
   ],
 
   "MIKOPO & AKIBA": [
@@ -1924,7 +1923,7 @@ const moduleMenu = {
   ========================= */
   "USAIDIZI": [
     "MUHTASARI",
-    "UTEKELEZAJI",
+    "FOMU",
     "ODA",
     "FEDHA",
     "TAARIFA",
@@ -1954,14 +1953,6 @@ const moduleMenu = {
   "MIKUTANO": [
     "MUHTASARI",
     "USIMAMIZI MKUTANO",
-    "USIMAMIZI FEDHA",
-    "TAARIFA",
-    "MPANGILIO"
-  ],
-
-  "MISIBA": [
-    "MUHTASARI",
-    "USIMAMIZI MSIBA",
     "USIMAMIZI FEDHA",
     "TAARIFA",
     "MPANGILIO"
@@ -2039,10 +2030,9 @@ async function callAPI(payload) {
     OFFLINE_WRITE_ACTIONS.includes(action);
 
 
-  /* ========================================
+  /* ===========================
      1. OFFLINE
-  ======================================== */
-
+  =============================== */
   if (!navigator.onLine) {
 
     // LOGIN, LOGOUT na READ hazihifadhiwi kama miamala
@@ -2614,11 +2604,15 @@ function renderModulePage() {
     ========================= */
     case "MUHTASARI":
 
-      // DASHBOARD ZA ELIMU
-      if (selectedService === "ELIMU") {
+ // ==================================
+// ELIMU DASHBOARD
+// ==================================
+   if (selectedService === "ELIMU") {
 
-        // EXAM RMS INA DASHBOARD YAKE
-        if (selectedModule === "EXAM RMS") {
+// ==================================
+// EXAM RMS DASHBOARD
+// ==================================
+  if (selectedModule === "EXAM RMS") {
           workspace.innerHTML = `
             <section class="section-panel">
               <h3>EXAM RMS</h3>
@@ -2631,8 +2625,10 @@ function renderModulePage() {
           return;
         }
 
-        // TUITION, DAYCARE NA NURSERY
-        if (
+// ==================================
+// TUITION, DAYCARE NA NURSERY DASHBOARD
+// ==================================
+  if (
           ["TUITION", "DAYCARE", "NURSERY"]
           .includes(selectedModule)
         ) {
@@ -2640,8 +2636,7 @@ function renderModulePage() {
           if (
             typeof window.renderMuhtasariElimuPage === "function"
           ) {
-
-            window.renderMuhtasariElimuPage(
+ window.renderMuhtasariElimuPage(
               workspace,
               {},
               selectedModule
@@ -2655,7 +2650,9 @@ function renderModulePage() {
         }
       }
 
-      // DASHBOARD YA BIASHARA
+// ==================================
+// BIASHARA DASHBOARD
+// ==================================
 if (
   selectedService === "BIASHARA" &&
   selectedModule === "BIASHARA"
@@ -2668,7 +2665,9 @@ if (
   return;
 }
 
-// DASHBOARD YA BEAUTY SALON
+// ==================================
+// BEAUTY SALON DASHBOARD
+// ==================================
 if (
   selectedService === "SALUNI" &&
   selectedModule === "BEAUTY SALON"
@@ -2686,7 +2685,7 @@ if (
 // ==================================
 if (
     selectedService === "USAIDIZI" &&
-    selectedModule === "DASHBOARD"
+    selectedModule === "USAIDIZI"
 ) {
     if (typeof window.renderUsaidiziDashboard === "function") {
         window.renderUsaidiziDashboard(workspace);
@@ -2697,8 +2696,9 @@ if (
     return;
 }
 
-
-
+// ==================================
+// SHEREHE DASHBOARD 
+// ==================================
 if (
     selectedService === "MATUKIO" &&
     selectedModule === "SHEREHE"
@@ -2711,8 +2711,11 @@ if (
     }
     return;
 }
-      // DASHBOARD ZA HUDUMA NYINGINE
-      if (typeof renderMuhtasariPage === "function") {
+
+// ==================================
+// DASHBOARD HUDUMA NYINGINE
+// ==================================
+  if (typeof renderMuhtasariPage === "function") {
         renderMuhtasariPage(workspace);
       } else {
         workspace.textContent =
@@ -2726,7 +2729,6 @@ if (
     ========================= */
     case "WANAFUNZI":
     case "WATOTO":
-
       if (typeof renderWanafunziPage === "function") {
         renderWanafunziPage(workspace);
       } else {
@@ -2758,7 +2760,6 @@ if (
         workspace.textContent =
           "mahudhurio.js haijapakiwa vizuri.";
       }
-
       return;
 
 
@@ -2766,14 +2767,12 @@ if (
        TAALUMA
     ========================= */
     case "TAALUMA":
-
       if (typeof renderTaalumaPage === "function") {
         renderTaalumaPage(workspace);
       } else {
         workspace.textContent =
           "taaluma.js haijapakiwa vizuri.";
       }
-
       return;
 
 
@@ -2782,14 +2781,12 @@ if (
     ========================= */
     case "MALIPO":
     case "MATUMIZI":
-
       if (typeof window.renderFedhaPage === "function") {
-        window.renderFedhaPage(workspace);
+  window.renderFedhaPage(workspace);
       } else {
         workspace.textContent =
           "fedha1.js haijapakiwa vizuri.";
       }
-
       return;
 
 
@@ -2797,7 +2794,6 @@ if (
        MPANGILIO
     ========================= */
     case "MPANGILIO":
-
       if (typeof renderMpangilioPage === "function") {
         renderMpangilioPage(workspace);
       } else {
@@ -2812,13 +2808,10 @@ if (
        TAARIFA
     ========================= */
     case "TAARIFA":
-
       if (
         selectedService === "ELIMU" &&
         typeof window.renderTaarifaelimuPage === "function"
-      ) {
-
-        window.renderTaarifaelimuPage(workspace);
+      ) {window.renderTaarifaelimuPage(workspace);
 
       } else {
 
@@ -2836,22 +2829,23 @@ if (
       return;
 
 
-// ==================================
-// USAIDIZI - UTEKELEZAJI
-// ==================================
-case "UTEKELEZAJI":
-    if (
-        selectedService === "USAIDIZI" &&
-        typeof window.renderUsUtekelezaji === "function"
-    ) { window.renderUsUtekelezaji(workspace, data);
-    } else {
-        workspace.innerHTML = `
-            <section class="section-panel">
-                <h3>UTEKELEZAJI</h3>    <p>usutekelezaji.js haijapakiwa vizuri.</p>
-            </section>
-        `;
-    }
-    return;
+/* =========================
+   USAIDIZI FOMU
+========================= */
+case "FOMU":
+  if (typeof window.renderUsaidiziFomu === "function") {
+    window.renderUsaidiziFomu(workspace, data);
+
+  } else {
+    workspace.innerHTML = `
+      <section class="section-panel">
+        <h3>USAIDIZI FOMU</h3>
+    <p>Module ya FOMU haijapakiwa.</p>
+      </section>
+    `;
+
+  }
+  return;
 
     /* =========================
        MENYU ZA EXAM RMS
@@ -3380,7 +3374,7 @@ if ("serviceWorker" in navigator) {
 <script src="./js/beautysalon.js"></script>
 <script src="./js/usaidizi.js"></script>
 <script src="./js/sherehe.js"></script>
-<script src="./js/usutekelezaji.js"></script>
+<script src="./js/usaidiziFomu.js"></script>
 
 </body>
 </html>
