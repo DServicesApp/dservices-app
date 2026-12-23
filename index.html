@@ -2604,7 +2604,7 @@ function renderModulePage() {
     ========================= */
     case "MUHTASARI":
 
- // ==================================
+// ==================================
 // ELIMU DASHBOARD
 // ==================================
    if (selectedService === "ELIMU") {
@@ -2834,16 +2834,14 @@ if (
 ========================= */
 case "FOMU":
   if (typeof window.renderUsaidiziFomu === "function") {
-    window.renderUsaidiziFomu(workspace, data);
-
+    window.renderUsaidiziFomu(workspace);
   } else {
     workspace.innerHTML = `
       <section class="section-panel">
         <h3>USAIDIZI FOMU</h3>
-    <p>Module ya FOMU haijapakiwa.</p>
+        <p>usaidiziFomu.js haijapakiwa vizuri.</p>
       </section>
     `;
-
   }
   return;
 
