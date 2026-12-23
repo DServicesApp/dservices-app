@@ -1,16 +1,14 @@
-/* ==========================================
+/* ================================
    USAIDIZI - FOMU SMART MODULE
    FILE: usaidiziFomu.js
    VERSION: 2.0.0
-========================================== */
-
+==================================== */
 (function () {
   "use strict";
 
-  /* ==========================================
+  /* ===================================
      1. CONFIGURATION
-  ========================================== */
-
+  ==================================== */
   const CONFIG = {
     blue: "#0077B6",
     orange: "#f28c28",
@@ -27,7 +25,7 @@
     "INAENDELEA",
     "IMEKAMILIKA",
     "IMESITISHWA",
-    "IMESHAWASILISHWA"
+    "IMEPOKELEWA"
   ];
 
   const STATUS_CLASS = {
@@ -36,7 +34,7 @@
     "INAENDELEA": "progress",
     "IMEKAMILIKA": "done",
     "IMESITISHWA": "stopped",
-    "IMESHAWASILISHWA": "delivered"
+    "IMEPOKELEWA": "delivered"
   };
 
   let records = [];
@@ -46,91 +44,136 @@
   let currentView = "home";
   let editingId = null;
 
-  /* ==========================================
-     2. HELPERS
-  ========================================== */
+ /* ===========================
+   2. HELPERS
+=============================== */
 
-  const todayISO = () => {
-    const d = new Date();
+/* TAREHE YA LEO */
+const todayISO = () => {
+  const d = new Date();
 
-    return [
-      d.getFullYear(),
-      String(d.getMonth() + 1).padStart(2, "0"),
-      String(d.getDate()).padStart(2, "0")
-    ].join("-");
-  };
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
+};
 
-  const safe = value =>
-    String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[ch]));
 
-  const money = value =>
-    "TZS " + Number(value || 0).toLocaleString("en-US");
+/* KUSAFISHA TAARIFA ZA HTML */
+const safe = value =>
+  String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
 
-  function loadRecords() {
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem(CONFIG.storageKey) || "[]"
-      );
 
-      records = Array.isArray(saved) ? saved : [];
+/* MPANGILIO WA FEDHA */
+const money = value =>
+  "TZS " + Number(value || 0).toLocaleString("en-US");
 
-    } catch (error) {
-      console.warn(
-        "UsaidiziFomu: Imeshindwa kusoma kumbukumbu.",
-        error
-      );
 
-      records = [];
-    }
+/* ============================
+   JINA LA MUHUDUMU
+===================== */
+function getLoggedInStaffName() {
+  const user = window.currentUser || {};
+  const firstName =
+    user.firstName ||
+    user.FIRST_NAME ||
+    user.jinaLaKwanza ||
+    user.JINA_LA_KWANZA ||
+    "";
+
+  const lastName =
+    user.lastName ||
+    user.LAST_NAME ||
+    user.jinaLaMwisho ||
+    user.JINA_LA_MWISHO ||
+    "";
+
+  const fullName = [
+    firstName,
+    lastName
+  ].filter(Boolean).join(" ").trim();
+
+  return (
+    fullName ||
+    user.fullName ||
+    user.full_name ||
+    user.name ||
+    user.username ||
+    user.USERNAME ||
+    ""
+  );
+}
+
+
+/* KUSOMA TAARIFA ZILIZOHIFADHIWA */
+function loadRecords() {
+  try {
+
+    const saved = JSON.parse( localStorage.getItem(CONFIG.storageKey) || "[]"
+    );
+    records = Array.isArray(saved) ? saved : [];
+
+  } catch (error) {
+
+    console.warn(
+  "UsaidiziFomu: Imeshindwa kusoma kumbukumbu.",
+      error
+    );
+
+    records = [];
   }
+}
 
-  function saveRecords() {
-    try {
-      localStorage.setItem(
-        CONFIG.storageKey,
-        JSON.stringify(records)
-      );
 
-      publishData();
+/* KUHIFADHI TAARIFA */
+function saveRecords() {
+  try {
 
-      return true;
+    localStorage.setItem(
+      CONFIG.storageKey,
+      JSON.stringify(records)
+    );
 
-    } catch (error) {
-      alert(
-        "Imeshindikana kuhifadhi taarifa. " +
-        "Hakikisha nafasi ya simu/browser inaruhusu kuhifadhi data."
-      );
+    publishData();
 
-      console.error(error);
+    return true;
 
-      return false;
-    }
+  } catch (error) {
+
+    alert(
+      "Imeshindikana kuhifadhi taarifa. " +
+      "Hakikisha nafasi ya simu/browser inaruhusu kuhifadhi data."
+    );
+
+    console.error(error);
+
+    return false;
   }
+}
 
-  function makeId() {
-    const now = new Date();
 
-    const stamp = [
-      now.getFullYear(),
-      String(now.getMonth() + 1).padStart(2, "0"),
-      String(now.getDate()).padStart(2, "0")
-    ].join("");
+/* KUTENGENEZA NAMBA YA UTAMBULISHO */
+function makeId() {
+  const now = new Date();
+  const stamp = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0")
+  ].join("");
+  const serial = String(Date.now()).slice(-6);
+  return `US-${stamp}-${serial}`;
+}
 
-    const serial = String(Date.now()).slice(-6);
-
-    return `US-${stamp}-${serial}`;
-  }
-
-  /* ==========================================
+  /* ================================
      3. PUBLISH DATA
-  ========================================== */
-
+  ============================== */
   function getData() {
     const orders = records.filter(r =>
       r.recordType === "ODA MPYA" ||
@@ -294,48 +337,36 @@
       }
 
       #usaidiziFomuRoot .us-stats{
-        display:grid;
-        grid-template-columns:repeat(4,minmax(0,1fr));
-        gap:9px;
-        margin-bottom:14px;
-      }
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:14px;
+}
 
-      #usaidiziFomuRoot .us-stat{
-        background:#fff;
-        border:1px solid #e3e8e4;
-        border-left:4px solid ${CONFIG.blue};
-        border-radius:10px;
-        padding:12px;
-        min-width:0;
-        box-shadow:0 2px 6px #00000008;
-      }
+#usaidiziFomuRoot .us-stat{
+  background:#fff;
+  border:1px solid #e3e8e4;
+  border-left:4px solid #0077B6;
+  border-radius:9px;
+  padding:10px;
+  min-width:0;
+  box-shadow:0 2px 6px #00000008;
+}
 
-      #usaidiziFomuRoot .us-stat:nth-child(2){
-        border-left-color:${CONFIG.orange};
-      }
+#usaidiziFomuRoot .us-stat span{
+  display:block;
+  color:#657067;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.4;
+}
 
-      #usaidiziFomuRoot .us-stat:nth-child(3){
-        border-left-color:#299447;
-      }
-
-      #usaidiziFomuRoot .us-stat:nth-child(4){
-        border-left-color:#8744b5;
-      }
-
-      #usaidiziFomuRoot .us-stat span{
-        display:block;
-        color:#657067;
-        font-size:10px;
-        font-weight:800;
-        line-height:1.4;
-      }
-
-      #usaidiziFomuRoot .us-stat strong{
-        display:block;
-        margin-top:6px;
-        font-size:21px;
-        overflow-wrap:anywhere;
-      }
+#usaidiziFomuRoot .us-stat strong{
+  display:block;
+  margin-top:5px;
+  font-size:19px;
+  overflow-wrap:anywhere;
+}
 
       #usaidiziFomuRoot .us-panel{
         background:#fff;
@@ -590,9 +621,8 @@
       }
 
       @media(max-width:700px){
-
         #usaidiziFomuRoot .us-toolbar{
-          grid-template-columns:minmax(0,1fr) auto auto;
+  grid-template-columns:minmax(0,1fr) auto auto;
           gap:5px;
         }
 
@@ -602,17 +632,21 @@
         }
 
         #usaidiziFomuRoot .us-stats{
-          grid-template-columns:repeat(2,minmax(0,1fr));
-          gap:7px;
-        }
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
+}
 
-        #usaidiziFomuRoot .us-stat{
-          padding:10px;
-        }
+#usaidiziFomuRoot .us-stat{
+  padding:8px 6px;
+}
 
-        #usaidiziFomuRoot .us-stat strong{
-          font-size:18px;
-        }
+#usaidiziFomuRoot .us-stat span{
+  font-size:9px;
+}
+
+#usaidiziFomuRoot .us-stat strong{
+  font-size:16px;
+}
 
         #usaidiziFomuModalHost .us-form{
           grid-template-columns:1fr;
@@ -630,7 +664,6 @@
       }
 
       @media(max-width:360px){
-
         #usaidiziFomuRoot .us-toolbar{
           grid-template-columns:1fr 1fr;
         }
@@ -639,7 +672,6 @@
           grid-column:1/-1;
         }
       }
-
     `;
 
     document.head.appendChild(style);
@@ -791,7 +823,7 @@
     const completed = records.filter(
       r =>
         r.status === "IMEKAMILIKA" ||
-        r.status === "IMESHAWASILISHWA"
+        r.status === "IMEPOKELEWA"
     ).length;
 
     const pending = records.filter(
@@ -803,18 +835,8 @@
       <div class="us-head">
 
         <div>
-          <h2>FOMU ZA USAIDIZI</h2>
-          <p>Usajili wa taarifa, maombi na ufuatiliaji wa kazi</p>
-        </div>
-
-        <div class="us-actions">
-
-          <button
-            class="us-btn us-btn-light"
-            data-action="home">
-            Muhtasari
-          </button>
-
+          <h2>USAIDIZI FOMU</h2>
+   <p>Usajili wa taarifa, maombi na ufuatiliaji wa kazi</p>
         </div>
 
       </div>
@@ -1014,7 +1036,7 @@
       value: "",
       serviceCost: "",
       status: "ODA MPYA",
-      staff: ""
+      staff: getLoggedInStaffName()
 
     };
 
@@ -1033,7 +1055,7 @@
           <div class="us-modal-head">
 
             <h3>
-              ${record ? "HARIRI TAARIFA" : "FOMU MPYA"}
+    ${record ? "HARIRI TAARIFA" : "FOMU MPYA"}
             </h3>
 
             <button
@@ -1210,14 +1232,15 @@
                 placeholder="Weka gharama kwa namba">
             </div>
 
-            <div class="us-field">
-              <label>Muhudumu</label>
+         <div class="us-field">
+  <label>Muhudumu</label>
 
-              <input
-                name="staff"
-                value="${safe(r.staff)}"
-                placeholder="Jina la mhudumu">
-            </div>
+  <input
+    name="staff"
+    value="${safe(r.staff || getLoggedInStaffName())}"
+    placeholder="Jina la mhudumu"
+    readonly>
+</div>
 
             <div class="us-form-foot">
 
@@ -1392,7 +1415,7 @@
 
           <div class="us-modal-head">
 
-            <h3>TAARIFA ZA REKODI</h3>
+            <h3>TAARIFA ZILIZOPO</h3>
 
             <button
               type="button"
