@@ -570,12 +570,18 @@
 /* ============================
    JINA LA MTUMIAJI
 ============================ */
+/* ============================
+   JINA LA MTUMIAJI
+============================ */
 function getWelcomeName() {
 
   const user =
     currentData.currentUser ||
     currentData.user ||
     currentData.userData ||
+    window.currentUser ||
+    window.user ||
+    window.userData ||
     {};
 
   let fullName = "";
@@ -587,15 +593,17 @@ function getWelcomeName() {
       user.full_name ||
       user.name ||
       user.jina ||
+      user.displayName ||
+      user.username ||
       [
         user.firstName || user.first_name || user.jinaLaKwanza,
+        user.middleName || user.middle_name || user.jinaLaKati,
         user.lastName || user.last_name || user.jinaLaMwisho
       ].filter(Boolean).join(" ");
 
   } else {
     fullName = user;
   }
-
   fullName =
     fullName ||
     currentData.userName ||
@@ -607,12 +615,11 @@ function getWelcomeName() {
     .trim()
     .split(/\s+/)
     .filter(Boolean);
-
-  if (names.length === 0) return "Mtumiaji";
-
-  if (names.length === 1) return names[0];
-
-  return `${names[0]} ${names[names.length - 1]}`;
+  if (!names.length) return "Mtumiaji";
+  if (names.length >= 3) {
+    return `${names[0]} ${names[2]}`;
+  }
+  return names.join(" ");
 }
 
   function getTransactionDate(row) {
