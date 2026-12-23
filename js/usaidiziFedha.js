@@ -1,16 +1,14 @@
-/* ==========================================
+/* ===========================
    USAIDIZI FEDHA MODULE
    FILE: usaidiziFedha.js
    VERSION: 1.0.0
-========================================== */
-
+=============================== */
 (function () {
   "use strict";
 
-  /* ==========================================
+  /* ================================
      1. CONFIGURATION
-  ========================================== */
-
+  =============================== */
   const CONFIG = {
     blue: "#0077B6",
     darkBlue: "#023E8A",
@@ -48,10 +46,9 @@
   let activeWorkspace = null;
 
 
-  /* ==========================================
+  /* ============================
      2. HELPERS
-  ========================================== */
-
+  ============================= */
   const todayISO = () => {
     const d = new Date();
 
@@ -242,17 +239,17 @@
       }
 
       /* TOOLBAR */
-
       #usaidiziFedhaRoot .fd-toolbar {
-        display:flex;
-        align-items:center;
-        gap:7px;
-        margin-top:-12px;
-        margin-bottom:13px;
-        padding-top:0;
-        flex-wrap:nowrap;
-        overflow-x:auto;
-      }
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  margin-top:-12px;
+  margin-bottom:10px;
+  padding-top:0;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+}
 
       #usaidiziFedhaRoot .fd-btn {
         border:0;
@@ -298,7 +295,6 @@
       }
 
       /* SEARCH */
-
       #usaidiziFedhaRoot .fd-search-area {
         display:none;
         margin-bottom:12px;
@@ -324,22 +320,31 @@
       }
 
       /* STAT CARDS */
+    #usaidiziFedhaRoot .fd-stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:0 auto 14px;
+  width:100%;
+  max-width:900px;
+  justify-content:center;
+  align-items:stretch;
+}
 
-      #usaidiziFedhaRoot .fd-stats {
-        display:grid;
-        grid-template-columns:repeat(4,minmax(0,1fr));
-        gap:8px;
-        margin-bottom:14px;
-      }
-
-      #usaidiziFedhaRoot .fd-stat {
-        background:#fff;
-        border:1px solid #e4e9ed;
-        border-radius:9px;
-        padding:10px 9px;
-        min-width:0;
-        box-shadow:0 2px 7px #00000008;
-      }
+#usaidiziFedhaRoot .fd-stat {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  min-width:0;
+  min-height:65px;
+  padding:9px 5px;
+  background:#fff;
+  border:1px solid #e4e9ed;
+  border-radius:9px;
+  box-shadow:0 2px 7px #00000008;
+}
 
       #usaidiziFedhaRoot .fd-stat span {
         display:block;
@@ -374,7 +379,6 @@
       }
 
       /* TABLE */
-
       #usaidiziFedhaRoot .fd-table-card {
         background:#fff;
         border:1px solid #e5e9ed;
@@ -484,7 +488,6 @@
       }
 
       /* MODAL */
-
       #usaidiziFedhaModalHost .fd-overlay {
         position:fixed;
         inset:0;
@@ -597,7 +600,6 @@
       }
 
       @media(max-width:600px) {
-
         #usaidiziFedhaRoot .fd-header h2 {
           font-size:17px;
         }
@@ -611,25 +613,25 @@
           font-size:10px;
           min-height:34px;
         }
+#usaidiziFedhaRoot .fd-stats {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
+  margin-top:0;
+}
 
-        #usaidiziFedhaRoot .fd-stats {
-          grid-template-columns:repeat(4,minmax(0,1fr));
-          gap:5px;
-        }
+#usaidiziFedhaRoot .fd-stat {
+  min-height:60px;
+  padding:8px 3px;
+}
 
-        #usaidiziFedhaRoot .fd-stat {
-          padding:8px 5px;
-        }
+#usaidiziFedhaRoot .fd-stat span {
+  font-size:8px;
+}
 
-        #usaidiziFedhaRoot .fd-stat span {
-          font-size:8px;
-        }
-
-        #usaidiziFedhaRoot .fd-stat strong {
-          font-size:12px;
-        }
-      }
-
+#usaidiziFedhaRoot .fd-stat strong {
+  font-size:12px;
+}
+        
     `;
 
     document.head.appendChild(style);
@@ -721,18 +723,10 @@
     const root = document.getElementById(CONFIG.rootId);
 
     if (!root) return;
-
     const stats = getStatistics();
     const list = getFilteredRecords();
 
     root.innerHTML = `
-
-      <div class="fd-header">
-        <div>
-          <h2>FEDHA</h2>
-          <p>Usimamizi wa mapato na matumizi</p>
-        </div>
-      </div>
 
       <div class="fd-toolbar">
 
