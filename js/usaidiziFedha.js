@@ -731,10 +731,10 @@
       <div class="fd-toolbar">
 
         <button
-          class="fd-btn fd-search-btn ${activeFilter === "SEARCH" ? "active" : ""}"
-          data-action="search">
-          SEARCH
-        </button>
+  class="fd-btn fd-search-btn ${activeFilter === "SEARCH" ? "active" : ""}"
+  data-action="search">
+  <span>🔍</span> Tafuta
+</button>
 
         <button
           class="fd-btn fd-new-btn"
