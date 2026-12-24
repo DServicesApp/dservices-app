@@ -1,16 +1,14 @@
-/* ======================================
+/* =================================
    DSERVICES - ELIMU SMART DASHBOARD
    FILE: muhtasarielimu.js
-   VERSION: 2.0.0
+   VERSION: 1.0
 ====================================== */
-
 (function () {
   "use strict";
 
-  /* =====================================
+  /* ===========================
      DASHBOARD FILTER STATE
-  ===================================== */
-
+  ============================= */
   let elimuDashboardYear = new Date().getFullYear();
 
   let elimuAttendanceMonth = new Date().getMonth() + 1;
@@ -49,10 +47,9 @@
     return html;
   }
 
-  /* =====================================
+  /* ============================
      MENU IDS
-  ===================================== */
-
+  ============================== */
   const MENU_IDS = {
     WATUMISHI: "MOD006",
     WANAFUNZI: "MOD007",
@@ -64,10 +61,9 @@
     TAARIFA: "MOD013"
   };
 
-  /* =====================================
+  /* =======================
      HELPER FUNCTIONS
-  ===================================== */
-
+  ========================= */
   function text(value) {
     return String(value ?? "").trim();
   }
@@ -102,7 +98,6 @@
 
   function money(value) {
     const parsed = number(value);
-
     return parsed === null
       ? "—"
       : "TZS " + parsed.toLocaleString("en-US");
@@ -110,7 +105,6 @@
 
   function percent(value) {
     const parsed = number(value);
-
     return parsed === null
       ? "—"
       : parsed.toFixed(1) + "%";
@@ -153,23 +147,16 @@
     return text(user.username || user.USERNAME) || "MTUMIAJI";
   }
 
-  /* =====================================
+  /* =============================
      PERMISSIONS
-  ===================================== */
-
+  ============================== */
   function canView(moduleId) {
     const user = getCurrentUser();
 
-    const role = text(
-      user.role || user.ROLE
-    ).toUpperCase();
-
-    const owners = [
-      "OWNER",
-      "SUPER ADMIN",
-      "SUPER_ADMIN",
-      "MSIMAMIZI MKUU"
-    ];
+    const role = text(user.role || user.ROLE)
+  .toUpperCase().replace(/[\s-]+/g, "_");
+const owners = ["OWNER", "ACCOUNT_OWNER", "SUPER_ADMIN", "ADMIN"];
+if (owners.includes(role)) return true;
 
     if (owners.includes(role)) return true;
 
@@ -221,10 +208,9 @@
     });
   }
 
-  /* =====================================
+  /* ========================
      STAT CARDS
-  ===================================== */
-
+  =========================== */
   function makeCard(icon, title, value, note, color) {
     return `
       <article class="mel-stat-card ${color}">
@@ -238,10 +224,9 @@
     `;
   }
 
-  /* =====================================
+  /* ========================
      BAR CHART
-  ===================================== */
-
+  ============================ */
   function barChart(items) {
     const valid = Array.isArray(items) ? items : [];
 
@@ -297,12 +282,10 @@
     `;
   }
 
-  /* =====================================
+  /* ===========================
      ATTENDANCE DOUGHNUT
-  ===================================== */
-
+  ============================= */
   function doughnut(attendance) {
-
     const present = number(attendance.present);
     const absent = number(attendance.absent);
     const total = number(attendance.total);
@@ -361,12 +344,10 @@
     `;
   }
 
-  /* =====================================
+  /* ============================
      FINANCIAL TREND
-  ===================================== */
-
+  ============================= */
   function trendChart(items) {
-
     const valid = Array.isArray(items) ? items : [];
 
     if (!valid.length) {
@@ -437,10 +418,9 @@
     `;
   }
 
-  /* =====================================
+  /* ==========================
      LIST PANELS
-  ===================================== */
-
+  =========================== */
   function listPanel(title, icon, items, emptyText, kind) {
 
     const rows = Array.isArray(items) ? items : [];
@@ -478,12 +458,10 @@
     `;
   }
 
-  /* =====================================
+  /* ===========================
      DASHBOARD STYLES
-  ===================================== */
-
+  ======================== */
   function addStyles() {
-
     if (document.getElementById("muhtasariElimuStyles")) return;
 
     const style = document.createElement("style");
@@ -505,7 +483,6 @@
       }
 
       /* WELCOME CARD */
-
       .mel-welcome {
         width:100%;
         min-height:65px;
@@ -563,7 +540,6 @@
       }
 
       /* STATISTICS */
-
       .mel-stats {
         display:grid;
         grid-template-columns:repeat(3,minmax(0,1fr));
@@ -702,7 +678,6 @@
       .mel-bar-3 {background:#8536dc}
 
       /* ATTENDANCE */
-
       .mel-attendance-visual {
         display:flex;
         align-items:center;
@@ -937,6 +912,7 @@
       .mel-quick-link:nth-child(4) {background:#e99a00}
       .mel-quick-link:nth-child(5) {background:#009b86}
       .mel-quick-link:nth-child(6) {background:#174b91}
+ 
 
       .mel-empty {
         padding:18px 10px;
@@ -946,9 +922,7 @@
       }
 
       /* RESPONSIVE */
-
       @media(max-width:900px) {
-
         .mel-bottom-grid {
           grid-template-columns:1fr 1fr;
         }
@@ -960,7 +934,6 @@
       }
 
       @media(max-width:600px) {
-
         .mel-welcome {
           min-height:68px;
           padding:10px;
@@ -1110,9 +1083,7 @@
     /* =================================
        DASHBOARD CARDS
     ================================= */
-
     const dashboardCards = {
-
       TUITION: [
         ["🎓","WANAFUNZI",fmt(students.total),"","mel-blue",access.students],
         ["📅","MAHUDHURIO",fmt(attendance.present),"","mel-orange",access.attendance],
@@ -1123,7 +1094,7 @@
       ],
 
       DAYCARE: [
-        ["👶","WATOTO",fmt(students.total),"","mel-blue",access.students],
+ ["👶","WATOTO",fmt(students.total),"","mel-blue",access.students],
         ["📅","MAHUDHURIO",fmt(attendance.present),"","mel-orange",access.attendance],
         ["👩‍🏫","WALEZI",fmt(staff.total),"","mel-green",access.staff],
         ["💰","MAPATO YA ADA",money(monthly.income),"","mel-teal",access.income],
@@ -1142,29 +1113,43 @@
 
     };
 
-    const selectedCards =
+        const selectedCards =
       dashboardCards[elimuType] || dashboardCards.TUITION;
 
     selectedCards.forEach(card => {
-
       if (card[5]) {
         statCards.push(
-          makeCard(card[0],card[1],card[2],card[3],card[4])
+          makeCard(card[0], card[1], card[2], card[3], card[4])
         );
       }
+    });   // forEach inaishia hapa
 
-    });
+    const quickItems = {
+      WANAFUNZI: ["🎓", "Wanafunzi", access.students],
+      WATOTO: ["🧒", "Watoto", access.students],
+      WATUMISHI: ["👥", "Watumishi", access.staff],
+      MAHUDHURIO: ["📅", "Mahudhurio", access.attendance],
+      MALIPO: ["💰", "Malipo", access.income],
+      MATUMIZI: ["🪙", "Matumizi", access.expenses],
+      TAALUMA: ["📊", "Taaluma", access.academic]
+    };
 
-    /* =====================================
+    const quickButtons = (moduleMenu[elimuType] || [])
+      .filter(page => quickItems[page]?.[2])
+      .map(page => `
+        <button type="button" class="mel-quick-link" data-module="${page}">
+          ${quickItems[page][0]}<br>${quickItems[page][1]}
+        </button>
+      `).join("");
+
+
+  /* ===========================
        DASHBOARD HTML
-    ===================================== */
-
+ ================================ */
     let html = `
-
       <div class="mel-dashboard">
 
         <!-- WELCOME CARD -->
-
         <div class="mel-welcome">
 
           <div class="mel-welcome-user">
@@ -1497,7 +1482,6 @@
         ` : ""}
 
         <!-- BOTTOM GRID -->
-
         <div class="mel-bottom-grid">
 
           ${access.announcements ? listPanel(
@@ -1520,54 +1504,13 @@
               )
             : ""}
 
-          <section class="mel-panel">
+                    <section class="mel-panel">
 
             <header class="mel-panel-heading">
-              <span>▦ HUDUMA ZA HARAKA</span>
+              <span>▦ VITENDO VYA HARAKA</span>
             </header>
 
-            <div class="mel-quick-grid">
-
-              ${access.students ? `
-                <button class="mel-quick-link" data-module="WANAFUNZI">
-                  🎓<br>
-                  ${elimuType === "TUITION" ? "Wanafunzi" : "Watoto"}
-                </button>
-              ` : ""}
-
-              ${access.academic ? `
-                <button class="mel-quick-link" data-module="TAALUMA">
-                  📊<br>
-                  ${elimuType === "NURSERY" ? "Maendeleo" : "Taaluma"}
-                </button>
-              ` : ""}
-
-              ${access.attendance ? `
-                <button class="mel-quick-link" data-module="MAHUDHURIO">
-                  📅<br>Mahudhurio
-                </button>
-              ` : ""}
-
-              ${access.staff ? `
-                <button class="mel-quick-link" data-module="WATUMISHI">
-                  👥<br>
-                  ${elimuType === "DAYCARE" ? "Walezi" : "Watumishi"}
-                </button>
-              ` : ""}
-
-              ${access.income || access.expenses ? `
-                <button class="mel-quick-link" data-module="MALIPO">
-                  💰<br>Mapato
-                </button>
-              ` : ""}
-
-              ${access.announcements ? `
-                <button class="mel-quick-link" data-module="TAARIFA">
-                  📄<br>Taarifa
-                </button>
-              ` : ""}
-
-            </div>
+            <div class="mel-quick-grid">${quickButtons}</div>
 
           </section>
 
