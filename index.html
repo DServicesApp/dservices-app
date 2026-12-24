@@ -2706,6 +2706,18 @@ if (
 }
 
 // ==================================
+// SHAMBA DASHBOARD
+// ==================================
+if (selectedModule === "MAZAO") {
+  window.renderMazaoDashboard?.(workspace);
+  return;
+}
+if (selectedModule === "MIFUGO") {
+  window.renderMifugoDashboard?.(workspace);
+  return;
+}
+
+// ==================================
 // DASHBOARD HUDUMA NYINGINE
 // ==================================
   if (typeof renderMuhtasariPage === "function") {
@@ -3376,6 +3388,7 @@ if ("serviceWorker" in navigator) {
 <script src="./js/usaidiziFomu.js"></script>
 <script src="./js/usaidiziFedha.js"></script>
 <script src="./js/sherehe.js"></script>
+<script src="./js/shamba.js"></script>
 
 </body>
 </html>
