@@ -1358,7 +1358,7 @@
             </button>
 
             <button class="btn" id="clearButton" type="button">
-              TOKA
+              FUTA
             </button>
           </div>
         </form>
@@ -1447,7 +1447,7 @@
       id="accountLogo"
       class="account-logo hidden"
       alt="Logo ya taasisi"
-    >
+    
     <h2 id="accountName">JINA LA TAASISI</h2>
     <p id="accountMotto"></p>
     <p id="accountReg"></p>
@@ -1608,7 +1608,7 @@
       placeholder="Rudia password mpya"
       required
       minlength="6"
-    >
+    
     <p
       id="changePasswordMessage"
       class="panel-note"
@@ -1995,7 +1995,6 @@ const moduleMenu = {
   ]
 };
 
-  
     /* ===============================
    DSERVICES - API + OFFLINE SUPPORT
    VERSION 2
@@ -2275,9 +2274,7 @@ currentUser = result.user;
 window.currentUser = currentUser;
 window.sessionToken = sessionToken;
 
-console.log("TAARIFA ZA MTUMIAJI:", result.user);
         $("password").value = "";
-
         openApplication();
 
       } catch (error) {
@@ -2359,8 +2356,6 @@ $("clearButton").addEventListener("click", () => {
     showWelcome();
     updateNetwork();
     updateClock();
-
-    setInterval(updateClock, 1000);
 }
 
     /* HUDUMA */
@@ -2848,15 +2843,11 @@ case "FOMU":
    USAIDIZI FEDHA
 ========================= */
 case "FEDHA":
-  if (typeof window.renderUsaidiziFedha === "function") { window.renderUsaidiziFedha(workspace);
-
+  if (selectedService === "USAIDIZI" &&
+      typeof window.renderUsaidiziFedha === "function") {
+    window.renderUsaidiziFedha(workspace);
   } else {
-    workspace.innerHTML = `
-      <section class="section-panel">
-        <h3>USIMAMIZI FEDHA</h3>
- <p>usaidiziFedha.js haijapakiwa vizuri.</p>
-      </section>
-    `;
+    workspace.textContent = "Ukurasa wa FEDHA bado haujaunganishwa.";
   }
   return;
 
@@ -3029,25 +3020,14 @@ function openMenuPage(item) {
 
     const heading = headings[item.page] || item.label;
 
-    $("adminDashboard")
-      .querySelector(".page-heading h2")
-      .textContent = heading;
-
-    $("adminDashboard")
-      .querySelector(".page-heading p")
-      .textContent =
-        "Sehemu ya usimamizi wa mfumo mzima.";
-
-    $("adminDashboard")
-      .querySelector(".stats-grid")
-      .classList.add("hidden");
-
-    showMessage(
-      $("adminMessage"),
-      "Umefungua " + heading +
-      ". Data na vitendo vya sehemu hii vinahitaji kuunganishwa na API yake.",
-      "info"
-    );
+    const admin = $("adminDashboard");
+const h2 = admin.querySelector(".page-heading h2");
+const p = admin.querySelector(".page-heading p");
+if (h2) h2.textContent = heading;
+if (p) p.textContent = "Sehemu ya usimamizi wa mfumo mzima.";
+admin.querySelector(".stats-grid")?.classList.add("hidden");
+const msg = $("adminMessage");
+if (msg) showMessage(msg, "Umefungua " + heading + ".", "info");
 
     closeDrawer();
     return;
@@ -3115,6 +3095,8 @@ function openMenuPage(item) {
       $("dateLabel").textContent = date;
     }
 
+setInterval(updateClock, 1000);
+$("changePasswordForm").addEventListener("submit", e => e.preventDefault());
 
     /* ONLINE / OFFLINE */
     function updateNetwork() {
@@ -3306,6 +3288,12 @@ $("sendSMS").addEventListener("click", () => {
       selectedService = "";
       selectedModule = "";
       adminStatsLoaded = false;
+
+window.currentUser = null;
+window.sessionToken = null;
+$("moduleWorkspace").replaceChildren();
+$("adminDashboard").replaceChildren();
+$("changePasswordForm").reset();
 
       closeDrawer();
       closeFloatingPanels();
