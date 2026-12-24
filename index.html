@@ -2606,17 +2606,13 @@ function renderModulePage() {
 // EXAM RMS DASHBOARD
 // ==================================
   if (selectedModule === "EXAM RMS") {
-          workspace.innerHTML = `
-            <section class="section-panel">
-              <h3>EXAM RMS</h3>
-              <p>
-                Eneo la usimamizi wa mitihani na matokeo.
-                Dashboard yake itaunganishwa hapa.
-              </p>
-            </section>
-          `;
-          return;
-        }
+    if (typeof window.renderRmsDashboard === "function") {
+      window.renderRmsDashboard(workspace);
+    } else {
+      workspace.textContent = "rms.js haijapakiwa vizuri.";
+    }
+    return;
+  }
 
 // ==================================
 // TUITION, DAYCARE NA NURSERY DASHBOARD
@@ -3389,6 +3385,7 @@ if ("serviceWorker" in navigator) {
 <script src="./js/usaidiziFedha.js"></script>
 <script src="./js/sherehe.js"></script>
 <script src="./js/shamba.js"></script>
+<script src="./js/rms.js"></script>
 
 </body>
 </html>
