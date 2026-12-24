@@ -2,13 +2,11 @@
 
 (() => {
 
-  /* =========================================
+  /* ===============================
      MAZAO & MIFUGO SMART DASHBOARD
-     VERSION 2.0
-  ========================================= */
-
+     VERSION 1.0
+  ================================= */
   const STYLE_ID = "sh-smart-dashboard-styles";
-
   const css = `
 
   .sh{
@@ -19,7 +17,6 @@
   }
 
   /* WELCOME CARD */
-
   .sh-hero{
     background:#0077B6;
     color:#fff;
@@ -43,8 +40,26 @@
     line-height:1.2;
   }
 
-  /* FARM STAGES */
+.sh-hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+  text-align:center;
+}
 
+.sh-hero-item{
+  font-size:11px;
+  color:#fff;
+}
+
+.sh-hero-item strong{
+  display:block;
+  font-size:22px;
+  font-weight:800;
+  margin-top:3px;
+}
+
+  /* FARM STAGES */
   .sh-stages{
     display:grid;
     grid-template-columns:repeat(4,1fr);
@@ -67,7 +82,6 @@
   }
 
   /* STATISTICS */
-
   .sh-stats{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
@@ -105,7 +119,6 @@
   }
 
   /* BOXES */
-
   .sh-box{
     background:#fff;
     border:1px solid #dfe4dc;
@@ -122,7 +135,6 @@
   }
 
   /* BAR CHART */
-
   .sh-row{
     display:grid;
     grid-template-columns:90px 1fr 45px;
@@ -155,7 +167,6 @@
   }
 
   /* QUICK ACTIONS */
-
   .sh-actions{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -181,7 +192,6 @@
   }
 
   /* MOBILE */
-
   @media(max-width:480px){
 
     .sh{
@@ -217,10 +227,9 @@
 
   `;
 
-  /* =========================================
+  /* ==========================
      INJECT CSS
-  ========================================= */
-
+  ============================= */
   if(!document.getElementById(STYLE_ID)){
 
     const style = document.createElement("style");
@@ -232,12 +241,10 @@
 
   }
 
-  /* =========================================
+  /* =======================
      HELPERS
-  ========================================= */
-
+  =========================== */
   const el = (tag,cls,text) => {
-
     const node = document.createElement(tag);
 
     if(cls) node.className = cls;
@@ -255,12 +262,10 @@
       ? "—"
       : String(v);
 
-  /* =========================================
+  /* =============================
      STATISTICS
-  ========================================= */
-
+  ================================= */
   function stats(list){
-
     const wrap = el("div","sh-stats");
 
     list.forEach(([label,value]) => {
@@ -279,10 +284,9 @@
 
   }
 
-  /* =========================================
+  /* ============================
      BAR CHART
-  ========================================= */
-
+  ============================== */
   function bars(title,rows = [],emptyText){
 
     const box = el("section","sh-box");
@@ -331,12 +335,10 @@
 
   }
 
-  /* =========================================
+  /* =========================
      QUICK ACTIONS
-  ========================================= */
-
+  =========================== */
   function actions(list){
-
     const wrap = el("div","sh-actions");
 
     list.forEach(([label,page]) => {
@@ -372,12 +374,10 @@
 
   }
 
-  /* =========================================
+  /* ================================
      MAZAO DASHBOARD
-  ========================================= */
-
+  ================================== */
   window.renderMazaoDashboard = (workspace,d = {}) => {
-
     if(!workspace) return;
 
     const root = el("div","sh");
@@ -410,7 +410,6 @@
     hero.appendChild(stages);
 
     /* DASHBOARD CONTENT */
-
     root.append(
 
       hero,
@@ -441,32 +440,39 @@
 
   };
 
-  /* =========================================
+  /* ============================
      MIFUGO DASHBOARD
-  ========================================= */
-
+  ================================ */
   window.renderMifugoDashboard = (workspace,d = {}) => {
-
     if(!workspace) return;
 
     const root = el("div","sh");
 
     /* WELCOME */
 
-    const hero = el("section","sh-hero");
+    /* WELCOME */
+const hero = el("section","sh-hero");
+const heroGrid = el("div","sh-hero-grid");
 
-    hero.append(
-      el("small","","Jumla ya mifugo"),
-      el("b","",show(d.jumla)),
-      el(
-        "small",
-        "",
-        "Wanaohitaji matibabu: " + show(d.wagonjwa)
-      )
-    );
+[
+  ["Jumla ya Mifugo",d.jumla],
+  ["Inahitaji Matibabu",d.wagonjwa]
+].forEach(([label,value]) => {
+
+  const item = el("div","sh-hero-item");
+
+  item.append(
+    el("div","",label),
+    el("strong","",show(value))
+  );
+
+  heroGrid.appendChild(item);
+
+});
+
+hero.appendChild(heroGrid);
 
     /* DASHBOARD CONTENT */
-
     root.append(
 
       hero,
