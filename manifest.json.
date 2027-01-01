@@ -1,6 +1,6 @@
 {
-  "name": "DServices",
-  "short_name": "DServices",
+  "name": "@dokases",
+  "short_name": "@dokases",
   "description": "Mfumo wa usimamizi wa huduma mbalimbali",
   "lang": "sw",
   "start_url": "./",
