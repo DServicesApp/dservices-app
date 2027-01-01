@@ -1,4 +1,4 @@
-const CACHE_NAME = "dservices-cache-v4";
+const CACHE_NAME = "@dokases-cache-v4";
 
 const JS_FILES = [
   "offline-db", "muhtasarielimu", "watumishi", "wanafunzit",
